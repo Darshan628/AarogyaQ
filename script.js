@@ -43,8 +43,57 @@ const LANG_STORAGE_KEY = "aq_lang";
 const DEMO_STATE_KEY = "aarogyaq_multidoc_demo_v1";
 const DEMO_CHANNEL_NAME = "aarogyaq_multidoc_demo_sync_v1";
 
-const PATIENT_I18N = {
+const APP_I18N = {
   en: {
+    dismiss: "Dismiss",
+    connecting: "Connecting...",
+    syncFirebaseLive: "Firebase Live",
+    syncFirebaseError: "Firebase Error",
+    syncDemoMode: "Local Demo Mode",
+    landingTitle: "Smart Clinic Queue Platform",
+    landingSubtitle: "Choose your portal to continue. Patient and Doctor workspaces are strictly isolated once signed in.",
+    patientRoleTitle: "I am a Patient",
+    patientRoleDesc: "Verify via OTP, search nearby AI-verified clinics by GPS distance, book a digital token, and track your turn live.",
+    patientRoleCta: "Enter Patient Portal",
+    doctorRoleTitle: "I am a Doctor",
+    doctorRoleDesc: "Register your clinic with AI Degree Verification or log in with your registered mobile to manage your live cabin queue.",
+    doctorRoleCta: "Enter Doctor Portal",
+    patientBrandTag: "Patient",
+    otpVerificationLabel: "OTP Verification",
+    patientVerifBadge: "Patient Verification",
+    verifyMobileTitle: "Verify Your Mobile Number",
+    verifyMobileSubtitle: "Enter your name and 10-digit phone number to receive a 6-digit OTP (simulated SMS toast popup).",
+    fullNameLabel: "Full Name *",
+    fullNamePlaceholder: "e.g., Rohan Shah",
+    mobile10Label: "10-Digit Mobile Number *",
+    mobilePlaceholder: "e.g., 9876543210",
+    sendOtpBtn: "Send OTP",
+    otpSentPrefix: "OTP sent to",
+    resendOtpBtn: "Resend",
+    enterOtpLabel: "Enter 6-Digit OTP *",
+    otpPlaceholder: "e.g., 123456",
+    verifyOtpBtn: "Verify OTP & View Doctors",
+    simSmsTitle: "Simulated SMS • AarogyaQ",
+    simSmsClose: "Close",
+    simSmsPrefix: "SMS to",
+    simSmsOtpText: "Your OTP is",
+    errEnterFullName: "Please enter your full name (minimum 2 characters).",
+    errEnterMobile: "Please enter a valid 10-digit mobile number.",
+    errRequestOtpFirst: "Please request an OTP first.",
+    errOtpExpired: "OTP expired. Click Resend to generate a new OTP.",
+    errOtpIncorrect: "Incorrect 6-digit OTP. Check the simulated SMS toast notification.",
+    toastMobileVerified: "Mobile verified successfully!",
+    clinicQrLinkPrefix: "Clinic QR Link:",
+    clinicQrLinkSuffix: "Verify mobile to book instantly.",
+    directClinicBanner: "📌 Direct Clinic Link detected. Verify mobile with OTP to continue.",
+    verifiedDirBadge: "Verified Doctors Directory",
+    loadingDoctors: "Loading verified doctors...",
+    gpsDetecting: "📍 Detecting your location...",
+    gpsDefaultCity: "Chandkheda, Ahmedabad (Default)",
+    gpsLiveLabel: "Live GPS",
+    toastGpsUpdated: "Location updated via GPS!",
+    toastGpsUnavailable: "GPS unavailable — using Chandkheda, Ahmedabad.",
+    toastGpsDenied: "GPS denied/unavailable — using Chandkheda, Ahmedabad.",
     logout: "Logout",
     nearbyHeading: "Nearby Clinics & Doctors",
     searchResultsHeading: "Search Results",
@@ -56,6 +105,13 @@ const PATIENT_I18N = {
     yourActiveTokens: "Your Active Tokens",
     bookTokenBtn: "Book Token →",
     viewActiveTokenBtn: "View Active Token",
+    selectedClinicBadge: "📌 Selected Clinic",
+    aiVerifiedBadge: "✓ AI-Verified",
+    distanceAwaySuffix: "km away",
+    timingsLabel: "Timings",
+    addressLabel: "Address",
+    standardOpdHours: "Standard OPD Hours",
+    liveStatusPill: "AarogyaQ • Live Status",
     servingNow: "Serving Now",
     totalTokens: "Total Tokens",
     avgPerPatient: "Avg / Patient",
@@ -69,6 +125,12 @@ const PATIENT_I18N = {
     patientNameLabel: "Patient Name *",
     patientPhoneLabel: "Verified Mobile Number *",
     getLiveTokenBtn: "Book Token →",
+    generatingTokenBtn: "Generating Token...",
+    errBookingName: "Please enter a valid patient name (at least 2 characters).",
+    errBookingPhone: "Please enter a valid 10-digit mobile number.",
+    errBookingFailedPrefix: "Could not generate token:",
+    toastTokenConfirmed: "Token confirmed!",
+    toastQueueResetRebook: "Queue reset. Please book a new token.",
     yourTokenNumber: "Your Token Number",
     tokenConfirmed: "AarogyaQ Token Confirmed",
     yourTurnBadge: "Your Turn Now",
@@ -83,66 +145,214 @@ const PATIENT_I18N = {
     cancelTokenConfirm: "Are you sure you want to cancel your token?",
     tokenCancelledToast: "Your token has been cancelled.",
     cancelTokenBlockedToast: "Token cannot be cancelled after your turn is called.",
+    errCancelFailed: "Unable to cancel token right now.",
     firstInQueue: "0 (First in Queue)",
     nextInLine: "0 (Next!)",
     doctorStartsSoon: "Doctor starts soon",
     minsSuffix: "mins",
     feesLabel: "Fees",
+    navoFeeLabel: "Navo Fee",
+    junoFeeLabel: "Juno Fee",
+    junoShortTag: "Juno",
     avgPtLabel: "Avg / Pt",
     onBreakBadge: "🟡 On Break",
     noVerifiedDocs: "No verified doctors registered yet.",
-    noMatchingDocs: "No doctors match your search or specialty filter."
-  },
-  gu: {
-    logout: "લૉગઆઉટ",
-    nearbyHeading: "નજીકના ક્લિનિક અને ડૉક્ટર્સ",
-    searchResultsHeading: "શોધ પરિણામો",
-    searchPlaceholder: "ડૉક્ટર, ક્લિનિક કે વિસ્તાર શોધો...",
-    searchButton: "શોધો",
-    clearButton: "સાફ કરો",
-    useLiveGps: "મારું લાઇવ GPS વાપરો",
-    allSpecialties: "બધી સ્પેશિયાલિટી",
-    yourActiveTokens: "તમારા ચાલુ ટોકન",
-    bookTokenBtn: "ટોકન બુક કરો →",
-    viewActiveTokenBtn: "મારું ટોકન જુઓ",
-    servingNow: "હાલ ચાલુ નંબર",
-    totalTokens: "કુલ ટોકન",
-    avgPerPatient: "સરેરાશ સમય",
-    patientsAhead: "તમારી આગળ દર્દીઓ",
-    estWaiting: "અંદાજિત સમય",
-    turnArrivedAlert: "તમારો વારો આવી ગયો છે! કેબિનમાં જાઓ.",
-    doctorBreakBanner: "ડૉક્ટર હાલ ટૂંકા બ્રેક પર છે. લાઈન થોડી વારમાં ફરી શરૂ થશે.",
-    backToDirectory: "← ડૉક્ટર યાદી પર પાછા જાઓ",
-    bookDigitalToken: "ડિજિટલ ટોકન બુક કરો",
-    bookDigitalSubtitle: "લાઈનમાં ઊભા રહ્યા વગર લાઇવ ટોકન મેળવો",
-    patientNameLabel: "દર્દીનું નામ *",
-    patientPhoneLabel: "વેરિફાઇડ મોબાઇલ નંબર *",
-    getLiveTokenBtn: "ટોકન બુક કરો →",
-    yourTokenNumber: "તમારો ટોકન નંબર",
-    tokenConfirmed: "આરોગ્યQ ટોકન કન્ફર્મ",
-    yourTurnBadge: "તમારો વારો છે",
-    youAreNextBadge: "તમે આગળ છો • તૈયાર રહો",
-    completedBadge: "મુલાકાત પૂર્ણ",
-    completedMsg: "તમારી મુલાકાત પૂર્ણ થઈ ગઈ છે. આભાર!",
-    skippedBadge: "ટોકન સ્કિપ થયું",
-    skippedMsg: "તમારું ટોકન સ્કિપ થયું છે. કૃપા કરીને રિસેપ્શન પર સંપર્ક કરો.",
-    bookAnotherToken: "બીજું ટોકન બુક કરો",
-    cancelToken: "ટોકન રદ કરો",
-    cancellingToken: "રદ થઈ રહ્યું છે...",
-    cancelTokenConfirm: "શું તમે ખરેખર તમારો ટોકન રદ કરવા માંગો છો?",
-    tokenCancelledToast: "તમારો ટોકન રદ કરવામાં આવ્યો છે.",
-    cancelTokenBlockedToast: "વારો આવી ગયા પછી ટોકન રદ કરી શકાતો નથી.",
-    firstInQueue: "0 (પહેલા નંબરે)",
-    nextInLine: "0 (હવે તમારો વારો!)",
-    doctorStartsSoon: "ડૉક્ટર થોડી વારમાં શરૂ કરશે",
-    minsSuffix: "મિનિટ",
-    feesLabel: "ફી",
-    avgPtLabel: "સરેરાશ",
-    onBreakBadge: "🟡 બ્રેક પર",
-    noVerifiedDocs: "હજુ સુધી કોઈ વેરિફાઇડ ડૉક્ટર નોંધાયેલ નથી.",
-    noMatchingDocs: "તમારી શોધ મુજબ કોઈ ડૉક્ટર મળ્યા નથી."
+    noMatchingDocs: "No doctors match your search or specialty filter.",
+    caseTypeLabel: "Case Type *",
+    navoCaseTitle: "Navo Case (New Case)",
+    junoCaseTitle: "Juno Case (Old Case)",
+    navoCaseShort: "Navo Case",
+    junoCaseShort: "Juno Case",
+    standardVisit: "Standard Visit",
+    bookingSummaryLabel: "Summary",
+    consultationFeeLabel: "Consultation Fee",
+    junoNotePrefix: "Note: Juno Case is valid only within",
+    junoNoteSuffix: "from your last visit.",
+    monthSingular: "month",
+    monthPlural: "months",
+    // Doctor Portal & Dashboard
+    docDeskDefaultClinic: "AarogyaQ Doctor Desk",
+    docDeskDefaultSub: "Clinic Login & Registration",
+    docVerifiedHeaderBadge: "✓ AI Verified",
+    docPortalBadge: "Doctor Portal",
+    docAuthTitle: "Clinic Login & Registration",
+    tabDoctorLogin: "Login",
+    tabDoctorRegister: "Register New Clinic",
+    docLoginHint: "Enter your registered 10-digit clinic mobile number (demo clinics: 9825011101–9825011106) to open your Cabin Dashboard.",
+    dLoginPhoneLabel: "Registered Mobile Number *",
+    dLoginPhonePlaceholder: "e.g., 9825011101",
+    btnDoctorLogin: "Login to Cabin Dashboard",
+    btnDoctorLoggingIn: "Logging in...",
+    errDocLoginPhone: "Please enter your registered 10-digit mobile number.",
+    errDocNotFound: "No clinic found with this mobile number. Switch to 'Register New Clinic'.",
+    errDocLoginFailed: "Login failed:",
+    toastDocWelcomeBack: "Welcome back,",
+    regNameLabel: "Full Name *",
+    regNamePlaceholder: "e.g., Dr. Aarav Patel",
+    regSpecialtyLabel: "Specialty *",
+    regDegreeLabel: "Degree *",
+    regDegreePlaceholder: "e.g., MBBS, MD",
+    regRegNoLabel: "Medical Registration No. *",
+    regRegNoPlaceholder: "e.g., G-48291",
+    regClinicNameLabel: "Clinic Name *",
+    regClinicNamePlaceholder: "e.g., City Care Clinic",
+    regPhoneLabel: "10-Digit Mobile Number *",
+    regAddressLabel: "Full Address *",
+    regAddressPlaceholder: "e.g., 204 Silver Plaza, CG Road, Ahmedabad",
+    regTimingsLabel: "Clinic Timings *",
+    regTimingsPlaceholder: "e.g., 9:00 AM - 1:00 PM, 5:00 PM - 8:00 PM",
+    regAvgMinsLabel: "Avg Mins / Patient *",
+    regFeesLabel: "Navo Case Fee (₹) *",
+    regOldCaseFeesLabel: "Juno Case Fee (₹)",
+    regOldCaseFeesPlaceholder: "Optional (same if blank)",
+    regValidityMonthsLabel: "Juno Validity (Months)",
+    regValidityHint: "0 = Hide Navo/Juno rule",
+    clinicGpsPrefix: "Clinic GPS:",
+    clinicGpsCapturing: "📍 Capturing clinic GPS...",
+    clinicGpsCaptured: "📍 Clinic GPS Captured",
+    toastClinicGpsCaptured: "Clinic GPS captured!",
+    btnCaptureGps: "Capture Current GPS",
+    regPhotoTitle: "Doctor Photo / Degree ID Upload (AI Verification) *",
+    regPhotoSub: "Verified locally and resized to 120x120 JPEG (no Firebase Storage required).",
+    aiVerifyInitial: "Running AI Verification...",
+    aiStep1Default: "Checking image clarity",
+    aiStep2Default: "Validating Degree & Medical Registration format",
+    aiStep3Default: "AI Verified",
+    btnRegUploadPrompt: "Upload Degree Photo for AI Verification to Register",
+    btnRegVerifying: "Running AI Verification...",
+    btnRegClearerPhoto: "Upload a Clearer Degree Photo",
+    btnRegSubmitReady: "Complete Registration & Open Dashboard",
+    btnRegCreating: "Creating Verified Clinic...",
+    errPhotoType: "Please upload an image file (JPG, PNG, or WEBP) of your Medical Degree / ID.",
+    errPhotoSize: "Image file must be non-empty and under 10 MB.",
+    errPhotoUnreadable: "Could not read image clarity. Please select a valid degree photo.",
+    aiStep1Head: "Step 1/3: Checking image clarity...",
+    aiStep1Active: "Checking image clarity...",
+    aiStep1FailHead: "Image clarity check failed",
+    aiStep1LowRes: "Image resolution too low. Upload clearer photo.",
+    aiStep2Head: "Step 2/3: Validating Degree & Medical Registration format...",
+    aiStep2Active: "Validating Degree & Medical Registration format...",
+    aiStep2Validated: "Validated Degree & Reg No.",
+    aiStep2Fallback: "Document layout validated (Degree & Reg No. checked on submit)",
+    aiStep3Head: "Step 3/3: AI Verification Complete",
+    toastDegreeVerified: "Degree AI-Verified!",
+    errRegName: "Please enter the doctor's full name.",
+    errRegDegree: "Please enter a valid medical degree (e.g., MBBS, MD).",
+    errRegNo: "Medical Registration No. must be 4–40 characters (letters, numbers, '-' or '/').",
+    errRegClinicDetails: "Please enter complete Clinic Name, Full Address, and Clinic Timings.",
+    errRegNumbers: "Enter valid Consultation Fees (>= 0), Juno Validity (0–24 months), and Avg Minutes (1–60).",
+    errRegPhone: "Please enter a valid 10-digit mobile number.",
+    errRegAiPhoto: "Please upload your Degree / ID photo and wait for AI Verification to finish.",
+    errRegDuplicatePhone: "This mobile number is already registered. Please use the Login tab.",
+    toastClinicRegistered: "Clinic registered & AI-Verified!",
+    errRegFailed: "Registration failed:",
+    statTotalPatientsLabel: "Total Patients Today",
+    statOnlineVsWalkinLabel: "Online vs Walk-in",
+    statEstValueLabel: "Est. Consultation Value",
+    statOnlineShort: "Online",
+    statWalkinShort: "Walk-in",
+    clinicOpenBtn: "🟢 Clinic Open",
+    clinicBreakBtn: "🟡 On Break (15m)",
+    copyClinicLinkBtn: "Copy Clinic Patient Link",
+    resetQueueBtn: "Reset Queue",
+    cabinControlTitle: "Doctor Cabin Control",
+    currentlyInsideCabinLabel: "Currently Inside Cabin",
+    totalIssuedLabel: "Total Issued:",
+    waitingStatLabel: "Waiting:",
+    patientInsideFallback: "Patient Inside",
+    noActiveConsultation: "No active consultation yet",
+    callNextPrefix: "Call Next Patient",
+    noPatientsWaitingBtn: "No Patients Waiting",
+    walkinCounterTitle: "Walk-In & Emergency Counter",
+    walkinPlaceholder: "Walk-in / Emergency Patient Name",
+    btnWalkIn: "+ Walk-in",
+    btnEmergency: "+ Emergency",
+    receptionQrTitle: "Clinic Reception QR",
+    receptionQrDesc: "Patients can scan this QR code at reception to open your clinic booking page directly.",
+    copyPatientLinkQrBtn: "Copy Patient Link",
+    liveQueueTitle: "Live Patient Queue",
+    liveQueueSubtitle: "Online OTP & Walk-in tokens sync live",
+    filterAll: "All",
+    filterWaiting: "Waiting",
+    filterDone: "Done",
+    emptyQueueMsg: "No tokens booked yet...",
+    emptyFilterMsg: "No patients in this filter.",
+    statusWaiting: "Waiting",
+    statusInCabin: "In Cabin",
+    statusDone: "Done",
+    statusSkipped: "Skipped",
+    emergencyBadge: "🚨 EMERGENCY",
+    typeEmergency: "Emergency",
+    typeOnline: "Online",
+    typeWalkin: "Walk-in",
+    counterLabel: "Counter",
+    btnRestore: "Restore",
+    btnSkip: "Skip",
+    toastNoWaiting: "No patients waiting in queue!",
+    toastCalledToken: "Called Token",
+    toastAlreadyMoved: "This token has already passed in the queue.",
+    toastTokenSkipped: "Token skipped",
+    toastTokenRestored: "Token restored to queue",
+    confirmResetQueue: "Clear all tokens for this clinic and reset to #0?",
+    toastQueueResetDone: "Queue reset to #0",
+    toastLinkCopied: "Clinic patient link copied!",
+    toastBreakOn: "🟡 Clinic set to On Break (15m)",
+    toastBreakOff: "🟢 Clinic is now Open",
+    walkinDefaultName: "Walk-in Patient",
+    emergencyDefaultName: "Emergency Patient",
+    toastWalkinAdded: "Walk-in added",
+    toastEmergencyPlaced: "placed next in queue!"
   },
   hi: {
+    dismiss: "बंद करें",
+    connecting: "कनेक्ट हो रहा है...",
+    syncFirebaseLive: "Firebase लाइव",
+    syncFirebaseError: "Firebase त्रुटि",
+    syncDemoMode: "लोकल डेमो मोड",
+    landingTitle: "स्मार्ट क्लिनिक कतार प्लेटफॉर्म",
+    landingSubtitle: "आगे बढ़ने के लिए अपना पोर्टल चुनें। लॉगिन के बाद मरीज़ और डॉक्टर स्क्रीन पूरी तरह अलग रहते हैं।",
+    patientRoleTitle: "मैं एक मरीज़ हूँ",
+    patientRoleDesc: "OTP से सत्यापन करें, GPS दूरी से नज़दीकी AI-सत्यापित क्लिनिक खोजें, डिजिटल टोकन बुक करें और अपनी बारी लाइव देखें।",
+    patientRoleCta: "मरीज़ पोर्टल खोलें",
+    doctorRoleTitle: "मैं एक डॉक्टर हूँ",
+    doctorRoleDesc: "AI डिग्री सत्यापन के साथ अपना क्लिनिक रजिस्टर करें या अपने रजिस्टर्ड मोबाइल से लॉगिन कर केबिन कतार संभालें।",
+    doctorRoleCta: "डॉक्टर पोर्टल खोलें",
+    patientBrandTag: "मरीज़",
+    otpVerificationLabel: "OTP सत्यापन",
+    patientVerifBadge: "मरीज़ सत्यापन",
+    verifyMobileTitle: "अपना मोबाइल नंबर सत्यापित करें",
+    verifyMobileSubtitle: "6-अंकीय OTP (सिम्युलेटेड SMS पॉपअप) पाने के लिए अपना नाम और 10-अंकीय मोबाइल नंबर दर्ज करें।",
+    fullNameLabel: "पूरा नाम *",
+    fullNamePlaceholder: "उदा., रोहन शाह",
+    mobile10Label: "10-अंकीय मोबाइल नंबर *",
+    mobilePlaceholder: "उदा., 9876543210",
+    sendOtpBtn: "OTP भेजें",
+    otpSentPrefix: "OTP भेजा गया:",
+    resendOtpBtn: "फिर से भेजें",
+    enterOtpLabel: "6-अंकीय OTP दर्ज करें *",
+    otpPlaceholder: "उदा., 123456",
+    verifyOtpBtn: "OTP सत्यापित करें और डॉक्टर देखें",
+    simSmsTitle: "सिम्युलेटेड SMS • आरोग्यQ",
+    simSmsClose: "बंद करें",
+    simSmsPrefix: "SMS नंबर",
+    simSmsOtpText: "आपका OTP है",
+    errEnterFullName: "कृपया अपना पूरा नाम लिखें (कम से कम 2 अक्षर)।",
+    errEnterMobile: "कृपया मान्य 10-अंकीय मोबाइल नंबर दर्ज करें।",
+    errRequestOtpFirst: "कृपया पहले OTP का अनुरोध करें।",
+    errOtpExpired: "OTP समाप्त हो गया। नया OTP पाने के लिए 'फिर से भेजें' दबाएं।",
+    errOtpIncorrect: "गलत 6-अंकीय OTP। कृपया SMS पॉपअप देखें।",
+    toastMobileVerified: "मोबाइल सफलतापूर्वक सत्यापित हो गया!",
+    clinicQrLinkPrefix: "क्लिनिक QR लिंक:",
+    clinicQrLinkSuffix: "तुरंत टोकन बुक करने के लिए मोबाइल सत्यापित करें।",
+    directClinicBanner: "📌 डायरेक्ट क्लिनिक लिंक मिला। आगे बढ़ने के लिए OTP से मोबाइल सत्यापित करें।",
+    verifiedDirBadge: "सत्यापित डॉक्टर निर्देशिका",
+    loadingDoctors: "सत्यापित डॉक्टर लोड हो रहे हैं...",
+    gpsDetecting: "📍 आपकी लोकेशन खोजी जा रही है...",
+    gpsDefaultCity: "चांदखेड़ा, अहमदाबाद (डिफ़ॉल्ट)",
+    gpsLiveLabel: "लाइव GPS",
+    toastGpsUpdated: "GPS द्वारा लोकेशन अपडेट हो गई!",
+    toastGpsUnavailable: "GPS उपलब्ध नहीं — चांदखेड़ा, अहमदाबाद उपयोग हो रहा है।",
+    toastGpsDenied: "GPS अनुमति नहीं मिली — चांदखेड़ा, अहमदाबाद उपयोग हो रहा है।",
     logout: "लॉगआउट",
     nearbyHeading: "नज़दीकी क्लिनिक और डॉक्टर",
     searchResultsHeading: "खोज परिणाम",
@@ -154,6 +364,13 @@ const PATIENT_I18N = {
     yourActiveTokens: "आपके सक्रिय टोकन",
     bookTokenBtn: "टोकन बुक करें →",
     viewActiveTokenBtn: "अपना टोकन देखें",
+    selectedClinicBadge: "📌 चयनित क्लिनिक",
+    aiVerifiedBadge: "✓ AI-सत्यापित",
+    distanceAwaySuffix: "किमी दूर",
+    timingsLabel: "समय",
+    addressLabel: "पता",
+    standardOpdHours: "नियमित OPD समय",
+    liveStatusPill: "आरोग्यQ • लाइव स्थिति",
     servingNow: "अभी चल रहा नंबर",
     totalTokens: "कुल टोकन",
     avgPerPatient: "औसत समय",
@@ -167,6 +384,12 @@ const PATIENT_I18N = {
     patientNameLabel: "मरीज़ का नाम *",
     patientPhoneLabel: "सत्यापित मोबाइल नंबर *",
     getLiveTokenBtn: "टोकन बुक करें →",
+    generatingTokenBtn: "टोकन बन रहा है...",
+    errBookingName: "कृपया सही मरीज़ का नाम लिखें (कम से कम 2 अक्षर)।",
+    errBookingPhone: "कृपया 10-अंकीय मान्य मोबाइल नंबर लिखें।",
+    errBookingFailedPrefix: "टोकन नहीं बन सका:",
+    toastTokenConfirmed: "टोकन कन्फर्म हो गया!",
+    toastQueueResetRebook: "कतार रीसेट हुई। कृपया नया टोकन बुक करें।",
     yourTokenNumber: "आपका टोकन नंबर",
     tokenConfirmed: "आरोग्यQ टोकन कन्फर्म",
     yourTurnBadge: "आपकी बारी है",
@@ -181,19 +404,439 @@ const PATIENT_I18N = {
     cancelTokenConfirm: "क्या आप वाकई अपना टोकन रद्द करना चाहते हैं?",
     tokenCancelledToast: "आपका टोकन रद्द कर दिया गया है।",
     cancelTokenBlockedToast: "आपकी बारी आने के बाद टोकन रद्द नहीं किया जा सकता।",
+    errCancelFailed: "अभी टोकन रद्द नहीं किया जा सकता।",
     firstInQueue: "0 (सबसे पहले)",
     nextInLine: "0 (अगली बारी!)",
     doctorStartsSoon: "डॉक्टर जल्द शुरू करेंगे",
     minsSuffix: "मिनट",
     feesLabel: "फीस",
+    navoFeeLabel: "नया केस फीस",
+    junoFeeLabel: "पुराना केस फीस",
+    junoShortTag: "पुराना केस",
     avgPtLabel: "औसत",
     onBreakBadge: "🟡 ब्रेक पर",
     noVerifiedDocs: "अभी तक कोई सत्यापित डॉक्टर पंजीकृत नहीं है।",
-    noMatchingDocs: "आपकी खोज से मेल खाने वाला कोई डॉक्टर नहीं मिला।"
+    noMatchingDocs: "आपकी खोज से मेल खाने वाला कोई डॉक्टर नहीं मिला।",
+    caseTypeLabel: "केस का प्रकार *",
+    navoCaseTitle: "नया केस",
+    junoCaseTitle: "पुराना केस",
+    navoCaseShort: "नया केस",
+    junoCaseShort: "पुराना केस",
+    standardVisit: "सामान्य विज़िट",
+    bookingSummaryLabel: "विवरण",
+    consultationFeeLabel: "परामर्श शुल्क",
+    junoNotePrefix: "नोट: पुराना केस आपकी पिछली विज़िट से केवल",
+    junoNoteSuffix: "तक ही मान्य है।",
+    monthSingular: "महीने",
+    monthPlural: "महीनों",
+    // Doctor Portal & Dashboard
+    docDeskDefaultClinic: "आरोग्यQ डॉक्टर डेस्क",
+    docDeskDefaultSub: "क्लिनिक लॉगिन और पंजीकरण",
+    docVerifiedHeaderBadge: "✓ AI सत्यापित",
+    docPortalBadge: "डॉक्टर पोर्टल",
+    docAuthTitle: "क्लिनिक लॉगिन और पंजीकरण",
+    tabDoctorLogin: "लॉगिन",
+    tabDoctorRegister: "नया क्लिनिक रजिस्टर करें",
+    docLoginHint: "अपना केबिन डैशबोर्ड खोलने के लिए रजिस्टर्ड 10-अंकीय क्लिनिक मोबाइल नंबर दर्ज करें (डेमो क्लिनिक: 9825011101–9825011106)।",
+    dLoginPhoneLabel: "रजिस्टर्ड मोबाइल नंबर *",
+    dLoginPhonePlaceholder: "उदा., 9825011101",
+    btnDoctorLogin: "केबिन डैशबोर्ड में लॉगिन करें",
+    btnDoctorLoggingIn: "लॉगिन हो रहा है...",
+    errDocLoginPhone: "कृपया अपना रजिस्टर्ड 10-अंकीय मोबाइल नंबर लिखें।",
+    errDocNotFound: "इस मोबाइल नंबर से कोई क्लिनिक नहीं मिला। 'नया क्लिनिक रजिस्टर करें' चुनें।",
+    errDocLoginFailed: "लॉगिन विफल:",
+    toastDocWelcomeBack: "वापसी पर स्वागत है,",
+    regNameLabel: "पूरा नाम *",
+    regNamePlaceholder: "उदा., डॉ. आरव पटेल",
+    regSpecialtyLabel: "विशेषज्ञता *",
+    regDegreeLabel: "डिग्री *",
+    regDegreePlaceholder: "उदा., MBBS, MD",
+    regRegNoLabel: "मेडिकल रजिस्ट्रेशन नं. *",
+    regRegNoPlaceholder: "उदा., G-48291",
+    regClinicNameLabel: "क्लिनिक का नाम *",
+    regClinicNamePlaceholder: "उदा., सिटी केयर क्लिनिक",
+    regPhoneLabel: "10-अंकीय मोबाइल नंबर *",
+    regAddressLabel: "पूरा पता *",
+    regAddressPlaceholder: "उदा., 204 सिल्वर प्लाज़ा, सीजी रोड, अहमदाबाद",
+    regTimingsLabel: "क्लिनिक समय *",
+    regTimingsPlaceholder: "उदा., 9:00 AM - 1:00 PM, 5:00 PM - 8:00 PM",
+    regAvgMinsLabel: "औसत मिनट / मरीज़ *",
+    regFeesLabel: "नया केस फीस (₹) *",
+    regOldCaseFeesLabel: "पुराना केस फीस (₹)",
+    regOldCaseFeesPlaceholder: "वैकल्पिक (खाली रहने पर समान)",
+    regValidityMonthsLabel: "पुराना केस वैधता (महीने)",
+    regValidityHint: "0 = नया/पुराना नियम छुपाएं",
+    clinicGpsPrefix: "क्लिनिक GPS:",
+    clinicGpsCapturing: "📍 क्लिनिक GPS लिया जा रहा है...",
+    clinicGpsCaptured: "📍 क्लिनिक GPS कैप्चर हो गया",
+    toastClinicGpsCaptured: "क्लिनिक GPS कैप्चर हो गया!",
+    btnCaptureGps: "वर्तमान GPS लें",
+    regPhotoTitle: "डॉक्टर फोटो / डिग्री ID अपलोड (AI सत्यापन) *",
+    regPhotoSub: "स्थानीय रूप से सत्यापित और 120x120 JPEG में रीसाइज़ (Firebase Storage की आवश्यकता नहीं)।",
+    aiVerifyInitial: "AI सत्यापन चल रहा है...",
+    aiStep1Default: "छवि की स्पष्टता जांचना",
+    aiStep2Default: "डिग्री और मेडिकल रजिस्ट्रेशन प्रारूप जांचना",
+    aiStep3Default: "AI सत्यापित",
+    btnRegUploadPrompt: "पंजीकरण के लिए डिग्री फोटो अपलोड कर AI सत्यापन पूरा करें",
+    btnRegVerifying: "AI सत्यापन चल रहा है...",
+    btnRegClearerPhoto: "साफ़ डिग्री फोटो अपलोड करें",
+    btnRegSubmitReady: "पंजीकरण पूरा करें और डैशबोर्ड खोलें",
+    btnRegCreating: "सत्यापित क्लिनिक बन रहा है...",
+    errPhotoType: "कृपया अपनी मेडिकल डिग्री / ID की छवि फ़ाइल (JPG, PNG, या WEBP) अपलोड करें।",
+    errPhotoSize: "छवि फ़ाइल खाली नहीं होनी चाहिए और 10 MB से कम होनी चाहिए।",
+    errPhotoUnreadable: "छवि स्पष्टता नहीं पढ़ी जा सकी। कृपया मान्य डिग्री फोटो चुनें।",
+    aiStep1Head: "चरण 1/3: छवि की स्पष्टता जांच रहा है...",
+    aiStep1Active: "छवि की स्पष्टता जांच रहा है...",
+    aiStep1FailHead: "छवि स्पष्टता जांच विफल",
+    aiStep1LowRes: "छवि का रिज़ॉल्यूशन बहुत कम है। कृपया साफ़ फोटो अपलोड करें।",
+    aiStep2Head: "चरण 2/3: डिग्री और मेडिकल रजिस्ट्रेशन प्रारूप जांच रहा है...",
+    aiStep2Active: "डिग्री और मेडिकल रजिस्ट्रेशन प्रारूप जांच रहा है...",
+    aiStep2Validated: "डिग्री और रजि. नं. सत्यापित",
+    aiStep2Fallback: "दस्तावेज़ लेआउट मान्य (सबमिट पर डिग्री और रजि. नं. जांच होगी)",
+    aiStep3Head: "चरण 3/3: AI सत्यापन पूर्ण",
+    toastDegreeVerified: "डिग्री AI-सत्यापित हो गई!",
+    errRegName: "कृपया डॉक्टर का पूरा नाम लिखें।",
+    errRegDegree: "कृपया मान्य मेडिकल डिग्री लिखें (उदा., MBBS, MD)।",
+    errRegNo: "मेडिकल रजिस्ट्रेशन नं. 4–40 अक्षरों का होना चाहिए (अक्षर, अंक, '-' या '/')।",
+    errRegClinicDetails: "कृपया क्लिनिक का नाम, पूरा पता और समय भरें।",
+    errRegNumbers: "कृपया मान्य फीस (>= 0), पुराना केस वैधता (0–24 महीने), और औसत मिनट (1–60) भरें।",
+    errRegPhone: "कृपया मान्य 10-अंकीय मोबाइल नंबर दर्ज करें।",
+    errRegAiPhoto: "कृपया अपनी डिग्री / ID फोटो अपलोड करें और AI सत्यापन पूरा होने दें।",
+    errRegDuplicatePhone: "यह मोबाइल नंबर पहले से पंजीकृत है। कृपया लॉगिन टैब का उपयोग करें।",
+    toastClinicRegistered: "क्लिनिक पंजीकृत और AI-सत्यापित हो गया!",
+    errRegFailed: "पंजीकरण विफल:",
+    statTotalPatientsLabel: "आज के कुल मरीज़",
+    statOnlineVsWalkinLabel: "ऑनलाइन बनाम वॉक-इन",
+    statEstValueLabel: "अनुमानित परामर्श राशि",
+    statOnlineShort: "ऑनलाइन",
+    statWalkinShort: "वॉक-इन",
+    clinicOpenBtn: "🟢 क्लिनिक खुला है",
+    clinicBreakBtn: "🟡 ब्रेक पर (15 मि.)",
+    copyClinicLinkBtn: "क्लिनिक लिंक कॉपी करें",
+    resetQueueBtn: "कतार रीसेट करें",
+    cabinControlTitle: "डॉक्टर केबिन नियंत्रण",
+    currentlyInsideCabinLabel: "अभी केबिन के अंदर",
+    totalIssuedLabel: "कुल जारी:",
+    waitingStatLabel: "प्रतीक्षारत:",
+    patientInsideFallback: "मरीज़ अंदर हैं",
+    noActiveConsultation: "अभी कोई सक्रिय परामर्श नहीं",
+    callNextPrefix: "अगले मरीज़ को बुलाएं",
+    noPatientsWaitingBtn: "कोई मरीज़ प्रतीक्षा में नहीं",
+    walkinCounterTitle: "वॉक-इन और इमरजेंसी काउंटर",
+    walkinPlaceholder: "वॉक-इन / इमरजेंसी मरीज़ का नाम",
+    btnWalkIn: "+ वॉक-इन",
+    btnEmergency: "+ इमरजेंसी",
+    receptionQrTitle: "क्लिनिक रिसेप्शन QR",
+    receptionQrDesc: "मरीज़ सीधे आपका बुकिंग पेज खोलने के लिए रिसेप्शन पर यह QR स्कैन कर सकते हैं।",
+    copyPatientLinkQrBtn: "मरीज़ लिंक कॉपी करें",
+    liveQueueTitle: "लाइव मरीज़ कतार",
+    liveQueueSubtitle: "ऑनलाइन OTP और वॉक-इन टोकन लाइव सिंक होते हैं",
+    filterAll: "सभी",
+    filterWaiting: "प्रतीक्षारत",
+    filterDone: "पूर्ण",
+    emptyQueueMsg: "अभी तक कोई टोकन बुक नहीं हुआ है...",
+    emptyFilterMsg: "इस फ़िल्टर में कोई मरीज़ नहीं है।",
+    statusWaiting: "प्रतीक्षारत",
+    statusInCabin: "केबिन में",
+    statusDone: "पूर्ण",
+    statusSkipped: "स्किप",
+    emergencyBadge: "🚨 इमरजेंसी",
+    typeEmergency: "इमरजेंसी",
+    typeOnline: "ऑनलाइन",
+    typeWalkin: "वॉक-इन",
+    counterLabel: "काउंटर",
+    btnRestore: "वापस लें",
+    btnSkip: "स्किप",
+    toastNoWaiting: "कतार में कोई मरीज़ प्रतीक्षारत नहीं है!",
+    toastCalledToken: "बुलाया गया टोकन",
+    toastAlreadyMoved: "यह टोकन कतार में पहले ही आगे निकल चुका है।",
+    toastTokenSkipped: "टोकन स्किप किया गया",
+    toastTokenRestored: "टोकन वापस कतार में जोड़ा गया",
+    confirmResetQueue: "क्या आप इस क्लिनिक के सभी टोकन हटाकर #0 से फिर शुरू करना चाहते हैं?",
+    toastQueueResetDone: "कतार #0 पर रीसेट हो गई",
+    toastLinkCopied: "क्लिनिक मरीज़ लिंक कॉपी हो गया!",
+    toastBreakOn: "🟡 क्लिनिक ब्रेक पर सेट (15 मिनट)",
+    toastBreakOff: "🟢 क्लिनिक अब खुला है",
+    walkinDefaultName: "वॉक-इन मरीज़",
+    emergencyDefaultName: "इमरजेंसी मरीज़",
+    toastWalkinAdded: "वॉक-इन जोड़ा गया",
+    toastEmergencyPlaced: "को कतार में सबसे आगे रखा गया!"
+  },
+  gu: {
+    dismiss: "બંધ કરો",
+    connecting: "કનેક્ટ થઈ રહ્યું છે...",
+    syncFirebaseLive: "Firebase લાઇવ",
+    syncFirebaseError: "Firebase ભૂલ",
+    syncDemoMode: "લોકલ ડેમો મોડ",
+    landingTitle: "સ્માર્ટ ક્લિનિક કતાર પ્લેટફોર્મ",
+    landingSubtitle: "આગળ વધવા માટે તમારું પોર્ટલ પસંદ કરો. લૉગિન કર્યા પછી દર્દી અને ડૉક્ટર સ્ક્રીન સંપૂર્ણપણે અલગ રહે છે.",
+    patientRoleTitle: "હું દર્દી છું",
+    patientRoleDesc: "OTP થી વેરિફાય કરો, GPS અંતર મુજબ નજીકના AI-વેરિફાઇડ ક્લિનિક શોધો, ડિજિટલ ટોકન બુક કરો અને લાઇવ વારો જુઓ.",
+    patientRoleCta: "દર્દી પોર્ટલ ખોલો",
+    doctorRoleTitle: "હું ડૉક્ટર છું",
+    doctorRoleDesc: "AI ડિગ્રી વેરિફિકેશન સાથે તમારું ક્લિનિક રજીસ્ટર કરો અથવા રજીસ્ટર્ડ મોબાઇલથી લૉગિન કરી કેબિન કતાર સંભાળો.",
+    doctorRoleCta: "ડૉક્ટર પોર્ટલ ખોલો",
+    patientBrandTag: "દર્દી",
+    otpVerificationLabel: "OTP વેરિફિકેશન",
+    patientVerifBadge: "દર્દી વેરિફિકેશન",
+    verifyMobileTitle: "તમારો મોબાઇલ નંબર વેરિફાય કરો",
+    verifyMobileSubtitle: "6-અંકનો OTP (સિમ્યુલેટેડ SMS પોપઅપ) મેળવવા તમારું નામ અને 10-અંકનો મોબાઇલ નંબર દાખલ કરો.",
+    fullNameLabel: "પૂરું નામ *",
+    fullNamePlaceholder: "દા.ત., રોહન શાહ",
+    mobile10Label: "10-અંકનો મોબાઇલ નંબર *",
+    mobilePlaceholder: "દા.ત., 9876543210",
+    sendOtpBtn: "OTP મોકલો",
+    otpSentPrefix: "OTP મોકલ્યો:",
+    resendOtpBtn: "ફરી મોકલો",
+    enterOtpLabel: "6-અંકનો OTP દાખલ કરો *",
+    otpPlaceholder: "દા.ત., 123456",
+    verifyOtpBtn: "OTP વેરિફાય કરો અને ડૉક્ટર જુઓ",
+    simSmsTitle: "સિમ્યુલેટેડ SMS • આરોગ્યQ",
+    simSmsClose: "બંધ કરો",
+    simSmsPrefix: "SMS નંબર",
+    simSmsOtpText: "તમારો OTP છે",
+    errEnterFullName: "કૃપા કરીને તમારું પૂરું નામ લખો (ઓછામાં ઓછા 2 અક્ષર).",
+    errEnterMobile: "કૃપા કરીને માન્ય 10-અંકનો મોબાઇલ નંબર દાખલ કરો.",
+    errRequestOtpFirst: "કૃપા કરીને પહેલા OTP ની વિનંતી કરો.",
+    errOtpExpired: "OTP સમય સમાપ્ત થયો. નવો OTP મેળવવા 'ફરી મોકલો' દબાવો.",
+    errOtpIncorrect: "ખોટો 6-અંકનો OTP. કૃપા કરીને SMS પોપઅપ જુઓ.",
+    toastMobileVerified: "મોબાઇલ સફળતાપૂર્વક વેરિફાય થઈ ગયો!",
+    clinicQrLinkPrefix: "ક્લિનિક QR લિંક:",
+    clinicQrLinkSuffix: "તરત બુક કરવા માટે મોબાઇલ વેરિફાય કરો.",
+    directClinicBanner: "📌 ડાયરેક્ટ ક્લિનિક લિંક મળી. આગળ વધવા OTP થી મોબાઇલ વેરિફાય કરો.",
+    verifiedDirBadge: "વેરિફાઇડ ડૉક્ટર ડિરેક્ટરી",
+    loadingDoctors: "વેરિફાઇડ ડૉક્ટર્સ લોડ થઈ રહ્યા છે...",
+    gpsDetecting: "📍 તમારું લોકેશન શોધાઈ રહ્યું છે...",
+    gpsDefaultCity: "ચાંદખેડા, અમદાવાદ (ડિફોલ્ટ)",
+    gpsLiveLabel: "લાઇવ GPS",
+    toastGpsUpdated: "GPS દ્વારા લોકેશન અપડેટ થઈ ગયું!",
+    toastGpsUnavailable: "GPS ઉપલબ્ધ નથી — ચાંદખેડા, અમદાવાદ વપરાઈ રહ્યું છે.",
+    toastGpsDenied: "GPS મંજૂરી નથી — ચાંદખેડા, અમદાવાદ વપરાઈ રહ્યું છે.",
+    logout: "લૉગઆઉટ",
+    nearbyHeading: "નજીકના ક્લિનિક અને ડૉક્ટર્સ",
+    searchResultsHeading: "શોધ પરિણામો",
+    searchPlaceholder: "ડૉક્ટર, ક્લિનિક કે વિસ્તાર શોધો...",
+    searchButton: "શોધો",
+    clearButton: "સાફ કરો",
+    useLiveGps: "મારું લાઇવ GPS વાપરો",
+    allSpecialties: "બધી સ્પેશિયાલિટી",
+    yourActiveTokens: "તમારા ચાલુ ટોકન",
+    bookTokenBtn: "ટોકન બુક કરો →",
+    viewActiveTokenBtn: "મારું ટોકન જુઓ",
+    selectedClinicBadge: "📌 પસંદ કરેલ ક્લિનિક",
+    aiVerifiedBadge: "✓ AI-વેરિફાઇડ",
+    distanceAwaySuffix: "કિમી દૂર",
+    timingsLabel: "સમય",
+    addressLabel: "સરનામું",
+    standardOpdHours: "નિયમિત OPD સમય",
+    liveStatusPill: "આરોગ્યQ • લાઇવ સ્થિતિ",
+    servingNow: "હાલ ચાલુ નંબર",
+    totalTokens: "કુલ ટોકન",
+    avgPerPatient: "સરેરાશ સમય",
+    patientsAhead: "તમારી આગળ દર્દીઓ",
+    estWaiting: "અંદાજિત સમય",
+    turnArrivedAlert: "તમારો વારો આવી ગયો છે! કેબિનમાં જાઓ.",
+    doctorBreakBanner: "ડૉક્ટર હાલ ટૂંકા બ્રેક પર છે. લાઈન થોડી વારમાં ફરી શરૂ થશે.",
+    backToDirectory: "← ડૉક્ટર યાદી પર પાછા જાઓ",
+    bookDigitalToken: "ડિજિટલ ટોકન બુક કરો",
+    bookDigitalSubtitle: "લાઈનમાં ઊભા રહ્યા વગર લાઇવ ટોકન મેળવો",
+    patientNameLabel: "દર્દીનું નામ *",
+    patientPhoneLabel: "વેરિફાઇડ મોબાઇલ નંબર *",
+    getLiveTokenBtn: "ટોકન બુક કરો →",
+    generatingTokenBtn: "ટોકન બની રહ્યું છે...",
+    errBookingName: "કૃપા કરીને સાચું દર્દીનું નામ લખો (ઓછામાં ઓછા 2 અક્ષર).",
+    errBookingPhone: "કૃપા કરીને 10-અંકનો માન્ય મોબાઇલ નંબર લખો.",
+    errBookingFailedPrefix: "ટોકન બની શક્યું નહીં:",
+    toastTokenConfirmed: "ટોકન કન્ફર્મ થયું!",
+    toastQueueResetRebook: "કતાર રીસેટ થઈ. કૃપા કરીને નવું ટોકન બુક કરો.",
+    yourTokenNumber: "તમારો ટોકન નંબર",
+    tokenConfirmed: "આરોગ્યQ ટોકન કન્ફર્મ",
+    yourTurnBadge: "તમારો વારો છે",
+    youAreNextBadge: "તમે આગળ છો • તૈયાર રહો",
+    completedBadge: "મુલાકાત પૂર્ણ",
+    completedMsg: "તમારી મુલાકાત પૂર્ણ થઈ ગઈ છે. આભાર!",
+    skippedBadge: "ટોકન સ્કિપ થયું",
+    skippedMsg: "તમારું ટોકન સ્કિપ થયું છે. કૃપા કરીને રિસેપ્શન પર સંપર્ક કરો.",
+    bookAnotherToken: "બીજું ટોકન બુક કરો",
+    cancelToken: "ટોકન રદ કરો",
+    cancellingToken: "રદ થઈ રહ્યું છે...",
+    cancelTokenConfirm: "શું તમે ખરેખર તમારો ટોકન રદ કરવા માંગો છો?",
+    tokenCancelledToast: "તમારો ટોકન રદ કરવામાં આવ્યો છે.",
+    cancelTokenBlockedToast: "વારો આવી ગયા પછી ટોકન રદ કરી શકાતો નથી.",
+    errCancelFailed: "હાલમાં ટોકન રદ થઈ શક્યો નહીં.",
+    firstInQueue: "0 (પહેલા નંબરે)",
+    nextInLine: "0 (હવે તમારો વારો!)",
+    doctorStartsSoon: "ડૉક્ટર થોડી વારમાં શરૂ કરશે",
+    minsSuffix: "મિનિટ",
+    feesLabel: "ફી",
+    navoFeeLabel: "નવો કેસ ફી",
+    junoFeeLabel: "જૂનો કેસ ફી",
+    junoShortTag: "જૂનો કેસ",
+    avgPtLabel: "સરેરાશ",
+    onBreakBadge: "🟡 બ્રેક પર",
+    noVerifiedDocs: "હજુ સુધી કોઈ વેરિફાઇડ ડૉક્ટર નોંધાયેલ નથી.",
+    noMatchingDocs: "તમારી શોધ મુજબ કોઈ ડૉક્ટર મળ્યા નથી.",
+    caseTypeLabel: "કેસનો પ્રકાર *",
+    navoCaseTitle: "નવો કેસ",
+    junoCaseTitle: "જૂનો કેસ",
+    navoCaseShort: "નવો કેસ",
+    junoCaseShort: "જૂનો કેસ",
+    standardVisit: "સામાન્ય મુલાકાત",
+    bookingSummaryLabel: "વિગત",
+    consultationFeeLabel: "કન્સલ્ટેશન ફી",
+    junoNotePrefix: "નોંધ: જૂનો કેસ તમારી છેલ્લી મુલાકાતથી માત્ર",
+    junoNoteSuffix: "સુધી જ માન્ય રહેશે.",
+    monthSingular: "મહિના",
+    monthPlural: "મહિના",
+    // Doctor Portal & Dashboard
+    docDeskDefaultClinic: "આરોગ્યQ ડૉક્ટર ડેસ્ક",
+    docDeskDefaultSub: "ક્લિનિક લૉગિન અને રજીસ્ટ્રેશન",
+    docVerifiedHeaderBadge: "✓ AI વેરિફાઇડ",
+    docPortalBadge: "ડૉક્ટર પોર્ટલ",
+    docAuthTitle: "ક્લિનિક લૉગિન અને રજીસ્ટ્રેશન",
+    tabDoctorLogin: "લૉગિન",
+    tabDoctorRegister: "નવું ક્લિનિક રજીસ્ટર કરો",
+    docLoginHint: "તમારું કેબિન ડેશબોર્ડ ખોલવા માટે રજીસ્ટર્ડ 10-અંકનો ક્લિનિક મોબાઇલ નંબર દાખલ કરો (ડેમો ક્લિનિક: 9825011101–9825011106).",
+    dLoginPhoneLabel: "રજીસ્ટર્ડ મોબાઇલ નંબર *",
+    dLoginPhonePlaceholder: "દા.ત., 9825011101",
+    btnDoctorLogin: "કેબિન ડેશબોર્ડમાં લૉગિન કરો",
+    btnDoctorLoggingIn: "લૉગિન થઈ રહ્યું છે...",
+    errDocLoginPhone: "કૃપા કરીને તમારો રજીસ્ટર્ડ 10-અંકનો મોબાઇલ નંબર દાખલ કરો.",
+    errDocNotFound: "આ મોબાઇલ નંબર પર કોઈ ક્લિનિક મળ્યું નથી. 'નવું ક્લિનિક રજીસ્ટર કરો' પસંદ કરો.",
+    errDocLoginFailed: "લૉગિન નિષ્ફળ:",
+    toastDocWelcomeBack: "ફરી સ્વાગત છે,",
+    regNameLabel: "પૂરું નામ *",
+    regNamePlaceholder: "દા.ત., ડૉ. આરવ પટેલ",
+    regSpecialtyLabel: "સ્પેશિયાલિટી *",
+    regDegreeLabel: "ડિગ્રી *",
+    regDegreePlaceholder: "દા.ત., MBBS, MD",
+    regRegNoLabel: "મેડિકલ રજીસ્ટ્રેશન નં. *",
+    regRegNoPlaceholder: "દા.ત., G-48291",
+    regClinicNameLabel: "ક્લિનિકનું નામ *",
+    regClinicNamePlaceholder: "દા.ત., સિટી કેર ક્લિનિક",
+    regPhoneLabel: "10-અંકનો મોબાઇલ નંબર *",
+    regAddressLabel: "પૂરું સરનામું *",
+    regAddressPlaceholder: "દા.ત., 204 સિલ્વર પ્લાઝા, સીજી રોડ, અમદાવાદ",
+    regTimingsLabel: "ક્લિનિક સમય *",
+    regTimingsPlaceholder: "દા.ત., 9:00 AM - 1:00 PM, 5:00 PM - 8:00 PM",
+    regAvgMinsLabel: "સરેરાશ મિનિટ / દર્દી *",
+    regFeesLabel: "નવો કેસ ફી (₹) *",
+    regOldCaseFeesLabel: "જૂનો કેસ ફી (₹)",
+    regOldCaseFeesPlaceholder: "વૈકલ્પિક (ખાલી હોય તો સરખી)",
+    regValidityMonthsLabel: "જૂનો કેસ માન્યતા (મહિના)",
+    regValidityHint: "0 = નવો/જૂનો નિયમ છુપાવો",
+    clinicGpsPrefix: "ક્લિનિક GPS:",
+    clinicGpsCapturing: "📍 ક્લિનિક GPS લેવાઈ રહ્યું છે...",
+    clinicGpsCaptured: "📍 ક્લિનિક GPS લેવાઈ ગયું",
+    toastClinicGpsCaptured: "ક્લિનિક GPS લેવાઈ ગયું!",
+    btnCaptureGps: "હાલનું GPS લો",
+    regPhotoTitle: "ડૉક્ટર ફોટો / ડિગ્રી ID અપલોડ (AI વેરિફિકેશન) *",
+    regPhotoSub: "લોકલ વેરિફાય થઈ 120x120 JPEG માં રિસાઇઝ થાય છે (Firebase Storage વગર).",
+    aiVerifyInitial: "AI વેરિફિકેશન ચાલુ છે...",
+    aiStep1Default: "ઇમેજની સ્પષ્ટતા તપાસવી",
+    aiStep2Default: "ડિગ્રી અને મેડિકલ રજીસ્ટ્રેશન ફોર્મેટ તપાસવું",
+    aiStep3Default: "AI વેરિફાઇડ",
+    btnRegUploadPrompt: "રજીસ્ટર કરવા માટે ડિગ્રી ફોટો અપલોડ કરી AI વેરિફિકેશન કરો",
+    btnRegVerifying: "AI વેરિફિકેશન ચાલુ છે...",
+    btnRegClearerPhoto: "વધુ સ્પષ્ટ ડિગ્રી ફોટો અપલોડ કરો",
+    btnRegSubmitReady: "રજીસ્ટ્રેશન પૂર્ણ કરો અને ડેશબોર્ડ ખોલો",
+    btnRegCreating: "વેરિફાઇડ ક્લિનિક બની રહ્યું છે...",
+    errPhotoType: "કૃપા કરીને તમારી મેડિકલ ડિગ્રી / ID નો ફોટો (JPG, PNG, અથવા WEBP) અપલોડ કરો.",
+    errPhotoSize: "ફોટો ફાઇલ ખાલી ન હોવી જોઈએ અને 10 MB થી નાની હોવી જોઈએ.",
+    errPhotoUnreadable: "ફોટોની સ્પષ્ટતા વંચાઈ શકી નહીં. કૃપા કરીને સાચો ડિગ્રી ફોટો પસંદ કરો.",
+    aiStep1Head: "સ્ટેપ 1/3: ઇમેજની સ્પષ્ટતા તપાસી રહ્યું છે...",
+    aiStep1Active: "ઇમેજની સ્પષ્ટતા તપાસી રહ્યું છે...",
+    aiStep1FailHead: "ઇમેજ સ્પષ્ટતા તપાસ નિષ્ફળ",
+    aiStep1LowRes: "ઇમેજ રિઝોલ્યુશન ખૂબ ઓછું છે. વધુ સ્પષ્ટ ફોટો અપલોડ કરો.",
+    aiStep2Head: "સ્ટેપ 2/3: ડિગ્રી અને મેડિકલ રજીસ્ટ્રેશન ફોર્મેટ તપાસી રહ્યું છે...",
+    aiStep2Active: "ડિગ્રી અને મેડિકલ રજીસ્ટ્રેશન ફોર્મેટ તપાસી રહ્યું છે...",
+    aiStep2Validated: "ડિગ્રી અને રજી. નં. વેરિફાઇડ",
+    aiStep2Fallback: "ડોક્યુમેન્ટ લેઆઉટ માન્ય (સબમિટ સમયે ડિગ્રી અને રજી. નં. તપાસાશે)",
+    aiStep3Head: "સ્ટેપ 3/3: AI વેરિફિકેશન પૂર્ણ",
+    toastDegreeVerified: "ડિગ્રી AI-વેરિફાઇડ થઈ ગઈ!",
+    errRegName: "કૃપા કરીને ડૉક્ટરનું પૂરું નામ લખો.",
+    errRegDegree: "કૃપા કરીને માન્ય મેડિકલ ડિગ્રી લખો (દા.ત., MBBS, MD).",
+    errRegNo: "મેડિકલ રજીસ્ટ્રેશન નં. 4–40 અક્ષરનો હોવો જોઈએ (અક્ષરો, અંકો, '-' અથવા '/').",
+    errRegClinicDetails: "કૃપા કરીને ક્લિનિકનું નામ, પૂરું સરનામું અને સમય ભરો.",
+    errRegNumbers: "કૃપા કરીને માન્ય ફી (>= 0), જૂનો કેસ માન્યતા (0–24 મહિના) અને સરેરાશ મિનિટ (1–60) લખો.",
+    errRegPhone: "કૃપા કરીને માન્ય 10-અંકનો મોબાઇલ નંબર દાખલ કરો.",
+    errRegAiPhoto: "કૃપા કરીને ડિગ્રી / ID ફોટો અપલોડ કરો અને AI વેરિફિકેશન પૂર્ણ થવા દો.",
+    errRegDuplicatePhone: "આ મોબાઇલ નંબર પહેલેથી રજીસ્ટર છે. કૃપા કરીને લૉગિન ટેબ વાપરો.",
+    toastClinicRegistered: "ક્લિનિક રજીસ્ટર અને AI-વેરિફાઇડ થઈ ગયું!",
+    errRegFailed: "રજીસ્ટ્રેશન નિષ્ફળ:",
+    statTotalPatientsLabel: "આજના કુલ દર્દીઓ",
+    statOnlineVsWalkinLabel: "ઓનલાઇન વિરુદ્ધ વૉક-ઇન",
+    statEstValueLabel: "અંદાજિત કન્સલ્ટેશન રકમ",
+    statOnlineShort: "ઓનલાઇન",
+    statWalkinShort: "વૉક-ઇન",
+    clinicOpenBtn: "🟢 ક્લિનિક ખુલ્લું છે",
+    clinicBreakBtn: "🟡 બ્રેક પર (15 મિ.)",
+    copyClinicLinkBtn: "ક્લિનિક લિંક કોપી કરો",
+    resetQueueBtn: "કતાર રીસેટ કરો",
+    cabinControlTitle: "ડૉક્ટર કેબિન કંટ્રોલ",
+    currentlyInsideCabinLabel: "હાલ કેબિનની અંદર",
+    totalIssuedLabel: "કુલ જારી:",
+    waitingStatLabel: "પ્રતીક્ષામાં:",
+    patientInsideFallback: "દર્દી અંદર છે",
+    noActiveConsultation: "હજુ સુધી કોઈ સક્રિય તપાસ નથી",
+    callNextPrefix: "આગળના દર્દીને બોલાવો",
+    noPatientsWaitingBtn: "કોઈ દર્દી પ્રતીક્ષામાં નથી",
+    walkinCounterTitle: "વૉક-ઇન અને ઇમરજન્સી કાઉન્ટર",
+    walkinPlaceholder: "વૉક-ઇન / ઇમરજન્સી દર્દીનું નામ",
+    btnWalkIn: "+ વૉક-ઇન",
+    btnEmergency: "+ ઇમરજન્સી",
+    receptionQrTitle: "ક્લિનિક રિસેપ્શન QR",
+    receptionQrDesc: "દર્દીઓ સીધું તમારું બુકિંગ પેજ ખોલવા રિસેપ્શન પર આ QR સ્કેન કરી શકે છે.",
+    copyPatientLinkQrBtn: "દર્દી લિંક કોપી કરો",
+    liveQueueTitle: "લાઇવ દર્દી કતાર",
+    liveQueueSubtitle: "ઓનલાઇન OTP અને વૉક-ઇન ટોકન લાઇવ સિંક થાય છે",
+    filterAll: "બધા",
+    filterWaiting: "પ્રતીક્ષામાં",
+    filterDone: "પૂર્ણ",
+    emptyQueueMsg: "હજુ સુધી કોઈ ટોકન બુક થયો નથી...",
+    emptyFilterMsg: "આ ફિલ્ટરમાં કોઈ દર્દી નથી.",
+    statusWaiting: "પ્રતીક્ષામાં",
+    statusInCabin: "કેબિનમાં",
+    statusDone: "પૂર્ણ",
+    statusSkipped: "સ્કિપ",
+    emergencyBadge: "🚨 ઇમરજન્સી",
+    typeEmergency: "ઇમરજન્સી",
+    typeOnline: "ઓનલાઇન",
+    typeWalkin: "વૉક-ઇન",
+    counterLabel: "કાઉન્ટર",
+    btnRestore: "પાછા લો",
+    btnSkip: "સ્કિપ",
+    toastNoWaiting: "કતારમાં કોઈ દર્દી બાકી નથી!",
+    toastCalledToken: "બોલાવેલ ટોકન",
+    toastAlreadyMoved: "આ ટોકન કતારમાં પહેલેથી આગળ નીકળી ગયો છે.",
+    toastTokenSkipped: "ટોકન સ્કિપ થયું",
+    toastTokenRestored: "ટોકન ફરી કતારમાં લેવાયું",
+    confirmResetQueue: "શું તમે આ ક્લિનિકના બધા ટોકન સાફ કરીને #0 થી ફરી શરૂ કરવા માંગો છો?",
+    toastQueueResetDone: "કતાર #0 પર રીસેટ થઈ",
+    toastLinkCopied: "ક્લિનિક દર્દી લિંક કોપી થઈ ગઈ!",
+    toastBreakOn: "🟡 ક્લિનિક બ્રેક પર સેટ થયું (15 મિ.)",
+    toastBreakOff: "🟢 ક્લિનિક હવે ખુલ્લું છે",
+    walkinDefaultName: "વૉક-ઇન દર્દી",
+    emergencyDefaultName: "ઇમરજન્સી દર્દી",
+    toastWalkinAdded: "વૉક-ઇન ઉમેરાયું",
+    toastEmergencyPlaced: "કતારમાં સૌથી આગળ મૂકાયું!"
   }
 };
 
-function loadPatientLanguage() {
+const PATIENT_I18N = APP_I18N;
+
+const SPECIALTY_I18N = {
+  Pediatrician: { en: "Pediatrician", hi: "बाल रोग विशेषज्ञ (Pediatrician)", gu: "બાળ રોગ નિષ્ણાત (Pediatrician)" },
+  Gynecologist: { en: "Gynecologist", hi: "स्त्री रोग विशेषज्ञ (Gynecologist)", gu: "સ્ત્રી રોગ નિષ્ણાત (Gynecologist)" },
+  "General Physician": { en: "General Physician", hi: "सामान्य चिकित्सक (General Physician)", gu: "જનરલ ફિઝિશિયન (General Physician)" },
+  Dentist: { en: "Dentist", hi: "दंत चिकित्सक (Dentist)", gu: "ડેન્ટિસ્ટ (Dentist)" },
+  Orthopedic: { en: "Orthopedic", hi: "हड्डी रोग विशेषज्ञ (Orthopedic)", gu: "હાડકાના નિષ્ણાત (Orthopedic)" },
+  Dermatologist: { en: "Dermatologist", hi: "त्वचा विशेषज्ञ (Dermatologist)", gu: "ચામડીના નિષ્ણાત (Dermatologist)" },
+  ENT: { en: "ENT", hi: "कान-नाक-गला विशेषज्ञ (ENT)", gu: "કાન-નાક-ગળા નિષ્ણાત (ENT)" },
+  Cardiologist: { en: "Cardiologist", hi: "हृदय रोग विशेषज्ञ (Cardiologist)", gu: "હૃદય રોગ નિષ્ણાત (Cardiologist)" }
+};
+
+function loadAppLanguage() {
   try {
     const saved = localStorage.getItem(LANG_STORAGE_KEY);
     return saved === "gu" || saved === "hi" || saved === "en" ? saved : "en";
@@ -202,11 +845,21 @@ function loadPatientLanguage() {
   }
 }
 
-let patientLang = loadPatientLanguage();
+let patientLang = loadAppLanguage();
+let currentSyncStatus = "connecting";
 
-function tPatient(key) {
-  const dict = PATIENT_I18N[patientLang] || PATIENT_I18N.en;
-  return dict[key] !== undefined ? dict[key] : PATIENT_I18N.en[key] || key;
+function t(key) {
+  const dict = APP_I18N[patientLang] || APP_I18N.en;
+  return dict[key] !== undefined ? dict[key] : APP_I18N.en[key] || key;
+}
+
+const tPatient = t;
+
+function tSpecialty(specialty) {
+  if (!specialty) return "";
+  const entry = SPECIALTY_I18N[specialty];
+  if (!entry) return specialty;
+  return entry[patientLang] || entry.en || specialty;
 }
 
 const isFirebaseConfigured = Boolean(
@@ -226,6 +879,7 @@ let doctorsLoaded = false;
 let verifiedPatient = null; // { name, phone }
 let pendingOtp = null; // { code, name, phone, expiresAt }
 let selectedDoctorId = null;
+let selectedCaseType = "navo"; // "navo" | "juno"
 let clinicHighlightId = null;
 
 let patientCoords = { ...DEFAULT_COORDS };
@@ -272,6 +926,35 @@ function getDoctorDistanceKm(doctor) {
   const dLat = Number.isFinite(Number(doctor && doctor.lat)) ? Number(doctor.lat) : DEFAULT_COORDS.lat;
   const dLng = Number.isFinite(Number(doctor && doctor.lng)) ? Number(doctor.lng) : DEFAULT_COORDS.lng;
   return haversineKm(patientCoords.lat, patientCoords.lng, dLat, dLng);
+}
+
+function getDoctorCaseValidityMonths(doctor) {
+  if (!doctor || doctor.caseValidityMonths === null || doctor.caseValidityMonths === undefined) {
+    return 0;
+  }
+  const months = Number(doctor.caseValidityMonths);
+  return Number.isFinite(months) && months > 0 ? Math.floor(months) : 0;
+}
+
+function doctorHasCaseTypeRule(doctor) {
+  return getDoctorCaseValidityMonths(doctor) > 0;
+}
+
+function getCaseFeeAmount(doctor, caseType = "navo") {
+  const baseFee = Number(doctor && doctor.fees) || 0;
+  if (!doctorHasCaseTypeRule(doctor) || caseType !== "juno") {
+    return baseFee;
+  }
+  if (doctor.old_case_fees !== undefined && doctor.old_case_fees !== null && doctor.old_case_fees !== "") {
+    const oldFee = Number(doctor.old_case_fees);
+    if (Number.isFinite(oldFee) && oldFee >= 0) return oldFee;
+  }
+  return baseFee;
+}
+
+function formatJunoValidityNote(months) {
+  const unit = months === 1 ? tPatient("monthSingular") : tPatient("monthPlural");
+  return `${tPatient("junoNotePrefix")} ${months} ${unit} ${tPatient("junoNoteSuffix")}`;
 }
 
 function createDoctorPortraitSvg({ bg, accent, skin, hair, hairStyle = "short", glasses = false, tieColor = "#2563eb" }) {
@@ -356,6 +1039,8 @@ function buildSeedDoctors() {
         address: "Near Valinath Chowk, Chandkheda, Ahmedabad",
         timings: "10:00 AM - 1:30 PM, 5:30 PM - 8:30 PM",
         fees: 400,
+        old_case_fees: 250,
+        caseValidityMonths: 1,
         avg_mins: 7,
         phone: "9825011101",
         lat: 23.1116,
@@ -387,6 +1072,8 @@ function buildSeedDoctors() {
         address: "Zundal Circle, SP Ring Road, Ahmedabad",
         timings: "10:30 AM - 2:00 PM, 6:00 PM - 8:30 PM",
         fees: 500,
+        old_case_fees: 350,
+        caseValidityMonths: 3,
         avg_mins: 10,
         phone: "9825011102",
         lat: 23.1285,
@@ -418,6 +1105,8 @@ function buildSeedDoctors() {
         address: "Motera Stadium Road, Motera, Ahmedabad",
         timings: "9:30 AM - 1:00 PM, 5:00 PM - 9:00 PM",
         fees: 300,
+        old_case_fees: 200,
+        caseValidityMonths: 1,
         avg_mins: 6,
         phone: "9825011103",
         lat: 23.0977,
@@ -449,6 +1138,8 @@ function buildSeedDoctors() {
         address: "Ramnagar, Sabarmati, Ahmedabad",
         timings: "10:00 AM - 1:00 PM, 4:30 PM - 8:00 PM",
         fees: 250,
+        old_case_fees: 250,
+        caseValidityMonths: 0,
         avg_mins: 12,
         phone: "9825011104",
         lat: 23.0815,
@@ -480,6 +1171,8 @@ function buildSeedDoctors() {
         address: "SG Highway, Gota, Ahmedabad",
         timings: "11:00 AM - 2:00 PM, 6:00 PM - 8:30 PM",
         fees: 600,
+        old_case_fees: 400,
+        caseValidityMonths: 2,
         avg_mins: 8,
         phone: "9825011105",
         lat: 23.0989,
@@ -511,6 +1204,8 @@ function buildSeedDoctors() {
         address: "CG Road, Navrangpura, Ahmedabad",
         timings: "11:00 AM - 2:30 PM, 5:30 PM - 8:00 PM",
         fees: 550,
+        old_case_fees: 350,
+        caseValidityMonths: 2,
         avg_mins: 8,
         phone: "9825011106",
         lat: 23.0365,
@@ -563,56 +1258,68 @@ function normalizePhone10(raw) {
 }
 
 function setSyncStatus(status) {
+  currentSyncStatus = status || "connecting";
   const landingBadge = document.getElementById("landingSyncBadge");
   const pBadge = document.getElementById("pSyncModeBadge");
   const pDot = document.getElementById("pLiveDot");
   const dBadge = document.getElementById("dSyncModeBadge");
 
   if (status === "firebase_live") {
+    const label = t("syncFirebaseLive");
     if (landingBadge) {
-      landingBadge.textContent = "Firebase Live";
+      landingBadge.textContent = label;
       landingBadge.className = "text-emerald-300";
     }
     if (pBadge) {
-      pBadge.textContent = "Firebase Live";
+      pBadge.textContent = label;
     }
     if (pDot) {
       pDot.className = "h-2 w-2 rounded-full bg-emerald-300 animate-pulse";
     }
     if (dBadge) {
-      dBadge.textContent = "Firebase Live";
+      dBadge.textContent = label;
       dBadge.className = "text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-900/60 text-emerald-300 border border-emerald-700 shrink-0";
     }
   } else if (status === "firebase_error") {
+    const label = t("syncFirebaseError");
     if (landingBadge) {
-      landingBadge.textContent = "Firebase Error";
+      landingBadge.textContent = label;
       landingBadge.className = "text-rose-300";
     }
     if (pBadge) {
-      pBadge.textContent = "Firebase Error";
+      pBadge.textContent = label;
     }
     if (pDot) {
       pDot.className = "h-2 w-2 rounded-full bg-rose-400";
     }
     if (dBadge) {
-      dBadge.textContent = "Firebase Error";
+      dBadge.textContent = label;
       dBadge.className = "text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-900/60 text-rose-300 border border-rose-700 shrink-0";
     }
-  } else {
+  } else if (status === "demo") {
+    const label = t("syncDemoMode");
     if (landingBadge) {
-      landingBadge.textContent = "Local Demo Mode";
+      landingBadge.textContent = label;
       landingBadge.className = "text-amber-300";
     }
     if (pBadge) {
-      pBadge.textContent = "Local Demo Mode";
+      pBadge.textContent = label;
     }
     if (pDot) {
       pDot.className = "h-2 w-2 rounded-full bg-amber-300 animate-pulse";
     }
     if (dBadge) {
-      dBadge.textContent = "Local Demo Mode";
+      dBadge.textContent = label;
       dBadge.className = "text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-900/60 text-amber-300 border border-amber-700 shrink-0";
     }
+  } else {
+    const label = t("connecting");
+    if (landingBadge) {
+      landingBadge.textContent = label;
+      landingBadge.className = "text-slate-300";
+    }
+    if (pBadge) pBadge.textContent = label;
+    if (dBadge) dBadge.textContent = label;
   }
 }
 
@@ -666,12 +1373,12 @@ function showSmsOtpToast(phone, otpCode) {
 
   const title = document.createElement("span");
   title.className = "text-[11px] font-bold uppercase tracking-wider text-blue-300";
-  title.textContent = "Simulated SMS • AarogyaQ";
+  title.textContent = t("simSmsTitle");
 
   const closeBtn = document.createElement("button");
   closeBtn.type = "button";
   closeBtn.className = "text-[11px] text-slate-400 hover:text-white font-bold";
-  closeBtn.textContent = "Close";
+  closeBtn.textContent = t("simSmsClose");
   closeBtn.addEventListener("click", () => card.remove());
 
   top.appendChild(title);
@@ -679,7 +1386,7 @@ function showSmsOtpToast(phone, otpCode) {
 
   const body = document.createElement("p");
   body.className = "text-xs text-slate-200";
-  body.textContent = `SMS to ${phone}: Your OTP is `;
+  body.textContent = `${t("simSmsPrefix")} ${phone}: ${t("simSmsOtpText")} `;
 
   const codeSpan = document.createElement("span");
   codeSpan.className = "font-black text-sm tracking-widest text-emerald-300 bg-slate-800 px-2 py-0.5 rounded-md ml-1";
@@ -890,6 +1597,23 @@ function createDemoStore() {
       try {
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.doctors) && Array.isArray(parsed.tokens)) {
+          const seedMap = new Map(buildSeedDoctors().map((d) => [d.id, d.data]));
+          let patched = false;
+          parsed.doctors.forEach((docObj) => {
+            const seed = seedMap.get(docObj.id);
+            if (!seed) return;
+            if (docObj.caseValidityMonths === undefined) {
+              docObj.caseValidityMonths = seed.caseValidityMonths;
+              patched = true;
+            }
+            if (docObj.old_case_fees === undefined && seed.old_case_fees !== undefined) {
+              docObj.old_case_fees = seed.old_case_fees;
+              patched = true;
+            }
+          });
+          if (patched) {
+            localStorage.setItem(DEMO_STATE_KEY, JSON.stringify(parsed));
+          }
           return parsed;
         }
       } catch {
@@ -966,7 +1690,7 @@ function createDemoStore() {
         activeQueueListeners = activeQueueListeners.filter((x) => x !== entry);
       };
     },
-    async issueToken({ doctorId, name, phone, type }) {
+    async issueToken({ doctorId, name, phone, type, caseType = null }) {
       const state = readDemoState();
       const docObj = state.doctors.find((d) => d.id === doctorId);
       if (!docObj) throw new Error("Selected doctor not found.");
@@ -976,6 +1700,11 @@ function createDemoStore() {
       docObj.last_token = nextNum;
       docObj.session_id = sessionId;
 
+      const hasCaseRule = doctorHasCaseTypeRule(docObj);
+      const caseTypeKey = hasCaseRule ? (caseType === "juno" ? "juno" : "navo") : null;
+      const caseTypeLabel = caseTypeKey ? (caseTypeKey === "juno" ? "Juno Case" : "Navo Case") : null;
+      const consultationFee = getCaseFeeAmount(docObj, caseTypeKey || "navo");
+
       const id = `demo_${generateSessionId()}`;
       state.tokens.push({
         id,
@@ -984,12 +1713,15 @@ function createDemoStore() {
         patient_name: name,
         phone: phone,
         type: type,
+        case_type: caseTypeLabel,
+        case_type_key: caseTypeKey,
+        consultation_fee: consultationFee,
         is_emergency: false,
         status: "waiting",
         created_at: Date.now()
       });
       writeDemoState(state);
-      return { tokenId: id, tokenNumber: nextNum, sessionId };
+      return { tokenId: id, tokenNumber: nextNum, sessionId, caseType: caseTypeLabel, caseTypeKey, consultationFee };
     },
     async insertEmergency({ doctorId, name }) {
       const state = readDemoState();
@@ -1129,6 +1861,7 @@ function createFirebaseStore() {
     });
 
   let seedPromise = null;
+  let seedBackfillDone = false;
 
   async function seedDemoDoctorsIfEmpty() {
     if (seedPromise) return seedPromise;
@@ -1145,6 +1878,33 @@ function createFirebaseStore() {
     return seedPromise;
   }
 
+  async function backfillSeedDoctorCaseConfig(snapshot) {
+    if (seedBackfillDone || snapshot.empty) return;
+    seedBackfillDone = true;
+    const seedMap = new Map(buildSeedDoctors().map((d) => [d.id, d.data]));
+    const batch = writeBatch(db);
+    let updatesCount = 0;
+    snapshot.docs.forEach((docSnap) => {
+      const seed = seedMap.get(docSnap.id);
+      if (!seed) return;
+      const data = docSnap.data();
+      const patch = {};
+      if (data.caseValidityMonths === undefined) {
+        patch.caseValidityMonths = seed.caseValidityMonths;
+      }
+      if (data.old_case_fees === undefined && seed.old_case_fees !== undefined) {
+        patch.old_case_fees = seed.old_case_fees;
+      }
+      if (Object.keys(patch).length > 0) {
+        batch.update(docSnap.ref, patch);
+        updatesCount += 1;
+      }
+    });
+    if (updatesCount > 0) {
+      await batch.commit();
+    }
+  }
+
   return {
     subscribeDoctors(onDoctors, onError) {
       return onSnapshot(
@@ -1153,6 +1913,10 @@ function createFirebaseStore() {
           if (snapshot.empty) {
             seedDemoDoctorsIfEmpty().catch((err) => {
               if (onError) onError(err);
+            });
+          } else {
+            backfillSeedDoctorCaseConfig(snapshot).catch(() => {
+              // Ignore optional backfill errors
             });
           }
           const list = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -1214,7 +1978,7 @@ function createFirebaseStore() {
         unsubTokens();
       };
     },
-    async issueToken({ doctorId, name, phone, type }) {
+    async issueToken({ doctorId, name, phone, type, caseType = null }) {
       const doctorRef = doc(doctorsCol, doctorId);
       return runTransaction(db, async (transaction) => {
         const dSnap = await transaction.get(doctorRef);
@@ -1225,6 +1989,11 @@ function createFirebaseStore() {
         const data = dSnap.data();
         const nextNum = (data.last_token || 0) + 1;
         const sessionId = data.session_id || generateSessionId();
+
+        const hasCaseRule = doctorHasCaseTypeRule(data);
+        const caseTypeKey = hasCaseRule ? (caseType === "juno" ? "juno" : "navo") : null;
+        const caseTypeLabel = caseTypeKey ? (caseTypeKey === "juno" ? "Juno Case" : "Navo Case") : null;
+        const consultationFee = getCaseFeeAmount(data, caseTypeKey || "navo");
 
         transaction.update(doctorRef, {
           last_token: nextNum,
@@ -1238,12 +2007,15 @@ function createFirebaseStore() {
           patient_name: name,
           phone: phone,
           type: type,
+          case_type: caseTypeLabel,
+          case_type_key: caseTypeKey,
+          consultation_fee: consultationFee,
           is_emergency: false,
           status: "waiting",
           created_at: Date.now()
         });
 
-        return { tokenId: tokenRef.id, tokenNumber: nextNum, sessionId };
+        return { tokenId: tokenRef.id, tokenNumber: nextNum, sessionId, caseType: caseTypeLabel, caseTypeKey, consultationFee };
       });
     },
     async insertEmergency({ doctorId, name }) {
@@ -1512,7 +2284,7 @@ function updatePatientHeaderUser() {
   if (verifiedPatient) {
     el.textContent = `${verifiedPatient.name} • ${verifiedPatient.phone}`;
   } else {
-    el.textContent = "OTP Verification";
+    el.textContent = t("otpVerificationLabel");
   }
 }
 
@@ -1526,9 +2298,9 @@ function updateClinicPreselectBanner() {
   }
   const docItem = doctorsList.find((d) => d.id === clinicHighlightId && d.ai_verified === true);
   if (docItem) {
-    banner.textContent = `📌 Clinic QR Link: ${docItem.clinic_name} (${docItem.name}). Verify mobile to book instantly.`;
+    banner.textContent = `📌 ${t("clinicQrLinkPrefix")} ${docItem.clinic_name} (${docItem.name}). ${t("clinicQrLinkSuffix")}`;
   } else {
-    banner.textContent = "📌 Direct Clinic Link detected. Verify mobile with OTP to continue.";
+    banner.textContent = t("directClinicBanner");
   }
   banner.classList.remove("hidden");
 }
@@ -1578,16 +2350,26 @@ function updatePatientGpsLabel(text) {
   if (el) el.textContent = text;
 }
 
+function refreshPatientGpsLabel() {
+  if (patientCoords && patientCoords.source === "gps") {
+    updatePatientGpsLabel(`📍 ${t("gpsLiveLabel")} (${patientCoords.lat.toFixed(4)}, ${patientCoords.lng.toFixed(4)})`);
+  } else if (patientGpsAttempted) {
+    updatePatientGpsLabel(`📍 ${t("gpsDefaultCity")}`);
+  } else {
+    updatePatientGpsLabel(t("gpsDetecting"));
+  }
+}
+
 function detectPatientLocation(isManual = false) {
   if (typeof navigator === "undefined" || !navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== "function") {
     patientCoords = { ...DEFAULT_COORDS };
-    updatePatientGpsLabel(`📍 ${DEFAULT_COORDS.label}`);
+    updatePatientGpsLabel(`📍 ${t("gpsDefaultCity")}`);
     renderDoctorsDirectory();
-    if (isManual) showToast("GPS unavailable — using Chandkheda, Ahmedabad.", "info");
+    if (isManual) showToast(t("toastGpsUnavailable"), "info");
     return;
   }
 
-  updatePatientGpsLabel("📍 Detecting your location...");
+  updatePatientGpsLabel(t("gpsDetecting"));
   navigator.geolocation.getCurrentPosition(
     (pos) => {
       patientCoords = {
@@ -1596,15 +2378,15 @@ function detectPatientLocation(isManual = false) {
         source: "gps",
         label: "Live GPS"
       };
-      updatePatientGpsLabel(`📍 Live GPS (${patientCoords.lat.toFixed(4)}, ${patientCoords.lng.toFixed(4)})`);
+      updatePatientGpsLabel(`📍 ${t("gpsLiveLabel")} (${patientCoords.lat.toFixed(4)}, ${patientCoords.lng.toFixed(4)})`);
       renderDoctorsDirectory();
-      if (isManual) showToast("Location updated via GPS!", "success");
+      if (isManual) showToast(t("toastGpsUpdated"), "success");
     },
     () => {
       patientCoords = { ...DEFAULT_COORDS };
-      updatePatientGpsLabel(`📍 ${DEFAULT_COORDS.label}`);
+      updatePatientGpsLabel(`📍 ${t("gpsDefaultCity")}`);
       renderDoctorsDirectory();
-      if (isManual) showToast("GPS denied/unavailable — using Chandkheda, Ahmedabad.", "info");
+      if (isManual) showToast(t("toastGpsDenied"), "info");
     },
     { enableHighAccuracy: true, timeout: 6000, maximumAge: 60000 }
   );
@@ -1615,15 +2397,23 @@ function updateDoctorGpsLabel(text) {
   if (el) el.textContent = text;
 }
 
+function refreshDoctorGpsLabel() {
+  if (doctorDraftCoords && doctorDraftCoords.source === "gps") {
+    updateDoctorGpsLabel(`${t("clinicGpsCaptured")} (${doctorDraftCoords.lat.toFixed(4)}, ${doctorDraftCoords.lng.toFixed(4)})`);
+  } else {
+    updateDoctorGpsLabel(`📍 ${t("clinicGpsPrefix")} ${t("gpsDefaultCity")}`);
+  }
+}
+
 function captureDoctorDraftGps(isManual = false) {
   if (typeof navigator === "undefined" || !navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== "function") {
     doctorDraftCoords = { ...DEFAULT_COORDS };
-    updateDoctorGpsLabel(`📍 Clinic GPS: ${DEFAULT_COORDS.label}`);
-    if (isManual) showToast("GPS unavailable — using Chandkheda, Ahmedabad.", "info");
+    updateDoctorGpsLabel(`📍 ${t("clinicGpsPrefix")} ${t("gpsDefaultCity")}`);
+    if (isManual) showToast(t("toastGpsUnavailable"), "info");
     return;
   }
 
-  updateDoctorGpsLabel("📍 Capturing clinic GPS...");
+  updateDoctorGpsLabel(t("clinicGpsCapturing"));
   navigator.geolocation.getCurrentPosition(
     (pos) => {
       doctorDraftCoords = {
@@ -1631,59 +2421,207 @@ function captureDoctorDraftGps(isManual = false) {
         lng: pos.coords.longitude,
         source: "gps"
       };
-      updateDoctorGpsLabel(`📍 Clinic GPS Captured (${doctorDraftCoords.lat.toFixed(4)}, ${doctorDraftCoords.lng.toFixed(4)})`);
-      if (isManual) showToast("Clinic GPS captured!", "success");
+      updateDoctorGpsLabel(`${t("clinicGpsCaptured")} (${doctorDraftCoords.lat.toFixed(4)}, ${doctorDraftCoords.lng.toFixed(4)})`);
+      if (isManual) showToast(t("toastClinicGpsCaptured"), "success");
     },
     () => {
       doctorDraftCoords = { ...DEFAULT_COORDS };
-      updateDoctorGpsLabel(`📍 Clinic GPS: ${DEFAULT_COORDS.label}`);
-      if (isManual) showToast("GPS denied/unavailable — using Chandkheda, Ahmedabad.", "info");
+      updateDoctorGpsLabel(`📍 ${t("clinicGpsPrefix")} ${t("gpsDefaultCity")}`);
+      if (isManual) showToast(t("toastGpsDenied"), "info");
     },
     { enableHighAccuracy: true, timeout: 5000, maximumAge: 60000 }
   );
 }
 
-function applyPatientTranslations() {
+function updateLanguageSwitcherButtons() {
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    const active = btn.dataset.lang === patientLang;
+    const theme = btn.dataset.langTheme || "blue";
+    if (theme === "light") {
+      btn.className = active
+        ? "lang-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-xs transition"
+        : "lang-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition";
+    } else if (theme === "dark") {
+      btn.className = active
+        ? "lang-btn px-2 sm:px-2.5 py-1 rounded-lg bg-emerald-500 text-white shadow-xs transition"
+        : "lang-btn px-2 sm:px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition";
+    } else {
+      btn.className = active
+        ? "lang-btn px-2 sm:px-2.5 py-1 rounded-lg bg-white text-blue-700 shadow-xs transition"
+        : "lang-btn px-2 sm:px-2.5 py-1 rounded-lg text-blue-100 hover:text-white transition";
+    }
+    if (typeof btn.setAttribute === "function") {
+      btn.setAttribute("aria-pressed", String(active));
+    }
+  });
+}
+
+function translateSpecialtySelectOptions(selectEl, includeAllOption) {
+  if (!selectEl || !selectEl.options) return;
+  Array.from(selectEl.options).forEach((opt, idx) => {
+    if (includeAllOption && (idx === 0 || opt.value === "all")) {
+      opt.textContent = t("allSpecialties");
+    } else if (opt.value) {
+      opt.textContent = tSpecialty(opt.value);
+    }
+  });
+}
+
+function applyAllTranslations() {
   const setText = (id, text) => {
     const el = document.getElementById(id);
     if (el) el.textContent = text;
   };
+  const setPlaceholder = (id, text) => {
+    const el = document.getElementById(id);
+    if (el) el.placeholder = text;
+  };
 
-  setText("btnPatientLogout", tPatient("logout"));
-  setText("btnDocSearch", tPatient("searchButton"));
-  setText("btnClearDocSearch", tPatient("clearButton"));
-  setText("btnRefreshGps", tPatient("useLiveGps"));
-  setText("lblYourActiveTokens", tPatient("yourActiveTokens"));
-  setText("btnBackToDirectory", tPatient("backToDirectory"));
-  setText("lblPatientServingNow", tPatient("servingNow"));
-  setText("lblPatientTotalTokens", tPatient("totalTokens"));
-  setText("lblPatientAvgTime", tPatient("avgPerPatient"));
-  setText("lblBookingTitle", tPatient("bookDigitalToken"));
-  setText("lblBookingSubtitle", tPatient("bookDigitalSubtitle"));
-  setText("lblPatientNameField", tPatient("patientNameLabel"));
-  setText("lblPatientPhoneField", tPatient("patientPhoneLabel"));
-  setText("btnBookToken", tPatient("getLiveTokenBtn"));
-  setText("lblYourTokenNumber", tPatient("yourTokenNumber"));
-  setText("btnCancelToken", tPatient("cancelToken"));
-  setText("btnClearMyToken", tPatient("bookAnotherToken"));
-
-  const searchInput = document.getElementById("docSearchInput");
-  if (searchInput) searchInput.placeholder = tPatient("searchPlaceholder");
-
-  const specSelect = document.getElementById("docSpecialtyFilter");
-  if (specSelect && specSelect.options && specSelect.options[0]) {
-    specSelect.options[0].textContent = tPatient("allSpecialties");
+  if (typeof document !== "undefined" && document.documentElement) {
+    document.documentElement.lang = patientLang;
   }
 
-  document.querySelectorAll(".lang-btn").forEach((btn) => {
-    const active = btn.dataset.lang === patientLang;
-    btn.className = active
-      ? "lang-btn px-2 py-1 rounded-lg bg-white text-blue-700 transition"
-      : "lang-btn px-2 py-1 rounded-lg text-blue-100 hover:text-white transition";
-  });
+  // Global & Landing Role Screen
+  setText("btnDismissBanner", t("dismiss"));
+  setText("landingTitle", t("landingTitle"));
+  setText("landingSubtitle", t("landingSubtitle"));
+  setText("lblPatientRoleTitle", t("patientRoleTitle"));
+  setText("lblPatientRoleDesc", t("patientRoleDesc"));
+  setText("lblPatientRoleCta", t("patientRoleCta"));
+  setText("lblDoctorRoleTitle", t("doctorRoleTitle"));
+  setText("lblDoctorRoleDesc", t("doctorRoleDesc"));
+  setText("lblDoctorRoleCta", t("doctorRoleCta"));
+
+  // Patient Shell & Auth
+  setText("lblPatientBrandTag", t("patientBrandTag"));
+  setText("btnPatientLogout", t("logout"));
+  setText("lblPatientVerifBadge", t("patientVerifBadge"));
+  setText("lblVerifyMobileTitle", t("verifyMobileTitle"));
+  setText("lblVerifyMobileSubtitle", t("verifyMobileSubtitle"));
+  setText("lblPAuthName", t("fullNameLabel"));
+  setPlaceholder("pAuthName", t("fullNamePlaceholder"));
+  setText("lblPAuthPhone", t("mobile10Label"));
+  setPlaceholder("pAuthPhone", t("mobilePlaceholder"));
+  setText("btnSendOtp", t("sendOtpBtn"));
+  setText("lblOtpSentPrefix", t("otpSentPrefix"));
+  setText("btnResendOtp", t("resendOtpBtn"));
+  setText("lblPOtpInput", t("enterOtpLabel"));
+  setPlaceholder("pOtpInput", t("otpPlaceholder"));
+  setText("btnVerifyOtp", t("verifyOtpBtn"));
+  updatePatientHeaderUser();
+  updateClinicPreselectBanner();
+
+  // Patient Directory & Booking
+  setText("lblVerifiedDirBadge", t("verifiedDirBadge"));
+  setText("btnDocSearch", t("searchButton"));
+  setText("btnClearDocSearch", t("clearButton"));
+  setText("btnRefreshGps", t("useLiveGps"));
+  setText("lblYourActiveTokens", t("yourActiveTokens"));
+  setText("btnBackToDirectory", t("backToDirectory"));
+  setText("lblLiveStatusPill", t("liveStatusPill"));
+  setText("pSelectedVerifiedBadge", t("aiVerifiedBadge"));
+  setText("lblPatientServingNow", t("servingNow"));
+  setText("lblPatientTotalTokens", t("totalTokens"));
+  setText("lblPatientAvgTime", t("avgPerPatient"));
+  setText("lblBookingTitle", t("bookDigitalToken"));
+  setText("lblBookingSubtitle", t("bookDigitalSubtitle"));
+  setText("lblPatientNameField", t("patientNameLabel"));
+  setPlaceholder("patientName", t("fullNamePlaceholder"));
+  setText("lblPatientPhoneField", t("patientPhoneLabel"));
+  setPlaceholder("patientPhone", t("mobilePlaceholder"));
+  setText("lblCaseTypeField", t("caseTypeLabel"));
+  setText("lblCaseNavoTitle", t("navoCaseTitle"));
+  setText("lblCaseJunoTitle", t("junoCaseTitle"));
+  setText("lblBookingSummaryPrefix", `${t("bookingSummaryLabel")}:`);
+  setText("lblBookingFeePrefix", `${t("consultationFeeLabel")}:`);
+  setText("btnBookToken", t("getLiveTokenBtn"));
+  setText("lblYourTokenNumber", t("yourTokenNumber"));
+  setText("btnCancelToken", t("cancelToken"));
+  setText("btnClearMyToken", t("bookAnotherToken"));
+  setPlaceholder("docSearchInput", t("searchPlaceholder"));
+  refreshPatientGpsLabel();
+
+  translateSpecialtySelectOptions(document.getElementById("docSpecialtyFilter"), true);
+  translateSpecialtySelectOptions(document.getElementById("regSpecialty"), false);
+
+  // Doctor Header, Login & Registration
+  setText("dHeaderVerifiedBadge", t("docVerifiedHeaderBadge"));
+  setText("btnDoctorLogout", t("logout"));
+  setText("lblDocPortalBadge", t("docPortalBadge"));
+  setText("lblDocAuthTitle", t("docAuthTitle"));
+  setText("btnTabDoctorLogin", t("tabDoctorLogin"));
+  setText("btnTabDoctorRegister", t("tabDoctorRegister"));
+  setText("lblDoctorLoginHint", t("docLoginHint"));
+  setText("lblDLoginPhone", t("dLoginPhoneLabel"));
+  setPlaceholder("dLoginPhone", t("dLoginPhonePlaceholder"));
+  setText("btnDoctorLogin", t("btnDoctorLogin"));
+  setText("lblRegName", t("regNameLabel"));
+  setPlaceholder("regName", t("regNamePlaceholder"));
+  setText("lblRegSpecialty", t("regSpecialtyLabel"));
+  setText("lblRegDegree", t("regDegreeLabel"));
+  setPlaceholder("regDegree", t("regDegreePlaceholder"));
+  setText("lblRegRegNo", t("regRegNoLabel"));
+  setPlaceholder("regRegNo", t("regRegNoPlaceholder"));
+  setText("lblRegClinicName", t("regClinicNameLabel"));
+  setPlaceholder("regClinicName", t("regClinicNamePlaceholder"));
+  setText("lblRegPhone", t("regPhoneLabel"));
+  setPlaceholder("regPhone", t("mobilePlaceholder"));
+  setText("lblRegAddress", t("regAddressLabel"));
+  setPlaceholder("regAddress", t("regAddressPlaceholder"));
+  setText("lblRegTimings", t("regTimingsLabel"));
+  setPlaceholder("regTimings", t("regTimingsPlaceholder"));
+  setText("lblRegAvgMins", t("regAvgMinsLabel"));
+  setText("lblRegFees", t("regFeesLabel"));
+  setText("lblRegOldCaseFees", t("regOldCaseFeesLabel"));
+  setPlaceholder("regOldCaseFees", t("regOldCaseFeesPlaceholder"));
+  setText("lblRegCaseValidityMonths", t("regValidityMonthsLabel"));
+  setText("lblRegValidityHint", t("regValidityHint"));
+  setText("btnRegRefreshGps", t("btnCaptureGps"));
+  refreshDoctorGpsLabel();
+  setText("lblRegPhotoTitle", t("regPhotoTitle"));
+  setText("lblRegPhotoSub", t("regPhotoSub"));
+  setText("aiVerifiedPill", t("docVerifiedHeaderBadge"));
+  if (!aiVerified) {
+    setText("aiScannerHeadline", t("aiVerifyInitial"));
+    setText("btnRegisterDoctor", t("btnRegUploadPrompt"));
+  } else {
+    setText("btnRegisterDoctor", t("btnRegSubmitReady"));
+  }
+
+  // Doctor Dashboard
+  setText("lblStatTotalPatients", t("statTotalPatientsLabel"));
+  setText("lblStatOnlineVsWalkin", t("statOnlineVsWalkinLabel"));
+  setText("lblStatEstValue", t("statEstValueLabel"));
+  setText("btnCopyPatientLink", t("copyClinicLinkBtn"));
+  setText("btnResetDemo", t("resetQueueBtn"));
+  setText("lblCabinControlTitle", t("cabinControlTitle"));
+  setText("lblCurrentlyInsideCabin", t("currentlyInsideCabinLabel"));
+  setText("lblTotalIssued", t("totalIssuedLabel"));
+  setText("lblWaitingLabel", t("waitingStatLabel"));
+  setText("lblWalkinCounterTitle", t("walkinCounterTitle"));
+  setPlaceholder("walkinName", t("walkinPlaceholder"));
+  setText("btnWalkIn", t("btnWalkIn"));
+  setText("btnEmergency", t("btnEmergency"));
+  setText("lblReceptionQrTitle", t("receptionQrTitle"));
+  setText("lblReceptionQrDesc", t("receptionQrDesc"));
+  setText("btnCopyPatientLinkQr", t("copyPatientLinkQrBtn"));
+  setText("lblLiveQueueTitle", t("liveQueueTitle"));
+  setText("lblLiveQueueSubtitle", t("liveQueueSubtitle"));
+  setText("btnFilterAll", t("filterAll"));
+  setText("btnFilterWaiting", t("filterWaiting"));
+  setText("btnFilterDone", t("filterDone"));
+
+  if (!activeDoctorId) {
+    resetDoctorHeaderBranding();
+  }
+
+  setSyncStatus(currentSyncStatus);
+  updateLanguageSwitcherButtons();
 }
 
-function setPatientLanguage(lang) {
+const applyPatientTranslations = applyAllTranslations;
+
+function setAppLanguage(lang) {
   if (lang !== "en" && lang !== "gu" && lang !== "hi") return;
   patientLang = lang;
   try {
@@ -1691,14 +2629,19 @@ function setPatientLanguage(lang) {
   } catch {
     // Ignore storage error
   }
-  applyPatientTranslations();
+  applyAllTranslations();
   renderDoctorsDirectory();
   renderPatientDoctorHeader();
   updatePatientTicketUI();
+  renderReceptionHeader();
+  renderTokenList();
 }
+
+const setPatientLanguage = setAppLanguage;
 
 function showPatientDirectory() {
   selectedDoctorId = null;
+  selectedCaseType = "navo";
   detachActiveDoctorListener();
 
   document.getElementById("patientAuthStep").classList.add("hidden");
@@ -1716,6 +2659,8 @@ function showPatientDirectory() {
 
 function openPatientDoctorQueue(doctorId) {
   selectedDoctorId = doctorId;
+  selectedCaseType = "navo";
+  activeDoctorData = null;
   detachActiveDoctorListener();
 
   document.getElementById("patientAuthStep").classList.add("hidden");
@@ -1734,6 +2679,8 @@ function openPatientDoctorQueue(doctorId) {
   if (initialDoc) {
     applyDoctorDocState(initialDoc);
     renderPatientDoctorHeader();
+  } else {
+    renderBookingCaseTypeUI();
   }
 
   unsubActiveDoctor = store.subscribeDoctorQueue(
@@ -1773,8 +2720,8 @@ function showDoctorAppShell() {
 }
 
 function resetDoctorHeaderBranding() {
-  document.getElementById("dHeaderClinicName").textContent = "AarogyaQ Doctor Desk";
-  document.getElementById("dHeaderDoctorName").textContent = "Clinic Login & Registration";
+  document.getElementById("dHeaderClinicName").textContent = t("docDeskDefaultClinic");
+  document.getElementById("dHeaderDoctorName").textContent = t("docDeskDefaultSub");
   document.getElementById("dHeaderVerifiedBadge").classList.add("hidden");
   document.getElementById("rDoctorPhoto").classList.add("hidden");
 }
@@ -1921,7 +2868,7 @@ function renderDoctorsDirectory() {
   if (!doctorsLoaded) {
     const loading = document.createElement("div");
     loading.className = "md:col-span-2 bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500";
-    loading.textContent = "Loading verified doctors...";
+    loading.textContent = t("loadingDoctors");
     grid.appendChild(loading);
     return;
   }
@@ -2005,13 +2952,13 @@ function renderDoctorsDirectory() {
 
     const specBadge = document.createElement("span");
     specBadge.className = "text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full";
-    specBadge.textContent = d.specialty || "General";
+    specBadge.textContent = tSpecialty(d.specialty || "General");
     leftBadges.appendChild(specBadge);
 
     if (isDirectQrClinic) {
       const qrBadge = document.createElement("span");
       qrBadge.className = "text-[11px] font-bold text-white bg-blue-600 px-2.5 py-0.5 rounded-full";
-      qrBadge.textContent = "📌 Selected Clinic";
+      qrBadge.textContent = t("selectedClinicBadge");
       leftBadges.appendChild(qrBadge);
     }
 
@@ -2027,11 +2974,11 @@ function renderDoctorsDirectory() {
 
     const distBadge = document.createElement("span");
     distBadge.className = "text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full";
-    distBadge.textContent = `📍 ${distanceKm.toFixed(1)} km away`;
+    distBadge.textContent = `📍 ${distanceKm.toFixed(1)} ${t("distanceAwaySuffix")}`;
 
     const verifiedBadge = document.createElement("span");
     verifiedBadge.className = "text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full";
-    verifiedBadge.textContent = "✓ AI-Verified";
+    verifiedBadge.textContent = t("aiVerifiedBadge");
 
     rightBadges.appendChild(distBadge);
     rightBadges.appendChild(verifiedBadge);
@@ -2057,7 +3004,7 @@ function renderDoctorsDirectory() {
 
     const degreeEl = document.createElement("p");
     degreeEl.className = "text-xs font-semibold text-slate-500";
-    degreeEl.textContent = `${d.degree || ""}${d.specialty ? ` • ${d.specialty}` : ""}`;
+    degreeEl.textContent = `${d.degree || ""}${d.specialty ? ` • ${tSpecialty(d.specialty)}` : ""}`;
 
     titleCol.appendChild(nameEl);
     titleCol.appendChild(degreeEl);
@@ -2075,7 +3022,7 @@ function renderDoctorsDirectory() {
 
     const timingsEl = document.createElement("p");
     timingsEl.className = "text-xs text-slate-600 mt-1.5";
-    timingsEl.textContent = `Timings: ${d.timings || "Standard OPD Hours"}`;
+    timingsEl.textContent = `${t("timingsLabel")}: ${d.timings || t("standardOpdHours")}`;
 
     top.appendChild(badgesRow);
     top.appendChild(profileRow);
@@ -2097,6 +3044,16 @@ function renderDoctorsDirectory() {
     feeVal.textContent = `₹${d.fees ?? 0}`;
     feeBox.appendChild(feeLbl);
     feeBox.appendChild(feeVal);
+    if (doctorHasCaseTypeRule(d)) {
+      const navoFee = getCaseFeeAmount(d, "navo");
+      const junoFee = getCaseFeeAmount(d, "juno");
+      if (junoFee !== navoFee) {
+        const junoFeeHint = document.createElement("p");
+        junoFeeHint.className = "text-[10px] font-semibold text-blue-600";
+        junoFeeHint.textContent = `${t("junoShortTag")}: ₹${junoFee}`;
+        feeBox.appendChild(junoFeeHint);
+      }
+    }
 
     const avgBox = document.createElement("div");
     avgBox.className = "bg-blue-50 rounded-xl p-2";
@@ -2164,22 +3121,102 @@ function renderPatientBreakBanner() {
 }
 
 // ==================== RENDERING: PATIENT QUEUE ====================
+function setBookingCaseType(caseType) {
+  selectedCaseType = caseType === "juno" ? "juno" : "navo";
+  renderBookingCaseTypeUI();
+}
+
+function renderBookingCaseTypeUI() {
+  const section = document.getElementById("caseTypeSection");
+  const btnNavo = document.getElementById("btnCaseNavo");
+  const btnJuno = document.getElementById("btnCaseJuno");
+  const titleNavo = document.getElementById("lblCaseNavoTitle");
+  const titleJuno = document.getElementById("lblCaseJunoTitle");
+  const feeNavoEl = document.getElementById("lblCaseNavoFee");
+  const feeJunoEl = document.getElementById("lblCaseJunoFee");
+  const noteEl = document.getElementById("caseValidityNote");
+  const summaryCaseEl = document.getElementById("bookingSummaryCaseText");
+  const summaryFeeEl = document.getElementById("bookingSummaryFee");
+
+  const doctor = activeDoctorData || (selectedDoctorId ? doctorsList.find((d) => d.id === selectedDoctorId) : null);
+  const validityMonths = getDoctorCaseValidityMonths(doctor);
+  const hasRule = validityMonths > 0;
+
+  if (!section) return;
+
+  if (!hasRule) {
+    selectedCaseType = "navo";
+    section.classList.add("hidden");
+    const standardFee = getCaseFeeAmount(doctor, "navo");
+    if (summaryCaseEl) summaryCaseEl.textContent = tPatient("standardVisit");
+    if (summaryFeeEl) summaryFeeEl.textContent = `₹${standardFee}`;
+    return;
+  }
+
+  section.classList.remove("hidden");
+
+  const isJuno = selectedCaseType === "juno";
+  const navoFee = getCaseFeeAmount(doctor, "navo");
+  const junoFee = getCaseFeeAmount(doctor, "juno");
+  const activeFee = isJuno ? junoFee : navoFee;
+
+  if (feeNavoEl) feeNavoEl.textContent = `₹${navoFee}`;
+  if (feeJunoEl) feeJunoEl.textContent = `₹${junoFee}`;
+
+  const activeBtnCls = "flex flex-col items-start justify-between p-3 rounded-xl border-2 border-blue-600 bg-blue-50 text-left transition cursor-pointer";
+  const inactiveBtnCls = "flex flex-col items-start justify-between p-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-left transition cursor-pointer";
+  const activeTitleCls = "text-xs sm:text-sm font-bold text-blue-800 leading-snug";
+  const inactiveTitleCls = "text-xs sm:text-sm font-bold text-slate-700 leading-snug";
+  const activeFeeCls = "text-[11px] font-bold text-blue-600 mt-1";
+  const inactiveFeeCls = "text-[11px] font-semibold text-slate-500 mt-1";
+
+  if (btnNavo) {
+    btnNavo.className = isJuno ? inactiveBtnCls : activeBtnCls;
+    if (typeof btnNavo.setAttribute === "function") btnNavo.setAttribute("aria-pressed", String(!isJuno));
+  }
+  if (titleNavo) titleNavo.className = isJuno ? inactiveTitleCls : activeTitleCls;
+  if (feeNavoEl) feeNavoEl.className = isJuno ? inactiveFeeCls : activeFeeCls;
+
+  if (btnJuno) {
+    btnJuno.className = isJuno ? activeBtnCls : inactiveBtnCls;
+    if (typeof btnJuno.setAttribute === "function") btnJuno.setAttribute("aria-pressed", String(isJuno));
+  }
+  if (titleJuno) titleJuno.className = isJuno ? activeTitleCls : inactiveTitleCls;
+  if (feeJunoEl) feeJunoEl.className = isJuno ? activeFeeCls : inactiveFeeCls;
+
+  if (noteEl) {
+    noteEl.textContent = formatJunoValidityNote(validityMonths);
+  }
+  if (summaryCaseEl) {
+    summaryCaseEl.textContent = isJuno ? tPatient("junoCaseShort") : tPatient("navoCaseShort");
+  }
+  if (summaryFeeEl) {
+    summaryFeeEl.textContent = `₹${activeFee}`;
+  }
+}
+
 function renderPatientDoctorHeader() {
   if (!activeDoctorData) return;
   const d = activeDoctorData;
   const distKm = getDoctorDistanceKm(d);
+  const navoFee = getCaseFeeAmount(d, "navo");
+  const junoFee = getCaseFeeAmount(d, "juno");
+  const feesSummary = doctorHasCaseTypeRule(d) && junoFee !== navoFee
+    ? `${t("navoFeeLabel")}: ₹${navoFee} • ${t("junoFeeLabel")}: ₹${junoFee}`
+    : `${t("feesLabel")}: ₹${navoFee}`;
 
   document.getElementById("pDocPhoto").src = getDoctorPortrait(d);
-  document.getElementById("pDocDistanceBadge").textContent = `📍 ${distKm.toFixed(1)} km away`;
+  document.getElementById("pDocDistanceBadge").textContent = `📍 ${distKm.toFixed(1)} ${t("distanceAwaySuffix")}`;
   document.getElementById("pDocClinicName").textContent = d.clinic_name || "Clinic";
-  document.getElementById("pDocNameDegree").textContent = `${d.name || "Doctor"} (${d.degree || ""}${d.specialty ? ` • ${d.specialty}` : ""})`;
-  document.getElementById("pDocAddress").textContent = `Address: ${d.address || ""}`;
-  document.getElementById("pDocTimingsFees").textContent = `Timings: ${d.timings || ""} • Fees: ₹${d.fees ?? 0}`;
+  document.getElementById("pDocNameDegree").textContent = `${d.name || "Doctor"} (${d.degree || ""}${d.specialty ? ` • ${tSpecialty(d.specialty)}` : ""})`;
+  document.getElementById("pDocAddress").textContent = `${t("addressLabel")}: ${d.address || ""}`;
+  document.getElementById("pDocTimingsFees").textContent = `${t("timingsLabel")}: ${d.timings || ""} • ${feesSummary}`;
 
   document.getElementById("pCurrentServing").textContent = `#${queueState.current_serving}`;
   document.getElementById("pLastToken").textContent = `#${queueState.last_token}`;
   document.getElementById("pAvgMins").textContent = `${queueState.avg_mins}m`;
   renderPatientBreakBanner();
+  renderBookingCaseTypeUI();
 }
 
 function updatePatientTicketUI() {
@@ -2199,7 +3236,7 @@ function updatePatientTicketUI() {
       hasAlertedTurn = false;
       bookingCard.classList.remove("hidden");
       ticketCard.classList.add("hidden");
-      showToast("Queue reset. Please book a new token.", "info");
+      showToast(t("toastQueueResetRebook"), "info");
       return;
     }
   }
@@ -2226,6 +3263,28 @@ function updatePatientTicketUI() {
 
   document.getElementById("myTokenDisplay").textContent = `#${token}`;
   document.getElementById("myNameDisplay").textContent = name;
+
+  const summaryEl = document.getElementById("myTicketSummaryDisplay");
+  if (summaryEl) {
+    const rawCaseType = (myRecord && myRecord.case_type) || saved.caseType || null;
+    const rawCaseKey = (myRecord && myRecord.case_type_key) || saved.caseTypeKey || null;
+    const resolvedFee =
+      myRecord && typeof myRecord.consultation_fee === "number"
+        ? myRecord.consultation_fee
+        : typeof saved.consultationFee === "number"
+          ? saved.consultationFee
+          : getCaseFeeAmount(activeDoctorData, "navo");
+
+    if (rawCaseType) {
+      const displayCase = rawCaseKey === "juno" || rawCaseType === "Juno Case"
+        ? tPatient("junoCaseShort")
+        : tPatient("navoCaseShort");
+      summaryEl.textContent = `${displayCase} • ${tPatient("consultationFeeLabel")}: ₹${resolvedFee}`;
+    } else {
+      summaryEl.textContent = `${tPatient("consultationFeeLabel")}: ₹${resolvedFee}`;
+    }
+    summaryEl.classList.remove("hidden");
+  }
 
   const isSkipped = myRecord && myRecord.status === "skipped";
   const isDone = token < queueState.current_serving || (myRecord && myRecord.status === "done");
@@ -2337,23 +3396,23 @@ function renderReceptionHeader() {
     photoEl.src = getDoctorPortrait(d);
     photoEl.classList.remove("hidden");
 
-    document.getElementById("dHeaderClinicName").textContent = d.clinic_name || "Clinic Dashboard";
+    document.getElementById("dHeaderClinicName").textContent = d.clinic_name || t("docDeskDefaultClinic");
     document.getElementById("dHeaderDoctorName").textContent =
-      `${d.name || "Doctor"}${d.degree ? ` • ${d.degree}` : ""}${d.specialty ? ` (${d.specialty})` : ""}`;
+      `${d.name || "Doctor"}${d.degree ? ` • ${d.degree}` : ""}${d.specialty ? ` (${tSpecialty(d.specialty)})` : ""}`;
     document.getElementById("dHeaderVerifiedBadge").classList.remove("hidden");
 
-    document.getElementById("rClinicTitle").textContent = d.clinic_name || "Clinic Dashboard";
+    document.getElementById("rClinicTitle").textContent = d.clinic_name || t("docDeskDefaultClinic");
     document.getElementById("rDoctorSubtitle").textContent =
-      `${d.name || "Doctor"} (${d.degree || ""} • ${d.specialty || ""}) • ₹${fees} • ${queueState.avg_mins}m/pt`;
+      `${d.name || "Doctor"} (${d.degree || ""} • ${tSpecialty(d.specialty || "")}) • ₹${fees} • ${queueState.avg_mins}m/pt`;
   }
 
   const breakBtn = document.getElementById("btnToggleClinicBreak");
   if (breakBtn) {
     if (isOnBreak) {
-      breakBtn.textContent = "🟡 On Break (15m)";
+      breakBtn.textContent = t("clinicBreakBtn");
       breakBtn.className = "text-xs bg-amber-100 text-amber-900 hover:bg-amber-200 font-bold px-3 py-1.5 rounded-lg border border-amber-400 transition";
     } else {
-      breakBtn.textContent = "🟢 Clinic Open";
+      breakBtn.textContent = t("clinicOpenBtn");
       breakBtn.className = "text-xs bg-emerald-50 text-emerald-800 hover:bg-emerald-100 font-bold px-3 py-1.5 rounded-lg border border-emerald-300 transition";
     }
   }
@@ -2366,9 +3425,12 @@ function renderReceptionHeader() {
   // Daily Clinic Stats Bar
   const onlineCount = cachedTokens.filter((t) => t.type === "qr_online").length;
   const walkInCount = cachedTokens.filter((t) => t.type !== "qr_online").length;
+  const estValue = tokensLoaded
+    ? cachedTokens.reduce((sum, t) => sum + (typeof t.consultation_fee === "number" ? t.consultation_fee : fees), 0)
+    : last * fees;
   document.getElementById("statTotalPatients").textContent = String(last);
-  document.getElementById("statOnlineVsWalkin").textContent = `Online: ${onlineCount} • Walk-in: ${walkInCount}`;
-  document.getElementById("statEstValue").textContent = `₹${last * fees}`;
+  document.getElementById("statOnlineVsWalkin").textContent = `${t("statOnlineShort")}: ${onlineCount} • ${t("statWalkinShort")}: ${walkInCount}`;
+  document.getElementById("statEstValue").textContent = `₹${estValue}`;
 
   document.getElementById("rCurrentServing").textContent = `#${curr}`;
   document.getElementById("rLastToken").textContent = `#${last}`;
@@ -2376,18 +3438,18 @@ function renderReceptionHeader() {
 
   const currentPatient = cachedTokens.find((t) => t.token_number === curr && curr > 0);
   document.getElementById("rCurrentPatientName").textContent = currentPatient
-    ? `${currentPatient.patient_name} (${currentPatient.is_emergency ? "🚨 EMERGENCY" : currentPatient.type === "qr_online" ? "Online" : "Walk-in"})`
+    ? `${currentPatient.patient_name} (${currentPatient.is_emergency ? t("emergencyBadge") : currentPatient.type === "qr_online" ? t("typeOnline") : t("typeWalkin")})`
     : curr > 0
-      ? "Patient Inside"
-      : "No active consultation yet";
+      ? t("patientInsideFallback")
+      : t("noActiveConsultation");
 
   const btnNext = document.getElementById("btnCallNext");
   if (nextToken) {
     btnNext.disabled = false;
-    btnNext.textContent = `Call Next Patient (#${nextToken.token_number}) →`;
+    btnNext.textContent = `${t("callNextPrefix")} (#${nextToken.token_number}) →`;
   } else {
     btnNext.disabled = true;
-    btnNext.textContent = "No Patients Waiting";
+    btnNext.textContent = t("noPatientsWaitingBtn");
   }
 }
 
@@ -2406,34 +3468,34 @@ function renderTokenList() {
     const empty = document.createElement("p");
     empty.className = "text-sm text-slate-400 text-center py-8";
     empty.textContent = cachedTokens.length === 0
-      ? "Haju koi token book thayo nathi..."
-      : "Aa filter ma koi patient nathi.";
+      ? t("emptyQueueMsg")
+      : t("emptyFilterMsg");
     listEl.appendChild(empty);
     return;
   }
 
   const frag = document.createDocumentFragment();
-  filtered.forEach((t) => {
-    const status = getTokenStatus(t);
+  filtered.forEach((tok) => {
+    const status = getTokenStatus(tok);
     const row = document.createElement("div");
 
     let rowBg = "bg-white border-slate-200";
-    let badgeText = "Waiting";
+    let badgeText = t("statusWaiting");
     let badgeClass = "bg-amber-100 text-amber-800";
 
     if (status === "done") {
       rowBg = "bg-slate-50 border-slate-100 opacity-60";
-      badgeText = "Done";
+      badgeText = t("statusDone");
       badgeClass = "bg-slate-100 text-slate-500";
     } else if (status === "in_cabin") {
       rowBg = "bg-emerald-50 border-emerald-300";
-      badgeText = "In Cabin";
+      badgeText = t("statusInCabin");
       badgeClass = "bg-emerald-100 text-emerald-800 font-bold";
     } else if (status === "skipped") {
       rowBg = "bg-rose-50/50 border-rose-200 opacity-75";
-      badgeText = "Skipped";
+      badgeText = t("statusSkipped");
       badgeClass = "bg-rose-100 text-rose-700";
-    } else if (t.is_emergency) {
+    } else if (tok.is_emergency) {
       rowBg = "bg-rose-50 border-rose-300";
     }
 
@@ -2443,10 +3505,10 @@ function renderTokenList() {
     left.className = "flex items-center gap-3 min-w-0";
 
     const num = document.createElement("span");
-    num.className = t.is_emergency
+    num.className = tok.is_emergency
       ? "font-black text-base text-rose-700 w-9 shrink-0"
       : "font-black text-base text-slate-800 w-9 shrink-0";
-    num.textContent = `#${t.token_number}`;
+    num.textContent = `#${tok.token_number}`;
 
     const info = document.createElement("div");
     info.className = "min-w-0";
@@ -2456,29 +3518,41 @@ function renderTokenList() {
 
     const nameEl = document.createElement("p");
     nameEl.className = "text-sm font-bold text-slate-800 truncate";
-    nameEl.textContent = t.patient_name || "Patient";
+    nameEl.textContent = tok.patient_name || "Patient";
     nameRow.appendChild(nameEl);
 
-    if (t.is_emergency) {
+    if (tok.is_emergency) {
       const emergBadge = document.createElement("span");
       emergBadge.className = "text-[10px] font-black uppercase bg-rose-600 text-white px-2 py-0.5 rounded-full shrink-0";
-      emergBadge.textContent = "🚨 EMERGENCY";
+      emergBadge.textContent = t("emergencyBadge");
       nameRow.appendChild(emergBadge);
+    }
+
+    if (tok.case_type) {
+      const caseBadge = document.createElement("span");
+      const isJunoCase = tok.case_type_key === "juno" || tok.case_type === "Juno Case";
+      caseBadge.className = isJunoCase
+        ? "text-[10px] font-bold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full shrink-0"
+        : "text-[10px] font-bold bg-sky-100 text-sky-800 px-2 py-0.5 rounded-full shrink-0";
+      const caseDisplay = isJunoCase ? t("junoCaseShort") : t("navoCaseShort");
+      const feeSuffix = typeof tok.consultation_fee === "number" ? ` • ₹${tok.consultation_fee}` : "";
+      caseBadge.textContent = `${caseDisplay}${feeSuffix}`;
+      nameRow.appendChild(caseBadge);
     }
 
     const meta = document.createElement("p");
     meta.className = "text-xs text-slate-500 truncate";
 
     const typeSpan = document.createElement("span");
-    typeSpan.className = t.is_emergency
+    typeSpan.className = tok.is_emergency
       ? "text-[11px] text-rose-600 font-bold"
-      : t.type === "qr_online"
+      : tok.type === "qr_online"
         ? "text-[11px] text-blue-600 font-medium"
         : "text-[11px] text-purple-600 font-medium";
-    typeSpan.textContent = t.is_emergency ? "Emergency" : t.type === "qr_online" ? "Online" : "Walk-in";
+    typeSpan.textContent = tok.is_emergency ? t("typeEmergency") : tok.type === "qr_online" ? t("typeOnline") : t("typeWalkin");
 
     const detailText = document.createTextNode(
-      ` • ${t.phone || "Counter"}${t.created_at ? ` • ${formatTime(t.created_at)}` : ""}`
+      ` • ${tok.phone || t("counterLabel")}${tok.created_at ? ` • ${formatTime(tok.created_at)}` : ""}`
     );
 
     meta.appendChild(typeSpan);
@@ -2491,17 +3565,17 @@ function renderTokenList() {
     const right = document.createElement("div");
     right.className = "flex items-center gap-1.5 shrink-0";
 
-    if (t.token_number > queueState.current_serving) {
+    if (tok.token_number > queueState.current_serving) {
       const actionBtn = document.createElement("button");
       actionBtn.type = "button";
       if (status === "skipped") {
         actionBtn.className = "text-[11px] font-semibold px-2 py-1 rounded-lg border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100";
-        actionBtn.textContent = "Restore";
-        actionBtn.addEventListener("click", () => toggleTokenSkip(t.id, "waiting"));
+        actionBtn.textContent = t("btnRestore");
+        actionBtn.addEventListener("click", () => toggleTokenSkip(tok.id, "waiting"));
       } else {
         actionBtn.className = "text-[11px] font-semibold px-2 py-1 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100";
-        actionBtn.textContent = "Skip";
-        actionBtn.addEventListener("click", () => toggleTokenSkip(t.id, "skipped"));
+        actionBtn.textContent = t("btnSkip");
+        actionBtn.addEventListener("click", () => toggleTokenSkip(tok.id, "skipped"));
       }
       right.appendChild(actionBtn);
     }
@@ -2528,12 +3602,12 @@ function issueSimulatedOtp() {
   const phone = normalizePhone10(document.getElementById("pAuthPhone").value);
 
   if (name.length < 2) {
-    errBox.textContent = "Please enter your full name (minimum 2 characters).";
+    errBox.textContent = t("errEnterFullName");
     errBox.classList.remove("hidden");
     return;
   }
   if (!phone) {
-    errBox.textContent = "Please enter a valid 10-digit mobile number.";
+    errBox.textContent = t("errEnterMobile");
     errBox.classList.remove("hidden");
     return;
   }
@@ -2567,19 +3641,19 @@ function handleVerifyOtpSubmit(e) {
   errBox.classList.add("hidden");
 
   if (!pendingOtp) {
-    errBox.textContent = "Please request an OTP first.";
+    errBox.textContent = t("errRequestOtpFirst");
     errBox.classList.remove("hidden");
     return;
   }
   if (Date.now() > pendingOtp.expiresAt) {
-    errBox.textContent = "OTP expired. Click Resend to generate a new OTP.";
+    errBox.textContent = t("errOtpExpired");
     errBox.classList.remove("hidden");
     return;
   }
 
   const entered = document.getElementById("pOtpInput").value.trim();
   if (entered !== pendingOtp.code) {
-    errBox.textContent = "Incorrect 6-digit OTP. Check the simulated SMS toast notification.";
+    errBox.textContent = t("errOtpIncorrect");
     errBox.classList.remove("hidden");
     return;
   }
@@ -2588,7 +3662,7 @@ function handleVerifyOtpSubmit(e) {
   savePatientSession(verifiedPatient);
   pendingOtp = null;
   updatePatientHeaderUser();
-  showToast("Mobile verified successfully!", "success");
+  showToast(t("toastMobileVerified"), "success");
   showPatientDirectory();
 }
 
@@ -2603,35 +3677,51 @@ async function handleBookToken(e) {
   const phone = normalizePhone10(document.getElementById("patientPhone").value);
 
   if (name.length < 2) {
-    errBox.textContent = "Kripaya sachu patient name lakho (kam se kam 2 akshar).";
+    errBox.textContent = t("errBookingName");
     errBox.classList.remove("hidden");
     return;
   }
   if (!phone) {
-    errBox.textContent = "Kripaya 10-digit valid mobile number lakho.";
+    errBox.textContent = t("errBookingPhone");
     errBox.classList.remove("hidden");
     return;
   }
 
   const btn = document.getElementById("btnBookToken");
   btn.disabled = true;
-  btn.textContent = "Generating Token...";
+  btn.textContent = t("generatingTokenBtn");
+
+  const chosenCaseType = doctorHasCaseTypeRule(activeDoctorData) ? selectedCaseType : null;
 
   try {
-    const { tokenId, tokenNumber, sessionId } = await store.issueToken({
+    const { tokenId, tokenNumber, sessionId, caseType, caseTypeKey, consultationFee } = await store.issueToken({
       doctorId: selectedDoctorId,
       name,
       phone,
-      type: "qr_online"
+      type: "qr_online",
+      caseType: chosenCaseType
     });
     hasAlertedTurn = false;
     queueState.last_token = Math.max(queueState.last_token, tokenNumber);
     queueState.session_id = queueState.session_id || sessionId;
-    saveMyTicket(selectedDoctorId, { tokenId, token: tokenNumber, name, phone, sessionId });
+    saveMyTicket(selectedDoctorId, {
+      tokenId,
+      token: tokenNumber,
+      name,
+      phone,
+      sessionId,
+      caseType,
+      caseTypeKey,
+      consultationFee
+    });
     updatePatientTicketUI();
-    showToast(`Token #${tokenNumber} confirmed!`, "success");
+    const localizedCase = caseTypeKey === "juno" ? t("junoCaseShort") : caseType ? t("navoCaseShort") : null;
+    const summaryToast = localizedCase
+      ? `#${tokenNumber} ${t("toastTokenConfirmed")} (${localizedCase} • ₹${consultationFee})`
+      : `#${tokenNumber} ${t("toastTokenConfirmed")}`;
+    showToast(summaryToast, "success");
   } catch (err) {
-    errBox.textContent = `Token generate nathi thayo: ${err.message}`;
+    errBox.textContent = `${t("errBookingFailedPrefix")} ${err.message}`;
     errBox.classList.remove("hidden");
   } finally {
     btn.disabled = false;
@@ -2643,6 +3733,8 @@ function clearMyToken() {
   if (!selectedDoctorId) return;
   removeSavedTicket(selectedDoctorId);
   hasAlertedTurn = false;
+  selectedCaseType = "navo";
+  renderBookingCaseTypeUI();
   updatePatientTicketUI();
 }
 
@@ -2673,7 +3765,7 @@ async function handleCancelMyToken() {
         return;
       }
       if (res.reason !== "not_found") {
-        showToast("Unable to cancel token right now.", "error");
+        showToast(t("errCancelFailed"), "error");
         updatePatientTicketUI();
         return;
       }
@@ -2684,6 +3776,8 @@ async function handleCancelMyToken() {
     }
     removeSavedTicket(selectedDoctorId);
     hasAlertedTurn = false;
+    selectedCaseType = "navo";
+    renderBookingCaseTypeUI();
     updatePatientTicketUI();
     showToast(tPatient("tokenCancelledToast"), "info");
   } catch (err) {
@@ -2729,7 +3823,13 @@ function resetAiVerificationUI() {
   document.getElementById("aiProgressBar").style.width = "0%";
   const btn = document.getElementById("btnRegisterDoctor");
   btn.disabled = true;
-  btn.textContent = "Upload Degree Photo for AI Verification to Register";
+  btn.textContent = t("btnRegUploadPrompt");
+  const step1 = document.getElementById("aiStep1");
+  const step2 = document.getElementById("aiStep2");
+  const step3 = document.getElementById("aiStep3");
+  if (step1) setAiStepState(step1, "pending", t("aiStep1Default"));
+  if (step2) setAiStepState(step2, "pending", t("aiStep2Default"));
+  if (step3) setAiStepState(step3, "pending", t("aiStep3Default"));
 }
 
 function resizeImageTo120x120Jpeg(img, fallbackDataUrl) {
@@ -2798,14 +3898,14 @@ async function handleDegreePhotoChange(e) {
 
   if (!file.type || !file.type.startsWith("image/")) {
     resetAiVerificationUI();
-    errBox.textContent = "Please upload an image file (JPG, PNG, or WEBP) of your Medical Degree / ID.";
+    errBox.textContent = t("errPhotoType");
     errBox.classList.remove("hidden");
     return;
   }
 
   if (file.size <= 0 || file.size > 10 * 1024 * 1024) {
     resetAiVerificationUI();
-    errBox.textContent = "Image file must be non-empty and under 10 MB.";
+    errBox.textContent = t("errPhotoSize");
     errBox.classList.remove("hidden");
     return;
   }
@@ -2826,14 +3926,14 @@ async function handleDegreePhotoChange(e) {
 
   document.getElementById("aiVerifiedPill").classList.add("hidden");
   regBtn.disabled = true;
-  regBtn.textContent = "Running AI Verification...";
+  regBtn.textContent = t("btnRegVerifying");
 
   const { dataUrl, resizedPhotoUrl, width, height } = await inspectImageDimensions(file);
   if (token !== aiScanToken) return;
 
   if (!dataUrl || width === 0 || height === 0) {
     resetAiVerificationUI();
-    errBox.textContent = "Could not read image clarity. Please select a valid degree photo.";
+    errBox.textContent = t("errPhotoUnreadable");
     errBox.classList.remove("hidden");
     return;
   }
@@ -2843,30 +3943,30 @@ async function handleDegreePhotoChange(e) {
   scanLine.classList.remove("hidden");
 
   // Step 1: Checking image clarity
-  headline.textContent = "Step 1/3: Checking image clarity...";
+  headline.textContent = t("aiStep1Head");
   progress.style.width = "30%";
-  setAiStepState(step1, "active", "Checking image clarity...");
-  setAiStepState(step2, "pending", "Validating Degree & Medical Registration format");
-  setAiStepState(step3, "pending", "AI Verified");
+  setAiStepState(step1, "active", t("aiStep1Active"));
+  setAiStepState(step2, "pending", t("aiStep2Default"));
+  setAiStepState(step3, "pending", t("aiStep3Default"));
 
   await new Promise((r) => setTimeout(r, 550));
   if (token !== aiScanToken) return;
 
   if (width < 120 || height < 120) {
     scanLine.classList.add("hidden");
-    headline.textContent = "Image clarity check failed";
+    headline.textContent = t("aiStep1FailHead");
     progress.style.width = "30%";
-    setAiStepState(step1, "error", `Image resolution too low (${width}x${height}px). Upload clearer photo.`);
-    regBtn.textContent = "Upload a Clearer Degree Photo";
+    setAiStepState(step1, "error", `${t("aiStep1LowRes")} (${width}x${height}px)`);
+    regBtn.textContent = t("btnRegClearerPhoto");
     return;
   }
 
-  setAiStepState(step1, "done", `Checking image clarity (${width}x${height}px OK)`);
+  setAiStepState(step1, "done", `${t("aiStep1Default")} (${width}x${height}px OK)`);
 
   // Step 2: Validating Degree & Medical Registration format
-  headline.textContent = "Step 2/3: Validating Degree & Medical Registration format...";
+  headline.textContent = t("aiStep2Head");
   progress.style.width = "70%";
-  setAiStepState(step2, "active", "Validating Degree & Medical Registration format...");
+  setAiStepState(step2, "active", t("aiStep2Active"));
 
   await new Promise((r) => setTimeout(r, 600));
   if (token !== aiScanToken) return;
@@ -2879,15 +3979,15 @@ async function handleDegreePhotoChange(e) {
     step2,
     "done",
     hasFormatNow
-      ? `Validated Degree (${degVal}) & Reg No. (${regNoVal})`
-      : "Document layout validated (Degree & Reg No. checked on submit)"
+      ? `${t("aiStep2Validated")} (${degVal} • ${regNoVal})`
+      : t("aiStep2Fallback")
   );
 
   // Step 3: AI Verified
-  headline.textContent = "Step 3/3: AI Verification Complete";
+  headline.textContent = t("aiStep3Head");
   progress.style.width = "100%";
   scanLine.classList.add("hidden");
-  setAiStepState(step3, "done", "AI Verified");
+  setAiStepState(step3, "done", t("aiStep3Default"));
   document.getElementById("aiVerifiedPill").classList.remove("hidden");
 
   aiVerified = true;
@@ -2900,8 +4000,8 @@ async function handleDegreePhotoChange(e) {
   };
 
   regBtn.disabled = false;
-  regBtn.textContent = "Complete Registration & Open Dashboard";
-  showToast("Degree AI-Verified!", "success");
+  regBtn.textContent = t("btnRegSubmitReady");
+  showToast(t("toastDegreeVerified"), "success");
 }
 
 async function handleDoctorLoginSubmit(e) {
@@ -2911,32 +4011,32 @@ async function handleDoctorLoginSubmit(e) {
 
   const phone = normalizePhone10(document.getElementById("dLoginPhone").value);
   if (!phone) {
-    errBox.textContent = "Please enter your registered 10-digit mobile number.";
+    errBox.textContent = t("errDocLoginPhone");
     errBox.classList.remove("hidden");
     return;
   }
 
   const btn = document.getElementById("btnDoctorLogin");
   btn.disabled = true;
-  btn.textContent = "Logging in...";
+  btn.textContent = t("btnDoctorLoggingIn");
 
   try {
     const doctor = await store.findDoctorByPhone(phone);
     if (!doctor) {
-      errBox.textContent = "No clinic found with this mobile number. Switch to 'Register New Clinic'.";
+      errBox.textContent = t("errDocNotFound");
       errBox.classList.remove("hidden");
       return;
     }
 
     saveDoctorSession(doctor.id);
-    showToast(`Welcome back, ${doctor.name}!`, "success");
+    showToast(`${t("toastDocWelcomeBack")} ${doctor.name}!`, "success");
     openDoctorDashboard(doctor.id);
   } catch (err) {
-    errBox.textContent = `Login failed: ${err.message}`;
+    errBox.textContent = `${t("errDocLoginFailed")} ${err.message}`;
     errBox.classList.remove("hidden");
   } finally {
     btn.disabled = false;
-    btn.textContent = "Login to Cabin Dashboard";
+    btn.textContent = t("btnDoctorLogin");
   }
 }
 
@@ -2953,56 +4053,71 @@ async function handleDoctorRegisterSubmit(e) {
   const address = document.getElementById("regAddress").value.trim();
   const timings = document.getElementById("regTimings").value.trim();
   const fees = Number(document.getElementById("regFees").value);
+  const rawOldFees = document.getElementById("regOldCaseFees") ? document.getElementById("regOldCaseFees").value.trim() : "";
+  const oldCaseFees = rawOldFees === "" ? fees : Number(rawOldFees);
+  const rawValidity = document.getElementById("regCaseValidityMonths") ? document.getElementById("regCaseValidityMonths").value.trim() : "0";
+  const caseValidityMonths = rawValidity === "" ? 0 : Math.floor(Number(rawValidity));
   const avgMins = Number(document.getElementById("regAvgMins").value);
   const phone = normalizePhone10(document.getElementById("regPhone").value);
 
   if (name.length < 2) {
-    errBox.textContent = "Please enter the doctor's full name.";
+    errBox.textContent = t("errRegName");
     errBox.classList.remove("hidden");
     return;
   }
   if (degree.length < 2) {
-    errBox.textContent = "Please enter a valid medical degree (e.g., MBBS, MD).";
+    errBox.textContent = t("errRegDegree");
     errBox.classList.remove("hidden");
     return;
   }
   if (!/^[A-Za-z0-9\-\/]{4,40}$/.test(regNo)) {
-    errBox.textContent = "Medical Registration No. must be 4–40 characters (letters, numbers, '-' or '/').";
+    errBox.textContent = t("errRegNo");
     errBox.classList.remove("hidden");
     return;
   }
   if (clinicName.length < 2 || address.length < 5 || timings.length < 3) {
-    errBox.textContent = "Please enter complete Clinic Name, Full Address, and Clinic Timings.";
+    errBox.textContent = t("errRegClinicDetails");
     errBox.classList.remove("hidden");
     return;
   }
-  if (Number.isNaN(fees) || fees < 0 || Number.isNaN(avgMins) || avgMins < 1 || avgMins > 60) {
-    errBox.textContent = "Enter valid Consultation Fees (>= 0) and Avg Minutes (1–60).";
+  if (
+    Number.isNaN(fees) ||
+    fees < 0 ||
+    Number.isNaN(oldCaseFees) ||
+    oldCaseFees < 0 ||
+    Number.isNaN(caseValidityMonths) ||
+    caseValidityMonths < 0 ||
+    caseValidityMonths > 24 ||
+    Number.isNaN(avgMins) ||
+    avgMins < 1 ||
+    avgMins > 60
+  ) {
+    errBox.textContent = t("errRegNumbers");
     errBox.classList.remove("hidden");
     return;
   }
   if (!phone) {
-    errBox.textContent = "Please enter a valid 10-digit mobile number.";
+    errBox.textContent = t("errRegPhone");
     errBox.classList.remove("hidden");
     return;
   }
   if (!aiVerified) {
-    errBox.textContent = "Please upload your Degree / ID photo and wait for AI Verification to finish.";
+    errBox.textContent = t("errRegAiPhoto");
     errBox.classList.remove("hidden");
     return;
   }
 
   const btn = document.getElementById("btnRegisterDoctor");
   btn.disabled = true;
-  btn.textContent = "Creating Verified Clinic...";
+  btn.textContent = t("btnRegCreating");
 
   try {
     const existing = await store.findDoctorByPhone(phone);
     if (existing) {
-      errBox.textContent = "This mobile number is already registered. Please use the Login tab.";
+      errBox.textContent = t("errRegDuplicatePhone");
       errBox.classList.remove("hidden");
       btn.disabled = false;
-      btn.textContent = "Complete Registration & Open Dashboard";
+      btn.textContent = t("btnRegSubmitReady");
       return;
     }
 
@@ -3015,6 +4130,8 @@ async function handleDoctorRegisterSubmit(e) {
       address,
       timings,
       fees,
+      old_case_fees: oldCaseFees,
+      caseValidityMonths,
       avg_mins: avgMins,
       phone,
       lat: doctorDraftCoords.lat,
@@ -3026,13 +4143,13 @@ async function handleDoctorRegisterSubmit(e) {
     saveDoctorSession(doctor.id);
     document.getElementById("doctorRegisterForm").reset();
     resetAiVerificationUI();
-    showToast("Clinic registered & AI-Verified!", "success");
+    showToast(t("toastClinicRegistered"), "success");
     openDoctorDashboard(doctor.id);
   } catch (err) {
-    errBox.textContent = `Registration failed: ${err.message}`;
+    errBox.textContent = `${t("errRegFailed")} ${err.message}`;
     errBox.classList.remove("hidden");
     btn.disabled = false;
-    btn.textContent = "Complete Registration & Open Dashboard";
+    btn.textContent = t("btnRegSubmitReady");
   }
 }
 
@@ -3043,7 +4160,7 @@ async function handleWalkInSubmit(e) {
 
   const input = document.getElementById("walkinName");
   const btn = document.getElementById("btnWalkIn");
-  const name = input.value.trim() || "Walk-in Patient";
+  const name = input.value.trim() || t("walkinDefaultName");
 
   btn.disabled = true;
   try {
@@ -3055,7 +4172,7 @@ async function handleWalkInSubmit(e) {
     });
     input.value = "";
     input.focus();
-    showToast(`Walk-in #${tokenNumber} (${name}) added`, "success");
+    showToast(`#${tokenNumber} (${name}) — ${t("toastWalkinAdded")}`, "success");
   } catch (err) {
     showToast(`Walk-in add error: ${err.message}`, "error");
   } finally {
@@ -3068,7 +4185,7 @@ async function handleEmergencyClick() {
 
   const input = document.getElementById("walkinName");
   const btn = document.getElementById("btnEmergency");
-  const name = input.value.trim() || "Emergency Patient";
+  const name = input.value.trim() || t("emergencyDefaultName");
 
   btn.disabled = true;
   try {
@@ -3078,7 +4195,7 @@ async function handleEmergencyClick() {
     });
     input.value = "";
     input.focus();
-    showToast(`🚨 Emergency #${tokenNumber} (${name}) placed next!`, "error");
+    showToast(`🚨 #${tokenNumber} (${name}) ${t("toastEmergencyPlaced")}`, "error");
   } catch (err) {
     showToast(`Emergency insert error: ${err.message}`, "error");
   } finally {
@@ -3093,7 +4210,7 @@ async function handleToggleClinicBreak() {
   btn.disabled = true;
   try {
     await store.setClinicBreak(activeDoctorId, nextBreak);
-    showToast(nextBreak ? "🟡 Clinic set to On Break (15m)" : "🟢 Clinic is now Open", "info");
+    showToast(nextBreak ? t("toastBreakOn") : t("toastBreakOff"), "info");
   } catch (err) {
     showToast(`Break toggle error: ${err.message}`, "error");
   } finally {
@@ -3108,9 +4225,9 @@ async function callNextPatient() {
   try {
     const res = await store.callNext(activeDoctorId);
     if (!res.ok) {
-      showToast("Queue ma koi patient waiting nathi!", "info");
+      showToast(t("toastNoWaiting"), "info");
     } else {
-      showToast(`Called Token #${res.currentServing}`, "success");
+      showToast(`${t("toastCalledToken")} #${res.currentServing}`, "success");
     }
   } catch (err) {
     showToast(`Error: ${err.message}`, "error");
@@ -3124,10 +4241,10 @@ async function toggleTokenSkip(tokenId, nextStatus) {
   try {
     const res = await store.setTokenStatus(activeDoctorId, tokenId, nextStatus);
     if (res && !res.ok) {
-      showToast("Aa token have queue ma aagal nikli gayo chhe.", "info");
+      showToast(t("toastAlreadyMoved"), "info");
       return;
     }
-    showToast(nextStatus === "skipped" ? "Token skipped" : "Token restored to queue", "info");
+    showToast(nextStatus === "skipped" ? t("toastTokenSkipped") : t("toastTokenRestored"), "info");
   } catch (err) {
     showToast(`Status update error: ${err.message}`, "error");
   }
@@ -3135,13 +4252,13 @@ async function toggleTokenSkip(tokenId, nextStatus) {
 
 async function resetDemo() {
   if (!activeDoctorId) return;
-  if (!confirm("Aa clinic na badha tokens clear kari ne #0 thi fresh start karvu chhe?")) return;
+  if (!confirm(t("confirmResetQueue"))) return;
   const btn = document.getElementById("btnResetDemo");
   btn.disabled = true;
   try {
     await store.resetQueue(activeDoctorId);
     removeSavedTicket(activeDoctorId);
-    showToast("Queue reset to #0", "success");
+    showToast(t("toastQueueResetDone"), "success");
   } catch (err) {
     showToast(`Reset error: ${err.message}`, "error");
   } finally {
@@ -3168,7 +4285,7 @@ async function copyPatientLink() {
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       await navigator.clipboard.writeText(shareUrl);
-      showToast("Clinic patient link copied!", "success");
+      showToast(t("toastLinkCopied"), "success");
       return;
     }
   } catch {
@@ -3226,7 +4343,7 @@ function bindEvents() {
 
   // Patient Shell events
   document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.addEventListener("click", () => setPatientLanguage(btn.dataset.lang));
+    btn.addEventListener("click", () => setAppLanguage(btn.dataset.lang));
   });
   document.getElementById("btnPatientLogout").addEventListener("click", logoutPatient);
   document.getElementById("patientOtpSendForm").addEventListener("submit", handleSendOtpSubmit);
@@ -3246,6 +4363,8 @@ function bindEvents() {
   document.getElementById("docSpecialtyFilter").addEventListener("change", renderDoctorsDirectory);
   document.getElementById("btnBackToDirectory").addEventListener("click", showPatientDirectory);
   document.getElementById("bookingForm").addEventListener("submit", handleBookToken);
+  document.getElementById("btnCaseNavo").addEventListener("click", () => setBookingCaseType("navo"));
+  document.getElementById("btnCaseJuno").addEventListener("click", () => setBookingCaseType("juno"));
   document.getElementById("btnCancelToken").addEventListener("click", handleCancelMyToken);
   document.getElementById("btnClearMyToken").addEventListener("click", clearMyToken);
 
@@ -3266,7 +4385,7 @@ function bindEvents() {
   document.getElementById("walkinForm").addEventListener("submit", handleWalkInSubmit);
   document.getElementById("btnEmergency").addEventListener("click", handleEmergencyClick);
 
-  applyPatientTranslations();
+  applyAllTranslations();
 
   document.querySelectorAll(".filter-btn").forEach((btn) => {
     btn.addEventListener("click", () => setQueueFilter(btn.dataset.filter));
@@ -3299,5 +4418,11 @@ window.callNextPatient = callNextPatient;
 window.resetDemo = resetDemo;
 window.clearMyToken = clearMyToken;
 window.handleCancelMyToken = handleCancelMyToken;
+window.setBookingCaseType = setBookingCaseType;
+window.AarogyaQLangContext = {
+  get language() { return patientLang; },
+  setLanguage: setAppLanguage,
+  t
+};
 
 bindEvents();
