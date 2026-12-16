@@ -301,7 +301,23 @@ const APP_I18N = {
     walkinDefaultName: "Walk-in Patient",
     emergencyDefaultName: "Emergency Patient",
     toastWalkinAdded: "Walk-in added",
-    toastEmergencyPlaced: "placed next in queue!"
+    toastEmergencyPlaced: "placed next in queue!",
+    opdCardTitle: "Doctor Arrival & OPD Status",
+    opdNotArrivedBadge: "⏳ Doctor Not Arrived Yet",
+    opdLiveBadge: "🟢 OPD Live - Checking Started",
+    opdWaitingDesc: "Scheduled shift timings do not start wait countdown until you click Start OPD.",
+    opdArrivedAtLabel: "Arrived at",
+    btnStartOpd: "Start OPD / I Have Arrived",
+    btnEndOpd: "End OPD / Mark Break",
+    patientOpdWaitingBanner: "⏳ Doctor hasn't arrived yet. Checking will start soon.",
+    patientOpdLiveBanner: "🟢 Doctor has arrived! Patient checking is now in progress.",
+    patientOpdStartedAtPrefix: "Started",
+    dirOpdLiveBadge: "🟢 OPD Live",
+    dirOpdPendingBadge: "⏳ Awaiting Doctor",
+    waitPendingArrival: "Waiting for doctor arrival",
+    etaPrefix: "Est.",
+    toastOpdStarted: "🟢 OPD Live! Checking started & wait times activated.",
+    toastOpdEnded: "🟡 OPD paused / marked on break."
   },
   hi: {
     dismiss: "बंद करें",
@@ -560,7 +576,23 @@ const APP_I18N = {
     walkinDefaultName: "वॉक-इन मरीज़",
     emergencyDefaultName: "इमरजेंसी मरीज़",
     toastWalkinAdded: "वॉक-इन जोड़ा गया",
-    toastEmergencyPlaced: "को कतार में सबसे आगे रखा गया!"
+    toastEmergencyPlaced: "को कतार में सबसे आगे रखा गया!",
+    opdCardTitle: "डॉक्टर आगमन और OPD स्थिति",
+    opdNotArrivedBadge: "⏳ डॉक्टर अभी नहीं आए हैं",
+    opdLiveBadge: "🟢 OPD लाइव - जांच शुरू",
+    opdWaitingDesc: "जब तक आप OPD शुरू नहीं करते, तब तक प्रतीक्षा समय की गिनती शुरू नहीं होगी।",
+    opdArrivedAtLabel: "आगमन समय:",
+    btnStartOpd: "OPD शुरू करें / मैं आ गया हूँ",
+    btnEndOpd: "OPD समाप्त करें / ब्रेक लें",
+    patientOpdWaitingBanner: "⏳ डॉक्टर अभी नहीं आए हैं। जांच जल्द ही शुरू होगी।",
+    patientOpdLiveBanner: "🟢 डॉक्टर आ गए हैं! मरीज़ों की जांच अब शुरू हो चुकी है।",
+    patientOpdStartedAtPrefix: "शुरू:",
+    dirOpdLiveBadge: "🟢 OPD लाइव",
+    dirOpdPendingBadge: "⏳ डॉक्टर का इंतज़ार",
+    waitPendingArrival: "डॉक्टर के आने के बाद शुरू होगा",
+    etaPrefix: "लगभग",
+    toastOpdStarted: "🟢 OPD शुरू हो गई! लाइव प्रतीक्षा समय अब सक्रिय है।",
+    toastOpdEnded: "🟡 OPD समाप्त / ब्रेक पर चिह्नित की गई।"
   },
   gu: {
     dismiss: "બંધ કરો",
@@ -819,7 +851,23 @@ const APP_I18N = {
     walkinDefaultName: "વૉક-ઇન દર્દી",
     emergencyDefaultName: "ઇમરજન્સી દર્દી",
     toastWalkinAdded: "વૉક-ઇન ઉમેરાયું",
-    toastEmergencyPlaced: "કતારમાં સૌથી આગળ મૂકાયું!"
+    toastEmergencyPlaced: "કતારમાં સૌથી આગળ મૂકાયું!",
+    opdCardTitle: "ડૉક્ટર આગમન અને OPD સ્થિતિ",
+    opdNotArrivedBadge: "⏳ ડૉક્ટર હજુ આવ્યા નથી",
+    opdLiveBadge: "🟢 OPD લાઇવ - તપાસ શરૂ થઈ",
+    opdWaitingDesc: "તમે OPD શરૂ ન કરો ત્યાં સુધી દર્દીઓનો રાહ જોવાનો ટાઈમર શરૂ થશે નહીં.",
+    opdArrivedAtLabel: "આગમન સમય:",
+    btnStartOpd: "OPD શરુ કરો / હું આવી ગયો છું",
+    btnEndOpd: "OPD પૂર્ણ કરો / બ્રેક લો",
+    patientOpdWaitingBanner: "⏳ ડૉક્ટર હજુ આવ્યા નથી. તપાસ થોડી વારમાં શરૂ થશે.",
+    patientOpdLiveBanner: "🟢 ડૉક્ટર આવી ગયા છે! દર્દીઓની તપાસ હાલ ચાલુ છે.",
+    patientOpdStartedAtPrefix: "શરૂ:",
+    dirOpdLiveBadge: "🟢 OPD લાઇવ",
+    dirOpdPendingBadge: "⏳ ડૉક્ટરની રાહમાં",
+    waitPendingArrival: "ડૉક્ટર આવ્યા બાદ શરૂ થશે",
+    etaPrefix: "અંદાજે",
+    toastOpdStarted: "🟢 OPD શરૂ થયું! દર્દીઓનો લાઇવ સમય હવે ચાલુ છે.",
+    toastOpdEnded: "🟡 OPD બંધ / બ્રેક પર રાખવામાં આવ્યું છે."
   }
 };
 
@@ -902,6 +950,7 @@ let tokensLoaded = false;
 let cachedTokens = [];
 let currentFilter = "all";
 let hasAlertedTurn = false;
+let waitTimerInterval = null;
 
 // AI Verification State (kept strictly local in memory — no Firebase Storage)
 let aiVerified = false;
@@ -1055,6 +1104,10 @@ function buildSeedDoctors() {
           tieColor: "#2563eb"
         }),
         ai_verified: true,
+        is_on_break: false,
+        opd_started: false,
+        opd_arrived_at: null,
+        current_called_at: null,
         current_serving: 0,
         last_token: 0,
         session_id: "seed_session_1",
@@ -1088,6 +1141,10 @@ function buildSeedDoctors() {
           tieColor: "#db2777"
         }),
         ai_verified: true,
+        is_on_break: false,
+        opd_started: false,
+        opd_arrived_at: null,
+        current_called_at: null,
         current_serving: 0,
         last_token: 0,
         session_id: "seed_session_2",
@@ -1121,6 +1178,10 @@ function buildSeedDoctors() {
           tieColor: "#059669"
         }),
         ai_verified: true,
+        is_on_break: false,
+        opd_started: false,
+        opd_arrived_at: null,
+        current_called_at: null,
         current_serving: 0,
         last_token: 0,
         session_id: "seed_session_3",
@@ -1154,6 +1215,10 @@ function buildSeedDoctors() {
           tieColor: "#0284c7"
         }),
         ai_verified: true,
+        is_on_break: false,
+        opd_started: false,
+        opd_arrived_at: null,
+        current_called_at: null,
         current_serving: 0,
         last_token: 0,
         session_id: "seed_session_4",
@@ -1187,6 +1252,10 @@ function buildSeedDoctors() {
           tieColor: "#ea580c"
         }),
         ai_verified: true,
+        is_on_break: false,
+        opd_started: false,
+        opd_arrived_at: null,
+        current_called_at: null,
         current_serving: 0,
         last_token: 0,
         session_id: "seed_session_5",
@@ -1220,6 +1289,10 @@ function buildSeedDoctors() {
           tieColor: "#9333ea"
         }),
         ai_verified: true,
+        is_on_break: false,
+        opd_started: false,
+        opd_arrived_at: null,
+        current_called_at: null,
         current_serving: 0,
         last_token: 0,
         session_id: "seed_session_6",
@@ -1460,6 +1533,54 @@ function formatTime(ts) {
   }
 }
 
+function calculateDynamicWaitEstimate({ turnsBefore, avgMins, doctorData }) {
+  if (!doctorData || doctorData.opd_started !== true || !doctorData.opd_arrived_at) {
+    return { started: false, mins: null, etaText: "" };
+  }
+  const arrivedAt = Number(doctorData.opd_arrived_at) || Date.now();
+  const anchorAt = Math.max(arrivedAt, Number(doctorData.current_called_at) || arrivedAt);
+  const safeAvg = Number(avgMins) > 0 ? Number(avgMins) : DEFAULT_AVG_MINS;
+
+  if (turnsBefore <= 0) {
+    const readyTs = Math.max(Date.now(), anchorAt);
+    return { started: true, mins: 0, etaText: formatTime(readyTs) };
+  }
+
+  const totalSlotMins = turnsBefore * safeAvg;
+  const elapsedMins = Math.max(0, Math.floor((Date.now() - anchorAt) / 60000));
+  const remainingMins = Math.max(1, totalSlotMins - elapsedMins);
+  const etaTs = Date.now() + remainingMins * 60000;
+  return { started: true, mins: remainingMins, etaText: formatTime(etaTs) };
+}
+
+function syncWaitTimerInterval() {
+  const shouldTick = Boolean(
+    currentRole === "patient" &&
+    selectedDoctorId &&
+    activeDoctorData &&
+    activeDoctorData.opd_started === true &&
+    activeDoctorData.is_on_break !== true
+  );
+  if (shouldTick && !waitTimerInterval) {
+    waitTimerInterval = setInterval(() => {
+      if (
+        currentRole !== "patient" ||
+        !selectedDoctorId ||
+        !activeDoctorData ||
+        activeDoctorData.opd_started !== true
+      ) {
+        clearInterval(waitTimerInterval);
+        waitTimerInterval = null;
+        return;
+      }
+      updatePatientTicketUI();
+    }, 15000);
+  } else if (!shouldTick && waitTimerInterval) {
+    clearInterval(waitTimerInterval);
+    waitTimerInterval = null;
+  }
+}
+
 function getTokenStatus(token) {
   if (token.status === "skipped") return "skipped";
   if (token.status === "done" || token.token_number < queueState.current_serving) return "done";
@@ -1673,6 +1794,10 @@ function createDemoStore() {
         id,
         ...doctorPayload,
         ai_verified: true,
+        is_on_break: false,
+        opd_started: false,
+        opd_arrived_at: null,
+        current_called_at: null,
         current_serving: 0,
         last_token: 0,
         session_id: generateSessionId(),
@@ -1763,6 +1888,26 @@ function createDemoStore() {
       docObj.is_on_break = Boolean(isOnBreak);
       writeDemoState(state);
     },
+    async setOpdStatus(doctorId, started) {
+      const state = readDemoState();
+      const docObj = state.doctors.find((d) => d.id === doctorId);
+      if (!docObj) return null;
+      if (started) {
+        docObj.opd_started = true;
+        docObj.opd_arrived_at = Date.now();
+        docObj.is_on_break = false;
+      } else {
+        docObj.opd_started = false;
+        docObj.opd_arrived_at = null;
+        docObj.current_called_at = null;
+        docObj.is_on_break = false;
+      }
+      writeDemoState(state);
+      return {
+        opd_started: docObj.opd_started,
+        opd_arrived_at: docObj.opd_arrived_at
+      };
+    },
     async callNext(doctorId) {
       const state = readDemoState();
       const docObj = state.doctors.find((d) => d.id === doctorId);
@@ -1784,6 +1929,7 @@ function createDemoStore() {
       }
       nextToken.status = "in_cabin";
       docObj.current_serving = nextToken.token_number;
+      docObj.current_called_at = docObj.opd_started ? Date.now() : null;
       writeDemoState(state);
       return { ok: true, currentServing: nextToken.token_number };
     },
@@ -1837,6 +1983,10 @@ function createDemoStore() {
       if (docObj) {
         docObj.current_serving = 0;
         docObj.last_token = 0;
+        docObj.is_on_break = false;
+        docObj.opd_started = false;
+        docObj.opd_arrived_at = null;
+        docObj.current_called_at = null;
         docObj.session_id = generateSessionId();
       }
       state.tokens = state.tokens.filter((t) => t.doctor_id !== doctorId);
@@ -1938,6 +2088,9 @@ function createFirebaseStore() {
           ...doctorPayload,
           ai_verified: true,
           is_on_break: false,
+          opd_started: false,
+          opd_arrived_at: null,
+          current_called_at: null,
           current_serving: 0,
           last_token: 0,
           session_id: generateSessionId(),
@@ -2077,6 +2230,13 @@ function createFirebaseStore() {
     async setClinicBreak(doctorId, isOnBreak) {
       await updateDoc(doc(doctorsCol, doctorId), { is_on_break: Boolean(isOnBreak) });
     },
+    async setOpdStatus(doctorId, started) {
+      const patch = started
+        ? { opd_started: true, opd_arrived_at: Date.now(), is_on_break: false }
+        : { opd_started: false, opd_arrived_at: null, current_called_at: null, is_on_break: false };
+      await updateDoc(doc(doctorsCol, doctorId), patch);
+      return patch;
+    },
     async callNext(doctorId) {
       const doctorRef = doc(doctorsCol, doctorId);
       const q = query(tokensCol, where("doctor_id", "==", doctorId));
@@ -2114,7 +2274,10 @@ function createFirebaseStore() {
         if (nextEntry) {
           transaction.update(nextEntry.ref, { status: "in_cabin" });
         }
-        transaction.update(doctorRef, { current_serving: nextNum });
+        transaction.update(doctorRef, {
+          current_serving: nextNum,
+          current_called_at: data.opd_started ? Date.now() : null
+        });
         return { ok: true, currentServing: nextNum };
       });
     },
@@ -2194,6 +2357,10 @@ function createFirebaseStore() {
       const resetFields = {
         current_serving: 0,
         last_token: 0,
+        is_on_break: false,
+        opd_started: false,
+        opd_arrived_at: null,
+        current_called_at: null,
         session_id: generateSessionId()
       };
 
@@ -2253,6 +2420,10 @@ function detachActiveDoctorListener() {
   if (typeof unsubActiveDoctor === "function") {
     unsubActiveDoctor();
     unsubActiveDoctor = null;
+  }
+  if (waitTimerInterval) {
+    clearInterval(waitTimerInterval);
+    waitTimerInterval = null;
   }
   activeDoctorData = null;
   queueState = {
@@ -2589,6 +2760,7 @@ function applyAllTranslations() {
   }
 
   // Doctor Dashboard
+  setText("lblOpdCardTitle", t("opdCardTitle"));
   setText("lblStatTotalPatients", t("statTotalPatientsLabel"));
   setText("lblStatOnlineVsWalkin", t("statOnlineVsWalkinLabel"));
   setText("lblStatEstValue", t("statEstValueLabel"));
@@ -2613,6 +2785,11 @@ function applyAllTranslations() {
 
   if (!activeDoctorId) {
     resetDoctorHeaderBranding();
+  } else {
+    renderDoctorOpdStatusCard();
+  }
+  if (selectedDoctorId) {
+    renderPatientOpdStatusBanner();
   }
 
   setSyncStatus(currentSyncStatus);
@@ -2962,6 +3139,18 @@ function renderDoctorsDirectory() {
       leftBadges.appendChild(qrBadge);
     }
 
+    if (d.opd_started === true) {
+      const opdBadge = document.createElement("span");
+      opdBadge.className = "text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full";
+      opdBadge.textContent = t("dirOpdLiveBadge");
+      leftBadges.appendChild(opdBadge);
+    } else {
+      const opdBadge = document.createElement("span");
+      opdBadge.className = "text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full";
+      opdBadge.textContent = t("dirOpdPendingBadge");
+      leftBadges.appendChild(opdBadge);
+    }
+
     if (d.is_on_break === true) {
       const breakBadge = document.createElement("span");
       breakBadge.className = "text-[11px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full";
@@ -3108,6 +3297,35 @@ function renderDoctorsDirectory() {
   grid.appendChild(frag);
 }
 
+function renderPatientOpdStatusBanner() {
+  const banner = document.getElementById("pOpdStatusBanner");
+  const textEl = document.getElementById("pOpdStatusText");
+  const timeBadge = document.getElementById("pOpdStatusTimeBadge");
+  if (!banner || !textEl) return;
+
+  const isStarted = Boolean(activeDoctorData && activeDoctorData.opd_started === true);
+  if (isStarted) {
+    banner.className = "mb-4 bg-emerald-50 border border-emerald-300 text-emerald-900 rounded-xl p-3.5 text-xs sm:text-sm font-semibold shadow-xs flex flex-wrap items-center justify-between gap-2";
+    textEl.textContent = t("patientOpdLiveBanner");
+    if (timeBadge) {
+      const arrivedText = formatTime(activeDoctorData.opd_arrived_at);
+      if (arrivedText) {
+        timeBadge.textContent = `${t("patientOpdStartedAtPrefix")} ${arrivedText}`;
+        timeBadge.classList.remove("hidden");
+      } else {
+        timeBadge.classList.add("hidden");
+      }
+    }
+  } else {
+    banner.className = "mb-4 bg-amber-50 border border-amber-300 text-amber-900 rounded-xl p-3.5 text-xs sm:text-sm font-semibold shadow-xs flex flex-wrap items-center justify-between gap-2";
+    textEl.textContent = t("patientOpdWaitingBanner");
+    if (timeBadge) {
+      timeBadge.classList.add("hidden");
+      timeBadge.textContent = "";
+    }
+  }
+}
+
 function renderPatientBreakBanner() {
   const banner = document.getElementById("pDoctorBreakBanner");
   if (!banner) return;
@@ -3215,13 +3433,17 @@ function renderPatientDoctorHeader() {
   document.getElementById("pCurrentServing").textContent = `#${queueState.current_serving}`;
   document.getElementById("pLastToken").textContent = `#${queueState.last_token}`;
   document.getElementById("pAvgMins").textContent = `${queueState.avg_mins}m`;
+  renderPatientOpdStatusBanner();
   renderPatientBreakBanner();
   renderBookingCaseTypeUI();
+  syncWaitTimerInterval();
 }
 
 function updatePatientTicketUI() {
   if (!selectedDoctorId) return;
+  renderPatientOpdStatusBanner();
   renderPatientBreakBanner();
+  syncWaitTimerInterval();
 
   const saved = loadSavedTicket(selectedDoctorId);
   const bookingCard = document.getElementById("bookingCard");
@@ -3333,7 +3555,11 @@ function updatePatientTicketUI() {
   } else {
     const waitingAhead = countWaitingAheadOf(token);
     const turnsBefore = queueState.current_serving === 0 ? waitingAhead : waitingAhead + 1;
-    const waitMins = turnsBefore * queueState.avg_mins;
+    const waitEst = calculateDynamicWaitEstimate({
+      turnsBefore,
+      avgMins: queueState.avg_mins,
+      doctorData: activeDoctorData
+    });
     const isNext = waitingAhead === 0 && queueState.current_serving > 0;
 
     ticketCard.className = isNext
@@ -3363,8 +3589,20 @@ function updatePatientTicketUI() {
     r2Label.className = "text-slate-500";
     r2Label.textContent = `${tPatient("estWaiting")}:`;
     const r2Val = document.createElement("span");
-    r2Val.className = "font-bold text-blue-600";
-    r2Val.textContent = waitMins === 0 ? tPatient("doctorStartsSoon") : `~${waitMins} ${tPatient("minsSuffix")}`;
+    if (!waitEst.started) {
+      r2Val.className = "font-bold text-amber-700 text-right";
+      r2Val.textContent = t("waitPendingArrival");
+    } else if (waitEst.mins === 0) {
+      r2Val.className = "font-bold text-emerald-700 text-right";
+      r2Val.textContent = waitEst.etaText
+        ? `${tPatient("doctorStartsSoon")} (${t("etaPrefix")} ${waitEst.etaText})`
+        : tPatient("doctorStartsSoon");
+    } else {
+      r2Val.className = "font-bold text-blue-600 text-right";
+      r2Val.textContent = waitEst.etaText
+        ? `~${waitEst.mins} ${tPatient("minsSuffix")} (${t("etaPrefix")} ${waitEst.etaText})`
+        : `~${waitEst.mins} ${tPatient("minsSuffix")}`;
+    }
     row2.appendChild(r2Label);
     row2.appendChild(r2Val);
 
@@ -3374,7 +3612,57 @@ function updatePatientTicketUI() {
 }
 
 // ==================== RENDERING: DOCTOR RECEPTION DASHBOARD ====================
+function renderDoctorOpdStatusCard() {
+  const card = document.getElementById("opdStatusCard");
+  const titleEl = document.getElementById("lblOpdCardTitle");
+  const badge = document.getElementById("opdStatusBadge");
+  const arrivedEl = document.getElementById("opdArrivalTimeText");
+  const descEl = document.getElementById("opdWaitingDesc");
+  const btnStart = document.getElementById("btnStartOpd");
+  const btnEnd = document.getElementById("btnEndOpd");
+
+  if (titleEl) titleEl.textContent = t("opdCardTitle");
+  if (!card) return;
+
+  const isStarted = Boolean(activeDoctorData && activeDoctorData.opd_started === true);
+  if (btnStart) btnStart.textContent = t("btnStartOpd");
+  if (btnEnd) btnEnd.textContent = t("btnEndOpd");
+
+  if (isStarted) {
+    card.className = "bg-emerald-50/80 border-2 border-emerald-400 rounded-2xl shadow-sm p-4 sm:p-5 mb-4 flex flex-wrap items-center justify-between gap-4 transition";
+    if (badge) {
+      badge.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300";
+      badge.textContent = t("opdLiveBadge");
+    }
+    if (arrivedEl) {
+      const tsLabel = formatTime(activeDoctorData.opd_arrived_at);
+      arrivedEl.textContent = tsLabel ? `${t("opdArrivedAtLabel")} ${tsLabel}` : "";
+      arrivedEl.classList.toggle("hidden", !tsLabel);
+    }
+    if (descEl) descEl.classList.add("hidden");
+    if (btnStart) btnStart.classList.add("hidden");
+    if (btnEnd) btnEnd.classList.remove("hidden");
+  } else {
+    card.className = "bg-amber-50/80 border-2 border-amber-300 rounded-2xl shadow-sm p-4 sm:p-5 mb-4 flex flex-wrap items-center justify-between gap-4 transition";
+    if (badge) {
+      badge.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300";
+      badge.textContent = t("opdNotArrivedBadge");
+    }
+    if (arrivedEl) {
+      arrivedEl.classList.add("hidden");
+      arrivedEl.textContent = "";
+    }
+    if (descEl) {
+      descEl.textContent = t("opdWaitingDesc");
+      descEl.classList.remove("hidden");
+    }
+    if (btnStart) btnStart.classList.remove("hidden");
+    if (btnEnd) btnEnd.classList.add("hidden");
+  }
+}
+
 function renderReceptionHeader() {
+  renderDoctorOpdStatusCard();
   const clinicUrl = getClinicPatientShareUrl();
   const qrImg = document.getElementById("clinicQrImage");
   const qrText = document.getElementById("clinicQrUrlText");
@@ -4203,6 +4491,34 @@ async function handleEmergencyClick() {
   }
 }
 
+async function handleStartOpdClick() {
+  if (!activeDoctorId) return;
+  const btn = document.getElementById("btnStartOpd");
+  if (btn) btn.disabled = true;
+  try {
+    await store.setOpdStatus(activeDoctorId, true);
+    showToast(t("toastOpdStarted"), "success");
+  } catch (err) {
+    showToast(`OPD start error: ${err.message}`, "error");
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function handleEndOpdClick() {
+  if (!activeDoctorId) return;
+  const btn = document.getElementById("btnEndOpd");
+  if (btn) btn.disabled = true;
+  try {
+    await store.setOpdStatus(activeDoctorId, false);
+    showToast(t("toastOpdEnded"), "info");
+  } catch (err) {
+    showToast(`OPD end error: ${err.message}`, "error");
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
 async function handleToggleClinicBreak() {
   if (!activeDoctorId) return;
   const btn = document.getElementById("btnToggleClinicBreak");
@@ -4370,6 +4686,8 @@ function bindEvents() {
 
   // Doctor Shell events
   document.getElementById("btnDoctorLogout").addEventListener("click", logoutDoctor);
+  document.getElementById("btnStartOpd").addEventListener("click", handleStartOpdClick);
+  document.getElementById("btnEndOpd").addEventListener("click", handleEndOpdClick);
   document.getElementById("btnToggleClinicBreak").addEventListener("click", handleToggleClinicBreak);
   document.getElementById("btnTabDoctorLogin").addEventListener("click", () => switchDoctorAuthTab("login"));
   document.getElementById("btnTabDoctorRegister").addEventListener("click", () => switchDoctorAuthTab("register"));

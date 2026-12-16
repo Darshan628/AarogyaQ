@@ -295,6 +295,12 @@
           </div>
         </div>
 
+        <!-- Doctor Arrival & Real-Time OPD Status Banner -->
+        <div id="pOpdStatusBanner" class="mb-4 bg-amber-50 border border-amber-300 text-amber-900 rounded-xl p-3.5 text-xs sm:text-sm font-semibold shadow-xs flex flex-wrap items-center justify-between gap-2">
+          <span id="pOpdStatusText">⏳ Doctor hasn't arrived yet. Checking will start soon.</span>
+          <span id="pOpdStatusTimeBadge" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0"></span>
+        </div>
+
         <!-- Doctor Break Banner (synced with doctors.is_on_break) -->
         <div id="pDoctorBreakBanner" class="hidden mb-4 bg-amber-50 border-l-4 border-amber-500 text-amber-900 rounded-r-xl p-3.5 text-xs sm:text-sm font-semibold shadow-xs"></div>
 
@@ -603,6 +609,34 @@
 
       <!-- Doctor Cabin Control Dashboard -->
       <section id="doctorDashboardStep" class="hidden card-enter">
+        <!-- Prominent Doctor Arrival & OPD Status Card -->
+        <div id="opdStatusCard" class="bg-amber-50/80 border-2 border-amber-300 rounded-2xl shadow-sm p-4 sm:p-5 mb-4 flex flex-wrap items-center justify-between gap-4 transition">
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="lblOpdCardTitle" class="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                Doctor Arrival &amp; OPD Status
+              </span>
+              <span id="opdStatusBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+                ⏳ Doctor Not Arrived Yet
+              </span>
+            </div>
+            <p id="opdArrivalTimeText" class="hidden text-xs font-bold text-emerald-800 mt-1.5"></p>
+            <p id="opdWaitingDesc" class="text-xs text-amber-900/80 mt-1.5">
+              Scheduled shift timings do not start wait countdown until you click Start OPD.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto">
+            <button id="btnStartOpd" type="button"
+              class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] disabled:opacity-60 text-white font-bold px-5 py-3 rounded-xl shadow-sm transition text-sm">
+              Start OPD / I Have Arrived
+            </button>
+            <button id="btnEndOpd" type="button"
+              class="hidden w-full sm:w-auto bg-white hover:bg-rose-50 text-rose-700 border-2 border-rose-300 font-bold px-4 py-2.5 rounded-xl shadow-xs transition text-xs sm:text-sm">
+              End OPD / Mark Break
+            </button>
+          </div>
+        </div>
+
         <!-- Daily Clinic Stats Bar -->
         <div class="grid sm:grid-cols-3 gap-3 mb-4">
           <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
