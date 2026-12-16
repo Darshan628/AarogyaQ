@@ -79,3 +79,27 @@
 button {
   touch-action: manipulation;
 }
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #qrPosterModal,
+  #qrPosterModal * {
+    visibility: visible !important;
+  }
+  #qrPosterModal {
+    position: fixed !important;
+    inset: 0 !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+  #qrPosterCard {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
