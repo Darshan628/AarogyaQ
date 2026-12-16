@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AarogyaQ — Multi-Doctor Live Clinic Queue</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen font-sans antialiased">
+
+  <!-- Mode / Error Banner -->
+  <div id="statusBanner" class="hidden max-w-5xl mx-auto pt-3 px-4">
+    <div id="statusBannerBox" class="border-l-4 p-3.5 rounded-r-xl text-xs sm:text-sm flex items-start justify-between gap-3">
+      <div id="statusBannerText"></div>
+      <button id="btnDismissBanner" type="button" class="text-xs font-bold opacity-70 hover:opacity-100 shrink-0">Dismiss</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container (Simulated SMS OTP & Feedback) -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 space-y-2 max-w-sm w-[calc(100%-2rem)] sm:w-auto pointer-events-none" aria-live="polite"></div>
+
+  <!-- ==================== 1. LANDING ROLE SCREEN (ONLY WHEN LOGGED OUT) ==================== -->
+  <section id="landingRoleScreen" class="min-h-screen flex flex-col justify-center max-w-4xl mx-auto p-4 sm:p-6">
+    <div class="text-center mb-8 card-enter">
+      <div class="inline-flex items-center gap-2 bg-slate-900 text-white px-3.5 py-1.5 rounded-full text-xs font-bold shadow-sm">
+        <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Aarogya<span class="text-blue-400">Q</span></span>
+        <span class="text-slate-400">•</span>
+        <span id="landingSyncBadge" class="text-slate-300">Connecting...</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-black text-slate-900 mt-4">Smart Clinic Queue Platform</h1>
+      <p class="text-sm text-slate-500 mt-2 max-w-xl mx-auto">
+        Choose your portal to continue. Patient and Doctor workspaces are strictly isolated once signed in.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-5 card-enter">
+      <!-- Patient Role Entry -->
+      <button id="btnChoosePatient" type="button"
+        class="group text-left bg-white hover:border-blue-600 border-2 border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl font-black mb-4 group-hover:bg-blue-600 group-hover:text-white transition">
+            P
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">I am a Patient</h2>
+          <p class="text-sm text-slate-500 mt-1.5">
+            Verify via OTP, search nearby AI-verified clinics by GPS distance, book a digital token, and track your turn live.
+          </p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-blue-600">
+          <span>Enter Patient Portal</span>
+          <span class="group-hover:translate-x-1 transition">→</span>
+        </div>
+      </button>
+
+      <!-- Doctor Role Entry -->
+      <button id="btnChooseDoctor" type="button"
+        class="group text-left bg-white hover:border-emerald-600 border-2 border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl font-black mb-4 group-hover:bg-emerald-600 group-hover:text-white transition">
+            D
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">I am a Doctor</h2>
+          <p class="text-sm text-slate-500 mt-1.5">
+            Register your clinic with AI Degree Verification or log in with your registered mobile to manage your live cabin queue.
+          </p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-emerald-600">
+          <span>Enter Doctor Portal</span>
+          <span class="group-hover:translate-x-1 transition">→</span>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 2. DEDICATED PATIENT APP SHELL ==================== -->
+  <section id="patientAppShell" class="hidden min-h-screen flex flex-col">
+    <!-- Blue / White Dedicated Patient Header -->
+    <header class="bg-blue-700 text-white border-b-4 border-blue-400 px-4 py-3 shadow-md sticky top-0 z-30">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="bg-white text-blue-700 font-black text-sm px-3 py-1 rounded-xl shadow-xs shrink-0">
+            AarogyaQ <span class="text-blue-500 font-bold">Patient</span>
+          </div>
+          <div class="min-w-0">
+            <p id="pHeaderUserLabel" class="text-xs sm:text-sm font-bold text-white truncate">OTP Verification</p>
+            <p class="text-[11px] text-blue-100 flex items-center gap-1.5">
+              <span id="pLiveDot" class="h-2 w-2 rounded-full bg-emerald-300 animate-pulse"></span>
+              <span id="pSyncModeBadge">Connecting...</span>
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- 3-Language Toggle: EN | ગુજ | हिं -->
+          <div class="inline-flex bg-blue-800/80 border border-blue-400/50 rounded-xl p-0.5 text-[11px] font-bold" role="group" aria-label="Language toggle">
+            <button type="button" data-lang="en" class="lang-btn px-2 py-1 rounded-lg bg-white text-blue-700 transition">EN</button>
+            <button type="button" data-lang="gu" class="lang-btn px-2 py-1 rounded-lg text-blue-100 hover:text-white transition">ગુજ</button>
+            <button type="button" data-lang="hi" class="lang-btn px-2 py-1 rounded-lg text-blue-100 hover:text-white transition">हिं</button>
+          </div>
+          <button id="btnPatientLogout" type="button"
+            class="bg-white hover:bg-blue-50 text-blue-700 font-bold text-xs px-3.5 py-1.5 rounded-xl shadow-xs transition shrink-0">
+            Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto p-4 mt-2">
+      <!-- Step 1: Patient Phone + Name + OTP -->
+      <section id="patientAuthStep" class="max-w-md mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 card-enter">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">
+          Patient Verification
+        </span>
+        <h2 class="text-xl font-extrabold text-slate-900 mt-3">Verify Your Mobile Number</h2>
+        <p class="text-xs text-slate-500 mt-1 mb-4">
+          Enter your name and 10-digit phone number to receive a 6-digit OTP (simulated SMS toast popup).
+        </p>
+
+        <div id="pClinicPreselectBanner" class="hidden mb-4 bg-blue-50 border border-blue-200 text-blue-900 text-xs rounded-xl p-3"></div>
+
+        <form id="patientOtpSendForm" class="space-y-3" novalidate>
+          <div>
+            <label for="pAuthName" class="block text-xs font-semibold text-slate-600 mb-1">Full Name *</label>
+            <input id="pAuthName" type="text" required maxlength="60" autocomplete="name" placeholder="e.g., Rohan Shah"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600" />
+          </div>
+          <div>
+            <label for="pAuthPhone" class="block text-xs font-semibold text-slate-600 mb-1">10-Digit Mobile Number *</label>
+            <input id="pAuthPhone" type="tel" required maxlength="15" autocomplete="tel" placeholder="e.g., 9876543210"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600" />
+          </div>
+          <p id="pAuthError" class="hidden text-xs text-rose-600 font-medium bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
+          <button id="btnSendOtp" type="submit"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl shadow-sm transition text-sm">
+            Send OTP
+          </button>
+        </form>
+
+        <!-- OTP Verification -->
+        <form id="patientOtpVerifyForm" class="hidden mt-5 pt-5 border-t border-slate-200 space-y-3 card-enter" novalidate>
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-blue-900 flex items-center justify-between gap-2">
+            <span>OTP sent to <strong id="pOtpPhoneDisplay"></strong></span>
+            <button id="btnResendOtp" type="button" class="font-bold text-blue-700 underline hover:text-blue-900">Resend</button>
+          </div>
+          <div>
+            <label for="pOtpInput" class="block text-xs font-semibold text-slate-600 mb-1">Enter 6-Digit OTP *</label>
+            <input id="pOtpInput" type="text" inputmode="numeric" maxlength="6" placeholder="e.g., 123456"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm tracking-widest font-bold focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600" />
+          </div>
+          <p id="pOtpError" class="hidden text-xs text-rose-600 font-medium bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
+          <button id="btnVerifyOtp" type="submit"
+            class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-sm transition text-sm">
+            Verify OTP &amp; View Doctors
+          </button>
+        </form>
+      </section>
+
+      <!-- Step 2: Top Search Bar + Nearby GPS Doctors Directory -->
+      <section id="patientDirectoryStep" class="hidden card-enter">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full">
+                Verified Doctors Directory
+              </span>
+              <h2 id="directorySectionHeading" class="text-xl font-extrabold text-slate-900 mt-2">Nearby Clinics &amp; Doctors</h2>
+            </div>
+          </div>
+
+          <form id="docSearchForm" class="mt-4 pt-4 border-t border-slate-100 space-y-2.5" novalidate>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <div class="relative flex-1">
+                <input id="docSearchInput" type="search" placeholder="Search doctor name, clinic, specialty (e.g. Pediatrician), or area..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600" />
+              </div>
+              <div class="flex gap-2 shrink-0">
+                <button id="btnDocSearch" type="submit"
+                  class="flex-1 sm:flex-initial bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow-sm transition">
+                  Search
+                </button>
+                <button id="btnClearDocSearch" type="button"
+                  class="hidden bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-2.5 rounded-xl text-sm border border-slate-200 transition">
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2 text-xs text-slate-600 flex-wrap">
+                <span id="gpsStatusText" class="font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+                  📍 Detecting your location...
+                </span>
+                <button id="btnRefreshGps" type="button"
+                  class="font-semibold text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-lg transition">
+                  Use My Live GPS
+                </button>
+              </div>
+
+              <select id="docSpecialtyFilter"
+                class="px-3.5 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600">
+                <option value="all">All Specialties</option>
+                <option value="Pediatrician">Pediatrician</option>
+                <option value="Gynecologist">Gynecologist</option>
+                <option value="General Physician">General Physician</option>
+                <option value="Dentist">Dentist</option>
+                <option value="Orthopedic">Orthopedic</option>
+                <option value="Dermatologist">Dermatologist</option>
+                <option value="ENT">ENT</option>
+                <option value="Cardiologist">Cardiologist</option>
+              </select>
+            </div>
+          </form>
+        </div>
+
+        <!-- Active Patient Tickets Bar (below search bar, above doctor cards) -->
+        <div id="patientActiveTicketsBar" class="hidden mb-4 bg-blue-50 border border-blue-200 rounded-2xl p-4">
+          <p id="lblYourActiveTokens" class="text-xs font-bold uppercase tracking-wider text-blue-800 mb-2">Your Active Tokens</p>
+          <div id="patientActiveTicketsList" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="doctorsDirectoryGrid" class="grid md:grid-cols-2 gap-4">
+          <div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+            Loading verified doctors...
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 3: Per-Doctor Booking & Live Token Card -->
+      <section id="patientQueueStep" class="hidden max-w-md mx-auto card-enter">
+        <div class="mb-3 flex items-center justify-between">
+          <button id="btnBackToDirectory" type="button" class="text-xs font-bold text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg border border-blue-200 transition">
+            ← Back to Doctors Directory
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">
+              AarogyaQ • Live Status
+            </span>
+            <div class="flex items-center gap-1.5">
+              <span id="pDocDistanceBadge" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                📍 -- km away
+              </span>
+              <span id="pSelectedVerifiedBadge" class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+                ✓ AI-Verified
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5 mt-3">
+            <img id="pDocPhoto" alt="Doctor portrait" class="w-16 h-16 rounded-2xl object-cover border border-slate-200 bg-slate-50 shrink-0" />
+            <div class="min-w-0">
+              <h1 id="pDocClinicName" class="text-lg font-bold text-slate-900 leading-snug">--</h1>
+              <p id="pDocNameDegree" class="text-sm font-semibold text-slate-700">--</p>
+              <div class="mt-1.5 space-y-0.5 text-xs text-slate-500">
+                <p id="pDocAddress"></p>
+                <p id="pDocTimingsFees"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-slate-100 text-center">
+            <div class="bg-emerald-50 rounded-xl p-3">
+              <p id="lblPatientServingNow" class="text-xs text-emerald-700 font-medium">Serving Now</p>
+              <p id="pCurrentServing" class="text-2xl font-extrabold text-emerald-700 mt-0.5">#0</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3">
+              <p id="lblPatientTotalTokens" class="text-xs text-slate-500 font-medium">Total Tokens</p>
+              <p id="pLastToken" class="text-2xl font-extrabold text-slate-800 mt-0.5">#0</p>
+            </div>
+            <div class="bg-blue-50 rounded-xl p-3">
+              <p id="lblPatientAvgTime" class="text-xs text-blue-700 font-medium">Avg / Patient</p>
+              <p id="pAvgMins" class="text-2xl font-extrabold text-blue-700 mt-0.5">7m</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Break Banner (synced with doctors.is_on_break) -->
+        <div id="pDoctorBreakBanner" class="hidden mb-4 bg-amber-50 border-l-4 border-amber-500 text-amber-900 rounded-r-xl p-3.5 text-xs sm:text-sm font-semibold shadow-xs"></div>
+
+        <div id="bookingCard" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 card-enter">
+          <h2 id="lblBookingTitle" class="text-lg font-bold text-slate-900 mb-1">Book Digital Token</h2>
+          <p id="lblBookingSubtitle" class="text-xs text-slate-500 mb-4">Get your live token number without standing in line</p>
+
+          <form id="bookingForm" class="space-y-3" novalidate>
+            <div>
+              <label id="lblPatientNameField" for="patientName" class="block text-xs font-semibold text-slate-600 mb-1">Patient Name *</label>
+              <input id="patientName" type="text" required maxlength="60" autocomplete="name" placeholder="e.g., Rohan Shah"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600" />
+            </div>
+            <div>
+              <label id="lblPatientPhoneField" for="patientPhone" class="block text-xs font-semibold text-slate-600 mb-1">Verified Mobile Number *</label>
+              <input id="patientPhone" type="tel" required maxlength="15" autocomplete="tel" placeholder="e.g., 9876543210"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600" />
+            </div>
+            <p id="bookingError" class="hidden text-xs text-rose-600 font-medium bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
+            <button type="submit" id="btnBookToken"
+              class="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold py-3 rounded-xl shadow-sm transition text-sm mt-2">
+              Book Token →
+            </button>
+          </form>
+        </div>
+
+        <div id="ticketCard" class="hidden bg-white rounded-2xl shadow-md border-2 border-blue-600 p-5 text-center card-enter">
+          <span id="ticketBadge" class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
+            AarogyaQ Token Confirmed
+          </span>
+          <p id="lblYourTokenNumber" class="text-sm text-slate-500 mt-3">Your Token Number</p>
+          <div id="myTokenDisplay" class="text-5xl font-black text-blue-600 my-2">#--</div>
+          <p id="myNameDisplay" class="text-sm font-semibold text-slate-700 mb-4"></p>
+
+          <div id="turnStatusBox" class="bg-slate-50 rounded-xl p-4 border border-slate-200"></div>
+
+          <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+            <button id="btnCancelToken" type="button" class="bg-rose-600 hover:bg-rose-700 active:scale-95 disabled:opacity-60 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-xs transition">
+              Cancel Token
+            </button>
+            <button id="btnClearMyToken" type="button" class="text-xs text-slate-400 underline hover:text-slate-600">
+              Book Another Token
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <!-- ==================== 3. DEDICATED DOCTOR APP SHELL ==================== -->
+  <section id="doctorAppShell" class="hidden min-h-screen flex flex-col">
+    <!-- Dark / Emerald Dedicated Clinic Header -->
+    <header class="bg-slate-900 text-white border-b-4 border-emerald-500 px-4 py-3 shadow-md sticky top-0 z-30">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <img id="rDoctorPhoto" alt="Doctor portrait" class="hidden w-10 h-10 rounded-xl object-cover border border-emerald-400/50 bg-slate-800 shrink-0" />
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 id="dHeaderClinicName" class="text-sm sm:text-base font-extrabold text-white truncate">AarogyaQ Doctor Desk</h1>
+              <span id="dHeaderVerifiedBadge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0">
+                ✓ AI Verified
+              </span>
+              <span id="dSyncModeBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 shrink-0">
+                Connecting...
+              </span>
+            </div>
+            <p id="dHeaderDoctorName" class="text-xs text-slate-400 truncate">Clinic Login &amp; Registration</p>
+          </div>
+        </div>
+        <button id="btnDoctorLogout" type="button"
+          class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3.5 py-1.5 rounded-xl transition shrink-0">
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto p-4 mt-2">
+      <!-- Doctor Login / Registration -->
+      <section id="doctorAuthStep" class="max-w-2xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 card-enter">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+              Doctor Portal
+            </span>
+            <h2 class="text-xl font-extrabold text-slate-900 mt-2">Clinic Login &amp; Registration</h2>
+          </div>
+          <div class="flex gap-1 bg-slate-100 p-1 rounded-xl text-xs font-bold">
+            <button id="btnTabDoctorLogin" type="button" class="px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm">
+              Login
+            </button>
+            <button id="btnTabDoctorRegister" type="button" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">
+              Register New Clinic
+            </button>
+          </div>
+        </div>
+
+        <form id="doctorLoginForm" class="space-y-4" novalidate>
+          <p class="text-xs text-slate-500">
+            Enter your registered 10-digit clinic mobile number (demo clinics: <code>9825011101</code>–<code>9825011106</code>) to open your Cabin Dashboard.
+          </p>
+          <div>
+            <label for="dLoginPhone" class="block text-xs font-semibold text-slate-600 mb-1">Registered Mobile Number *</label>
+            <input id="dLoginPhone" type="tel" required maxlength="15" placeholder="e.g., 9825011101"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600" />
+          </div>
+          <p id="dLoginError" class="hidden text-xs text-rose-600 font-medium bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
+          <button id="btnDoctorLogin" type="submit"
+            class="w-full bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-bold py-3 rounded-xl shadow-sm transition text-sm">
+            Login to Cabin Dashboard
+          </button>
+        </form>
+
+        <form id="doctorRegisterForm" class="hidden space-y-4" novalidate>
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="regName" class="block text-xs font-semibold text-slate-600 mb-1">Full Name *</label>
+              <input id="regName" type="text" required maxlength="60" placeholder="e.g., Dr. Aarav Patel"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600" />
+            </div>
+            <div>
+              <label for="regSpecialty" class="block text-xs font-semibold text-slate-600 mb-1">Specialty *</label>
+              <select id="regSpecialty" required
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600">
+                <option value="Pediatrician">Pediatrician</option>
+                <option value="Gynecologist">Gynecologist</option>
+                <option value="General Physician">General Physician</option>
+                <option value="Dentist">Dentist</option>
+                <option value="Orthopedic">Orthopedic</option>
+                <option value="Dermatologist">Dermatologist</option>
+                <option value="ENT">ENT</option>
+                <option value="Cardiologist">Cardiologist</option>
+              </select>
+            </div>
+            <div>
+              <label for="regDegree" class="block text-xs font-semibold text-slate-600 mb-1">Degree *</label>
+              <input id="regDegree" type="text" required maxlength="60" placeholder="e.g., MBBS, MD"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600" />
+            </div>
+            <div>
+              <label for="regRegNo" class="block text-xs font-semibold text-slate-600 mb-1">Medical Registration No. *</label>
+              <input id="regRegNo" type="text" required maxlength="40" placeholder="e.g., G-48291"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600" />
+            </div>
+            <div>
+              <label for="regClinicName" class="block text-xs font-semibold text-slate-600 mb-1">Clinic Name *</label>
+              <input id="regClinicName" type="text" required maxlength="80" placeholder="e.g., City Care Clinic"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600" />
+            </div>
+            <div>
+              <label for="regPhone" class="block text-xs font-semibold text-slate-600 mb-1">10-Digit Mobile Number *</label>
+              <input id="regPhone" type="tel" required maxlength="15" placeholder="e.g., 9876543210"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="regAddress" class="block text-xs font-semibold text-slate-600 mb-1">Full Address *</label>
+              <input id="regAddress" type="text" required maxlength="160" placeholder="e.g., 204 Silver Plaza, CG Road, Ahmedabad"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600" />
+            </div>
+            <div>
+              <label for="regTimings" class="block text-xs font-semibold text-slate-600 mb-1">Clinic Timings *</label>
+              <input id="regTimings" type="text" required maxlength="80" placeholder="e.g., 9:00 AM - 1:00 PM, 5:00 PM - 8:00 PM"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="regFees" class="block text-xs font-semibold text-slate-600 mb-1">Fees (₹) *</label>
+                <input id="regFees" type="number" required min="0" max="50000" value="500"
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600" />
+              </div>
+              <div>
+                <label for="regAvgMins" class="block text-xs font-semibold text-slate-600 mb-1">Avg Mins *</label>
+                <input id="regAvgMins" type="number" required min="1" max="60" value="7"
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600" />
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span id="regGpsStatusText" class="font-medium text-emerald-800">
+              📍 Clinic GPS: Chandkheda, Ahmedabad (Default)
+            </span>
+            <button id="btnRegRefreshGps" type="button"
+              class="font-semibold text-emerald-800 bg-white hover:bg-emerald-100 border border-emerald-300 px-2.5 py-1 rounded-lg transition">
+              Capture Current GPS
+            </button>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div>
+                <label for="regPhotoInput" class="block text-xs font-bold text-slate-700">
+                  Doctor Photo / Degree ID Upload (AI Verification) *
+                </label>
+                <p class="text-[11px] text-slate-500">
+                  Verified locally and resized to 120x120 JPEG (no Firebase Storage required).
+                </p>
+              </div>
+              <span id="aiVerifiedPill" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                ✓ AI Verified
+              </span>
+            </div>
+
+            <input id="regPhotoInput" type="file" accept="image/*"
+              class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer" />
+
+            <div id="aiVerifyPanel" class="hidden mt-3 bg-white border border-slate-200 rounded-xl p-3.5 space-y-2.5">
+              <div class="flex items-center gap-3">
+                <div class="relative w-16 h-12 rounded-lg overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
+                  <img id="aiPreviewImg" alt="Degree preview" class="w-full h-full object-cover" />
+                  <div id="aiScanLine" class="ai-scan-line hidden"></div>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p id="aiScannerHeadline" class="text-xs font-bold text-slate-800">Running AI Verification...</p>
+                  <div class="w-full bg-slate-100 h-1.5 rounded-full mt-1.5 overflow-hidden">
+                    <div id="aiProgressBar" class="bg-blue-600 h-full transition-all duration-300" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+              <ul class="text-xs space-y-1 text-slate-600">
+                <li id="aiStep1" class="flex items-center gap-2"><span>○</span> Checking image clarity</li>
+                <li id="aiStep2" class="flex items-center gap-2"><span>○</span> Validating Degree &amp; Medical Registration format</li>
+                <li id="aiStep3" class="flex items-center gap-2"><span>○</span> AI Verified</li>
+              </ul>
+            </div>
+          </div>
+
+          <p id="dRegError" class="hidden text-xs text-rose-600 font-medium bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
+
+          <button id="btnRegisterDoctor" type="submit" disabled
+            class="w-full bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-bold py-3 rounded-xl shadow-sm transition text-sm">
+            Upload Degree Photo for AI Verification to Register
+          </button>
+        </form>
+      </section>
+
+      <!-- Doctor Cabin Control Dashboard -->
+      <section id="doctorDashboardStep" class="hidden card-enter">
+        <!-- Daily Clinic Stats Bar -->
+        <div class="grid sm:grid-cols-3 gap-3 mb-4">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Patients Today</p>
+            <p id="statTotalPatients" class="text-2xl font-black text-slate-900 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Online vs Walk-in</p>
+            <p id="statOnlineVsWalkin" class="text-base font-extrabold text-blue-700 mt-1.5">Online: 0 • Walk-in: 0</p>
+          </div>
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Est. Consultation Value</p>
+            <p id="statEstValue" class="text-2xl font-black text-emerald-700 mt-1">₹0</p>
+          </div>
+        </div>
+
+        <!-- Clinic Action Bar + Break Toggle -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p id="rClinicTitle" class="text-base font-extrabold text-slate-900">--</p>
+            <p id="rDoctorSubtitle" class="text-xs text-slate-500 mt-0.5">--</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnToggleClinicBreak" type="button"
+              class="text-xs bg-emerald-50 text-emerald-800 hover:bg-emerald-100 font-bold px-3 py-1.5 rounded-lg border border-emerald-300 transition">
+              🟢 Clinic Open
+            </button>
+            <button id="btnCopyPatientLink" type="button" class="text-xs bg-blue-50 text-blue-700 hover:bg-blue-100 font-bold px-3 py-1.5 rounded-lg border border-blue-200 transition">
+              Copy Clinic Patient Link
+            </button>
+            <button id="btnResetDemo" type="button" class="text-xs bg-rose-50 text-rose-600 hover:bg-rose-100 disabled:opacity-60 font-semibold px-3 py-1.5 rounded-lg border border-rose-200 transition">
+              Reset Queue
+            </button>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 items-start">
+          <!-- Left: Cabin Control, Walk-in / Emergency & Reception QR -->
+          <div class="space-y-4">
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+              <h3 class="text-base font-bold text-slate-900 mb-3">Doctor Cabin Control</h3>
+
+              <div class="bg-slate-900 text-white rounded-2xl p-5 text-center mb-4">
+                <p class="text-xs uppercase tracking-wider text-slate-400">Currently Inside Cabin</p>
+                <p id="rCurrentServing" class="text-5xl font-black text-emerald-400 my-2">#0</p>
+                <p id="rCurrentPatientName" class="text-xs font-medium text-emerald-200 min-h-[1rem] mb-2"></p>
+                <div class="flex justify-center gap-4 text-xs text-slate-400 pt-2 border-t border-slate-800">
+                  <span>Total Issued: <strong id="rLastToken" class="text-white">#0</strong></span>
+                  <span>Waiting: <strong id="rWaitingCount" class="text-amber-300">0</strong></span>
+                </div>
+              </div>
+
+              <button id="btnCallNext" type="button"
+                class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-xl shadow transition text-base">
+                Call Next Patient →
+              </button>
+
+              <div class="mt-5 pt-4 border-t border-slate-200">
+                <p class="text-xs font-bold uppercase text-slate-500 mb-2">Walk-In &amp; Emergency Counter</p>
+                <form id="walkinForm" class="space-y-2">
+                  <input id="walkinName" type="text" maxlength="60" placeholder="Walk-in / Emergency Patient Name"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600" />
+                  <div class="grid grid-cols-2 gap-2">
+                    <button id="btnWalkIn" type="submit"
+                      class="bg-slate-800 hover:bg-slate-900 disabled:opacity-60 text-white font-semibold px-4 py-2 rounded-xl text-sm whitespace-nowrap transition">
+                      + Walk-in
+                    </button>
+                    <button id="btnEmergency" type="button"
+                      class="bg-rose-600 hover:bg-rose-700 disabled:opacity-60 text-white font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap transition">
+                      + Emergency
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </section>
+
+            <!-- Built-in Clinic Reception QR Card -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 text-center">
+              <h3 class="text-base font-bold text-slate-900">Clinic Reception QR</h3>
+              <p class="text-xs text-slate-500 mt-0.5 mb-3">
+                Patients can scan this QR code at reception to open your clinic booking page directly.
+              </p>
+              <div class="inline-block p-2.5 bg-slate-50 border border-slate-200 rounded-2xl">
+                <img id="clinicQrImage" width="180" height="180" alt="Clinic Reception QR Code" class="w-[180px] h-[180px] rounded-xl bg-white" />
+              </div>
+              <p id="clinicQrUrlText" class="text-[11px] text-slate-500 break-all mt-2 mb-3"></p>
+              <button id="btnCopyPatientLinkQr" type="button"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs transition">
+                Copy Patient Link
+              </button>
+            </section>
+          </div>
+
+          <!-- Right: Live Patient Queue -->
+          <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Live Patient Queue</h3>
+                <p class="text-xs text-slate-500">Online OTP &amp; Walk-in tokens sync live</p>
+              </div>
+              <div class="flex gap-1 text-[11px] font-semibold bg-slate-100 p-1 rounded-lg">
+                <button type="button" data-filter="all" class="filter-btn px-2.5 py-1 rounded-md bg-white text-slate-800 shadow-sm">All</button>
+                <button type="button" data-filter="waiting" class="filter-btn px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800">Waiting</button>
+                <button type="button" data-filter="done" class="filter-btn px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-800">Done</button>
+              </div>
+            </div>
+            <div id="tokenList" class="queue-scroll space-y-2 max-h-[38rem] overflow-y-auto pr-1">
+              <p class="text-sm text-slate-400 text-center py-8">Haju koi token book thayo nathi...</p>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <!-- Guard when opened directly via file:// -->
+  <script>
+    if (window.location.protocol === "file:") {
+      var banner = document.getElementById("statusBanner");
+      var box = document.getElementById("statusBannerBox");
+      var text = document.getElementById("statusBannerText");
+      if (banner && box && text) {
+        box.className = "border-l-4 border-amber-500 bg-amber-50 text-amber-900 p-3.5 rounded-r-xl text-xs sm:text-sm flex items-start justify-between gap-3";
+        text.innerHTML = "<strong>Local Server Required:</strong> <code>index.html</code> file:// par khulyu chhe, etle ES modules load nahi thay. Terminal ma <code>python -m http.server 8080</code> run kari ne <code>http://localhost:8080</code> kholo.";
+        banner.classList.remove("hidden");
+      }
+    }
+  </script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
