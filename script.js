@@ -317,7 +317,49 @@ const APP_I18N = {
     waitPendingArrival: "Waiting for doctor arrival",
     etaPrefix: "Est.",
     toastOpdStarted: "🟢 OPD Live! Checking started & wait times activated.",
-    toastOpdEnded: "🟡 OPD paused / marked on break."
+    toastOpdEnded: "🟡 OPD paused / marked on break.",
+    bookingWindowTitle: "Daily Booking Window",
+    bookingWindowOpenBadge: "● Open",
+    bookingWindowClosedBadge: "● Closed",
+    bookingWindowPausedBadge: "⏸ Paused Today",
+    dailyBookingOpenPrefix: "Daily Booking Open:",
+    bookingWindowRepeatNote: "Repeats automatically every day until modified.",
+    editTimingBtn: "Edit Timing",
+    pauseBookingTodayBtn: "Pause Booking Today",
+    reopenBookingTodayBtn: "Reopen Booking Today",
+    bookingStartTimeLabel: "Start Time *",
+    bookingEndTimeLabel: "End Time *",
+    saveTimingBtn: "Save Timing",
+    cancelBtn: "Cancel",
+    errBookingWindowInvalid: "Please enter valid Start and End times (Start Time must be earlier than End Time).",
+    bookingWindowSavedToast: "Daily booking window saved!",
+    bookingPausedToast: "Booking paused for today.",
+    bookingReopenedToast: "Daily booking reopened.",
+    bookingOpenPrefix: "Booking open from",
+    bookingOpenMid: "to",
+    bookingClosedPrefix: "Online booking is open daily from",
+    bookingClosedPausedSuffix: "(Paused by doctor for today)",
+    btnBookingClosed: "Booking Closed",
+    pageTitle: "AarogyaQ — Multi-Doctor Live Clinic Queue",
+    tokenLabel: "Token",
+    minsShortUnit: "m",
+    perPatientShortUnit: "m/pt",
+    doctorFallback: "Doctor",
+    clinicFallback: "Clinic",
+    patientFallback: "Patient",
+    demoBannerTitle: "Local Demo Mode Active:",
+    demoBannerDesc: "Running locally in browser storage.",
+    firebaseSyncErrTitle: "Firebase Sync Error:",
+    firebaseSyncErrHint: "Check Cloud Firestore database & security rules in Firebase Console.",
+    errDocProfileUnavailable: "Doctor clinic profile unavailable.",
+    errDocRecordNotFoundLogin: "Doctor clinic record not found. Please log in again.",
+    errStoreDocNotFound: "Selected doctor not found.",
+    errStoreDocNoLongerExists: "Selected doctor profile no longer exists.",
+    upcomingTurnBadge: "🔔 Upcoming Turn",
+    whatsappAlertBtn: "📲 WhatsApp Alert",
+    alertSentBadge: "✅ Alert Sent",
+    whatsappNoPhoneTitle: "Mobile number not available for this walk-in",
+    toastWhatsAppOpened: "WhatsApp alert opened for"
   },
   hi: {
     dismiss: "बंद करें",
@@ -592,7 +634,50 @@ const APP_I18N = {
     waitPendingArrival: "डॉक्टर के आने के बाद शुरू होगा",
     etaPrefix: "लगभग",
     toastOpdStarted: "🟢 OPD शुरू हो गई! लाइव प्रतीक्षा समय अब सक्रिय है।",
-    toastOpdEnded: "🟡 OPD समाप्त / ब्रेक पर चिह्नित की गई।"
+    toastOpdEnded: "🟡 OPD समाप्त / ब्रेक पर चिह्नित की गई।",
+    bookingWindowTitle: "दैनिक बुकिंग समय",
+    bookingWindowOpenBadge: "● खुली है",
+    bookingWindowClosedBadge: "● बंद है",
+    bookingWindowPausedBadge: "⏸ आज बंद",
+    dailyBookingOpenPrefix: "दैनिक बुकिंग खुली:",
+    bookingWindowRepeatNote: "बदलने तक यह समय रोज़ाना अपने आप लागू रहेगा।",
+    editTimingBtn: "समय बदलें",
+    pauseBookingTodayBtn: "आज की बुकिंग बंद करें",
+    reopenBookingTodayBtn: "आज की बुकिंग शुरू करें",
+    bookingStartTimeLabel: "शुरुआती समय *",
+    bookingEndTimeLabel: "समाप्ति समय *",
+    saveTimingBtn: "समय सहेजें",
+    cancelBtn: "रद्द करें",
+    errBookingWindowInvalid: "कृपया मान्य शुरुआती और समाप्ति समय चुनें (शुरुआती समय समाप्ति समय से पहले होना चाहिए)।",
+    bookingWindowSavedToast: "दैनिक बुकिंग समय सहेजा गया!",
+    bookingPausedToast: "आज के लिए बुकिंग बंद कर दी गई है।",
+    bookingReopenedToast: "दैनिक बुकिंग फिर से शुरू हो गई है।",
+    bookingOpenPrefix: "बुकिंग रोज़ाना",
+    bookingOpenMid: "से",
+    bookingOpenSuffix: "तक खुली रहेगी",
+    bookingClosedPrefix: "बुकिंग रोज़ाना",
+    bookingClosedPausedSuffix: "(डॉक्टर द्वारा आज के लिए बंद)",
+    btnBookingClosed: "बुकिंग बंद है",
+    pageTitle: "AarogyaQ — मल्टी-डॉक्टर लाइव क्लिनिक कतार",
+    tokenLabel: "टोकन",
+    minsShortUnit: " मि.",
+    perPatientShortUnit: " मि./मरीज़",
+    doctorFallback: "डॉक्टर",
+    clinicFallback: "क्लिनिक",
+    patientFallback: "मरीज़",
+    demoBannerTitle: "लोकल डेमो मोड सक्रिय:",
+    demoBannerDesc: "ब्राउज़र स्टोरेज में स्थानीय रूप से चल रहा है।",
+    firebaseSyncErrTitle: "Firebase सिंक त्रुटि:",
+    firebaseSyncErrHint: "Firebase Console में Firestore डेटाबेस और नियम जांचें।",
+    errDocProfileUnavailable: "डॉक्टर क्लिनिक प्रोफ़ाइल उपलब्ध नहीं है।",
+    errDocRecordNotFoundLogin: "डॉक्टर क्लिनिक रिकॉर्ड नहीं मिला। कृपया फिर से लॉगिन करें।",
+    errStoreDocNotFound: "चयनित डॉक्टर नहीं मिला।",
+    errStoreDocNoLongerExists: "चयनित डॉक्टर प्रोफ़ाइल अब मौजूद नहीं है।",
+    upcomingTurnBadge: "🔔 आने वाली बारी",
+    whatsappAlertBtn: "📲 WhatsApp अलर्ट",
+    alertSentBadge: "✅ अलर्ट भेजा गया",
+    whatsappNoPhoneTitle: "इस वॉक-इन मरीज़ का मोबाइल नंबर उपलब्ध नहीं है",
+    toastWhatsAppOpened: "WhatsApp अलर्ट खोला गया:"
   },
   gu: {
     dismiss: "બંધ કરો",
@@ -867,21 +952,64 @@ const APP_I18N = {
     waitPendingArrival: "ડૉક્ટર આવ્યા બાદ શરૂ થશે",
     etaPrefix: "અંદાજે",
     toastOpdStarted: "🟢 OPD શરૂ થયું! દર્દીઓનો લાઇવ સમય હવે ચાલુ છે.",
-    toastOpdEnded: "🟡 OPD બંધ / બ્રેક પર રાખવામાં આવ્યું છે."
+    toastOpdEnded: "🟡 OPD બંધ / બ્રેક પર રાખવામાં આવ્યું છે.",
+    bookingWindowTitle: "દૈનિક બુકિંગ સમય",
+    bookingWindowOpenBadge: "● ખુલ્લું છે",
+    bookingWindowClosedBadge: "● બંધ છે",
+    bookingWindowPausedBadge: "⏸ આજ માટે બંધ",
+    dailyBookingOpenPrefix: "દૈનિક બુકિંગ ખુલ્લું:",
+    bookingWindowRepeatNote: "તમે બદલો નહીં ત્યાં સુધી આ સમય દરરોજ આપમેળે લાગુ રહેશે.",
+    editTimingBtn: "સમય બદલો",
+    pauseBookingTodayBtn: "આજનું બુકિંગ બંધ કરો",
+    reopenBookingTodayBtn: "આજનું બુકિંગ શરૂ કરો",
+    bookingStartTimeLabel: "શરૂઆતનો સમય *",
+    bookingEndTimeLabel: "સમાપ્તિ સમય *",
+    saveTimingBtn: "સમય સાચવો",
+    cancelBtn: "રદ કરો",
+    errBookingWindowInvalid: "કૃપા કરીને સાચો શરૂઆત અને સમાપ્તિ સમય પસંદ કરો (શરૂઆતનો સમય સમાપ્તિ સમય પહેલાં હોવો જોઈએ).",
+    bookingWindowSavedToast: "દૈનિક બુકિંગ સમય સાચવાઈ ગયો!",
+    bookingPausedToast: "આજ માટે બુકિંગ બંધ કરવામાં આવ્યું છે.",
+    bookingReopenedToast: "દૈનિક બુકિંગ ફરી શરૂ થઈ ગયું છે.",
+    bookingOpenPrefix: "બુકિંગ દરરોજ",
+    bookingOpenMid: "થી",
+    bookingOpenSuffix: "સુધી ખુલ્લું રહેશે",
+    bookingClosedPrefix: "બુકિંગ દરરોજ",
+    bookingClosedPausedSuffix: "(ડૉક્ટર દ્વારા આજ માટે બંધ)",
+    btnBookingClosed: "બુકિંગ બંધ છે",
+    pageTitle: "AarogyaQ — મલ્ટી-ડૉક્ટર લાઇવ ક્લિનિક કતાર",
+    tokenLabel: "ટોકન",
+    minsShortUnit: " મિ.",
+    perPatientShortUnit: " મિ./દર્દી",
+    doctorFallback: "ડૉક્ટર",
+    clinicFallback: "ક્લિનિક",
+    patientFallback: "દર્દી",
+    demoBannerTitle: "લોકલ ડેમો મોડ સક્રિય:",
+    demoBannerDesc: "બ્રાઉઝર સ્ટોરેજમાં લોકલ ચાલી રહ્યું છે.",
+    firebaseSyncErrTitle: "Firebase સિંક ભૂલ:",
+    firebaseSyncErrHint: "Firebase Console માં Firestore ડેટાબેઝ અને નિયમો તપાસો.",
+    errDocProfileUnavailable: "ડૉક્ટર ક્લિનિક પ્રોફાઇલ ઉપલબ્ધ નથી.",
+    errDocRecordNotFoundLogin: "ડૉક્ટર ક્લિનિક રેકોર્ડ મળ્યો નહીં. કૃપા કરીને ફરી લૉગિન કરો.",
+    errStoreDocNotFound: "પસંદ કરેલ ડૉક્ટર મળ્યા નથી.",
+    errStoreDocNoLongerExists: "પસંદ કરેલ ડૉક્ટર પ્રોફાઇલ હવે ઉપલબ્ધ નથી.",
+    upcomingTurnBadge: "🔔 આવનારો વારો",
+    whatsappAlertBtn: "📲 WhatsApp એલર્ટ",
+    alertSentBadge: "✅ એલર્ટ મોકલાયું",
+    whatsappNoPhoneTitle: "આ વૉક-ઇન દર્દીનો મોબાઇલ નંબર ઉપલબ્ધ નથી",
+    toastWhatsAppOpened: "WhatsApp એલર્ટ ખોલાયું:"
   }
 };
 
 const PATIENT_I18N = APP_I18N;
 
 const SPECIALTY_I18N = {
-  Pediatrician: { en: "Pediatrician", hi: "बाल रोग विशेषज्ञ (Pediatrician)", gu: "બાળ રોગ નિષ્ણાત (Pediatrician)" },
-  Gynecologist: { en: "Gynecologist", hi: "स्त्री रोग विशेषज्ञ (Gynecologist)", gu: "સ્ત્રી રોગ નિષ્ણાત (Gynecologist)" },
-  "General Physician": { en: "General Physician", hi: "सामान्य चिकित्सक (General Physician)", gu: "જનરલ ફિઝિશિયન (General Physician)" },
-  Dentist: { en: "Dentist", hi: "दंत चिकित्सक (Dentist)", gu: "ડેન્ટિસ્ટ (Dentist)" },
-  Orthopedic: { en: "Orthopedic", hi: "हड्डी रोग विशेषज्ञ (Orthopedic)", gu: "હાડકાના નિષ્ણાત (Orthopedic)" },
-  Dermatologist: { en: "Dermatologist", hi: "त्वचा विशेषज्ञ (Dermatologist)", gu: "ચામડીના નિષ્ણાત (Dermatologist)" },
-  ENT: { en: "ENT", hi: "कान-नाक-गला विशेषज्ञ (ENT)", gu: "કાન-નાક-ગળા નિષ્ણાત (ENT)" },
-  Cardiologist: { en: "Cardiologist", hi: "हृदय रोग विशेषज्ञ (Cardiologist)", gu: "હૃદય રોગ નિષ્ણાત (Cardiologist)" }
+  Pediatrician: { en: "Pediatrician", hi: "बाल रोग विशेषज्ञ", gu: "બાળ રોગ નિષ્ણાત" },
+  Gynecologist: { en: "Gynecologist", hi: "स्त्री रोग विशेषज्ञ", gu: "સ્ત્રી રોગ નિષ્ણાત" },
+  "General Physician": { en: "General Physician", hi: "सामान्य चिकित्सक", gu: "જનરલ ફિઝિશિયન" },
+  Dentist: { en: "Dentist", hi: "दंत चिकित्सक", gu: "ડેન્ટિસ્ટ" },
+  Orthopedic: { en: "Orthopedic", hi: "हड्डी रोग विशेषज्ञ", gu: "હાડકાના નિષ્ણાત" },
+  Dermatologist: { en: "Dermatologist", hi: "त्वचा विशेषज्ञ", gu: "ચામડીના નિષ્ણાત" },
+  ENT: { en: "ENT", hi: "ईएनटी विशेषज्ञ", gu: "ઇએનટી નિષ્ણાત" },
+  Cardiologist: { en: "Cardiologist", hi: "हृदय रोग विशेषज्ञ", gu: "હૃદય રોગ નિષ્ણાત" }
 };
 
 function loadAppLanguage() {
@@ -951,6 +1079,31 @@ let cachedTokens = [];
 let currentFilter = "all";
 let hasAlertedTurn = false;
 let waitTimerInterval = null;
+let activeBannerState = null; // { type, mode, rawErrorMessage }
+
+function showFieldErrorKey(elId, msgKey) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  if (el.dataset) el.dataset.errKey = msgKey;
+  el.textContent = t(msgKey);
+  el.classList.remove("hidden");
+}
+
+function hideFieldError(elId) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  if (el.dataset) delete el.dataset.errKey;
+  el.classList.add("hidden");
+}
+
+function refreshVisibleFieldErrors() {
+  ["pAuthError", "pOtpError", "bookingError", "bookingWindowError", "dLoginError", "dRegError"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el && !el.classList.contains("hidden") && el.dataset && el.dataset.errKey) {
+      el.textContent = t(el.dataset.errKey);
+    }
+  });
+}
 
 // AI Verification State (kept strictly local in memory — no Firebase Storage)
 let aiVerified = false;
@@ -1004,6 +1157,76 @@ function getCaseFeeAmount(doctor, caseType = "navo") {
 function formatJunoValidityNote(months) {
   const unit = months === 1 ? tPatient("monthSingular") : tPatient("monthPlural");
   return `${tPatient("junoNotePrefix")} ${months} ${unit} ${tPatient("junoNoteSuffix")}`;
+}
+
+function getLocalTodayIso(nowDate = new Date()) {
+  const y = nowDate.getFullYear();
+  const m = String(nowDate.getMonth() + 1).padStart(2, "0");
+  const d = String(nowDate.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function parseTimeToMinutes(hhmm) {
+  if (typeof hhmm !== "string" || !/^\d{2}:\d{2}$/.test(hhmm)) return null;
+  const [hStr, mStr] = hhmm.split(":");
+  const h = Number(hStr);
+  const m = Number(mStr);
+  if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) {
+    return null;
+  }
+  return h * 60 + m;
+}
+
+function formatHHMM12Hour(hhmm) {
+  const mins = parseTimeToMinutes(hhmm);
+  if (mins === null) return hhmm || "";
+  const h24 = Math.floor(mins / 60);
+  const m = mins % 60;
+  const suffix = h24 >= 12 ? "PM" : "AM";
+  const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+  return `${String(h12).padStart(2, "0")}:${String(m).padStart(2, "0")} ${suffix}`;
+}
+
+function getBookingWindowStatus(doctor, nowDate = new Date()) {
+  const rawStart = doctor && parseTimeToMinutes(doctor.bookingStartTime) !== null
+    ? doctor.bookingStartTime
+    : "00:00";
+  const rawEnd = doctor && parseTimeToMinutes(doctor.bookingEndTime) !== null
+    ? doctor.bookingEndTime
+    : "23:59";
+  const startMins = parseTimeToMinutes(rawStart);
+  const endMins = parseTimeToMinutes(rawEnd);
+  const nowMins = nowDate.getHours() * 60 + nowDate.getMinutes();
+
+  const isPausedToday = Boolean(doctor && doctor.bookingPausedDate === getLocalTodayIso(nowDate));
+  const inTimeWindow = startMins <= endMins
+    ? nowMins >= startMins && nowMins <= endMins
+    : nowMins >= startMins || nowMins <= endMins;
+
+  return {
+    allowed: !isPausedToday && inTimeWindow,
+    isPausedToday,
+    inTimeWindow,
+    startTime: rawStart,
+    endTime: rawEnd,
+    startFormatted: formatHHMM12Hour(rawStart),
+    endFormatted: formatHHMM12Hour(rawEnd)
+  };
+}
+
+function formatBookingWindowOpenText(winStatus) {
+  const suffix = APP_I18N[patientLang] && APP_I18N[patientLang].bookingOpenSuffix
+    ? ` ${t("bookingOpenSuffix")}`
+    : "";
+  return `${t("bookingOpenPrefix")} ${winStatus.startFormatted} ${t("bookingOpenMid")} ${winStatus.endFormatted}${suffix}`;
+}
+
+function formatBookingWindowClosedText(winStatus) {
+  const suffix = APP_I18N[patientLang] && APP_I18N[patientLang].bookingOpenSuffix
+    ? ` ${t("bookingOpenSuffix")}`
+    : ".";
+  const base = `${t("bookingClosedPrefix")} ${winStatus.startFormatted} ${t("bookingOpenMid")} ${winStatus.endFormatted}${suffix}`;
+  return winStatus.isPausedToday ? `${base} ${t("bookingClosedPausedSuffix")}` : base;
 }
 
 function createDoctorPortraitSvg({ bg, accent, skin, hair, hairStyle = "short", glasses = false, tieColor = "#2563eb" }) {
@@ -1108,6 +1331,9 @@ function buildSeedDoctors() {
         opd_started: false,
         opd_arrived_at: null,
         current_called_at: null,
+        bookingStartTime: "00:00",
+        bookingEndTime: "23:59",
+        bookingPausedDate: null,
         current_serving: 0,
         last_token: 0,
         session_id: "seed_session_1",
@@ -1145,6 +1371,9 @@ function buildSeedDoctors() {
         opd_started: false,
         opd_arrived_at: null,
         current_called_at: null,
+        bookingStartTime: "00:00",
+        bookingEndTime: "23:59",
+        bookingPausedDate: null,
         current_serving: 0,
         last_token: 0,
         session_id: "seed_session_2",
@@ -1182,6 +1411,9 @@ function buildSeedDoctors() {
         opd_started: false,
         opd_arrived_at: null,
         current_called_at: null,
+        bookingStartTime: "00:00",
+        bookingEndTime: "23:59",
+        bookingPausedDate: null,
         current_serving: 0,
         last_token: 0,
         session_id: "seed_session_3",
@@ -1219,6 +1451,9 @@ function buildSeedDoctors() {
         opd_started: false,
         opd_arrived_at: null,
         current_called_at: null,
+        bookingStartTime: "00:00",
+        bookingEndTime: "23:59",
+        bookingPausedDate: null,
         current_serving: 0,
         last_token: 0,
         session_id: "seed_session_4",
@@ -1256,6 +1491,9 @@ function buildSeedDoctors() {
         opd_started: false,
         opd_arrived_at: null,
         current_called_at: null,
+        bookingStartTime: "00:00",
+        bookingEndTime: "23:59",
+        bookingPausedDate: null,
         current_serving: 0,
         last_token: 0,
         session_id: "seed_session_5",
@@ -1293,6 +1531,9 @@ function buildSeedDoctors() {
         opd_started: false,
         opd_arrived_at: null,
         current_called_at: null,
+        bookingStartTime: "00:00",
+        bookingEndTime: "23:59",
+        bookingPausedDate: null,
         current_serving: 0,
         last_token: 0,
         session_id: "seed_session_6",
@@ -1328,6 +1569,42 @@ function normalizePhone10(raw) {
     digits = digits.slice(1);
   }
   return digits.length === 10 ? digits : null;
+}
+
+function formatIndiaWhatsAppNumber(rawPhone) {
+  const digits = String(rawPhone || "").replace(/\D/g, "");
+  if (!digits) return "";
+  if (digits.length === 12 && digits.startsWith("91")) {
+    return digits;
+  }
+  if (digits.length === 11 && digits.startsWith("0")) {
+    return `91${digits.slice(1)}`;
+  }
+  if (digits.length === 10) {
+    return `91${digits}`;
+  }
+  return digits.startsWith("91") ? digits : `91${digits}`;
+}
+
+function buildWhatsAppAlertMessage({ token, doctorData, aheadCount, lang = patientLang }) {
+  const patientName = (token && token.patient_name) || t("patientFallback");
+  const clinicName = (doctorData && doctorData.clinic_name) || t("clinicFallback");
+  const tokenNum = token && token.token_number ? token.token_number : "--";
+  const avgMins = (doctorData && Number(doctorData.avg_mins) > 0)
+    ? Number(doctorData.avg_mins)
+    : (queueState.avg_mins || DEFAULT_AVG_MINS);
+  const safeAhead = Number.isFinite(aheadCount) && aheadCount >= 0 ? aheadCount : 3;
+  const estMins = Math.max(avgMins, safeAhead * avgMins);
+
+  if (lang === "gu") {
+    return `નમસ્તે ${patientName}, ${clinicName} ખાતે તમારો નંબર (ટોકન #${tokenNum}) લગભગ ${estMins} મિનિટમાં આવશે (${safeAhead} દર્દી બાકી છે). કૃપા કરીને ક્લિનિક પર પહોંચો.`;
+  }
+  if (lang === "hi") {
+    const aheadPhrase = safeAhead === 1 ? "1 मरीज़ बाकी है" : `${safeAhead} मरीज़ बाकी हैं`;
+    return `नमस्ते ${patientName}, ${clinicName} में आपका नंबर (टोकन #${tokenNum}) लगभग ${estMins} मिनट में आएगा (${aheadPhrase})। कृपया क्लिनिक पहुँचें।`;
+  }
+  const patientWord = safeAhead === 1 ? "patient" : "patients";
+  return `Hello ${patientName}, your turn at ${clinicName} (Token #${tokenNum}) will come in about ${estMins} minutes (${safeAhead} ${patientWord} ahead). Please reach the clinic soon.`;
 }
 
 function setSyncStatus(status) {
@@ -1410,6 +1687,7 @@ function showBanner(type, htmlContent) {
 }
 
 function dismissBanner() {
+  activeBannerState = null;
   const banner = document.getElementById("statusBanner");
   if (banner) banner.classList.add("hidden");
 }
@@ -1798,6 +2076,9 @@ function createDemoStore() {
         opd_started: false,
         opd_arrived_at: null,
         current_called_at: null,
+        bookingStartTime: "00:00",
+        bookingEndTime: "23:59",
+        bookingPausedDate: null,
         current_serving: 0,
         last_token: 0,
         session_id: generateSessionId(),
@@ -1818,7 +2099,14 @@ function createDemoStore() {
     async issueToken({ doctorId, name, phone, type, caseType = null }) {
       const state = readDemoState();
       const docObj = state.doctors.find((d) => d.id === doctorId);
-      if (!docObj) throw new Error("Selected doctor not found.");
+      if (!docObj) throw new Error(t("errStoreDocNotFound"));
+
+      if (type === "qr_online") {
+        const winStatus = getBookingWindowStatus(docObj);
+        if (!winStatus.allowed) {
+          throw new Error(formatBookingWindowClosedText(winStatus));
+        }
+      }
 
       const sessionId = docObj.session_id || generateSessionId();
       const nextNum = (docObj.last_token || 0) + 1;
@@ -1851,7 +2139,7 @@ function createDemoStore() {
     async insertEmergency({ doctorId, name }) {
       const state = readDemoState();
       const docObj = state.doctors.find((d) => d.id === doctorId);
-      if (!docObj) throw new Error("Selected doctor not found.");
+      if (!docObj) throw new Error(t("errStoreDocNotFound"));
 
       const curr = docObj.current_serving || 0;
       const emergencyTokenNum = curr + 1;
@@ -1908,6 +2196,20 @@ function createDemoStore() {
         opd_arrived_at: docObj.opd_arrived_at
       };
     },
+    async setBookingWindow(doctorId, { bookingStartTime, bookingEndTime, bookingPausedDate }) {
+      const state = readDemoState();
+      const docObj = state.doctors.find((d) => d.id === doctorId);
+      if (!docObj) return null;
+      if (bookingStartTime !== undefined) docObj.bookingStartTime = bookingStartTime;
+      if (bookingEndTime !== undefined) docObj.bookingEndTime = bookingEndTime;
+      if (bookingPausedDate !== undefined) docObj.bookingPausedDate = bookingPausedDate;
+      writeDemoState(state);
+      return {
+        bookingStartTime: docObj.bookingStartTime,
+        bookingEndTime: docObj.bookingEndTime,
+        bookingPausedDate: docObj.bookingPausedDate
+      };
+    },
     async callNext(doctorId) {
       const state = readDemoState();
       const docObj = state.doctors.find((d) => d.id === doctorId);
@@ -1942,6 +2244,15 @@ function createDemoStore() {
         return { ok: false, reason: "already_called" };
       }
       target.status = status;
+      writeDemoState(state);
+      return { ok: true };
+    },
+    async markWhatsAppAlertSent(doctorId, tokenId) {
+      const state = readDemoState();
+      const target = state.tokens.find((t) => t.id === tokenId && t.doctor_id === doctorId);
+      if (!target) return { ok: false };
+      target.whatsapp_alert_sent = true;
+      target.whatsapp_alert_sent_at = Date.now();
       writeDemoState(state);
       return { ok: true };
     },
@@ -2091,6 +2402,9 @@ function createFirebaseStore() {
           opd_started: false,
           opd_arrived_at: null,
           current_called_at: null,
+          bookingStartTime: "00:00",
+          bookingEndTime: "23:59",
+          bookingPausedDate: null,
           current_serving: 0,
           last_token: 0,
           session_id: generateSessionId(),
@@ -2136,10 +2450,16 @@ function createFirebaseStore() {
       return runTransaction(db, async (transaction) => {
         const dSnap = await transaction.get(doctorRef);
         if (!dSnap.exists()) {
-          throw new Error("Selected doctor profile no longer exists.");
+          throw new Error(t("errStoreDocNoLongerExists"));
         }
 
         const data = dSnap.data();
+        if (type === "qr_online") {
+          const winStatus = getBookingWindowStatus(data);
+          if (!winStatus.allowed) {
+            throw new Error(formatBookingWindowClosedText(winStatus));
+          }
+        }
         const nextNum = (data.last_token || 0) + 1;
         const sessionId = data.session_id || generateSessionId();
 
@@ -2237,6 +2557,14 @@ function createFirebaseStore() {
       await updateDoc(doc(doctorsCol, doctorId), patch);
       return patch;
     },
+    async setBookingWindow(doctorId, { bookingStartTime, bookingEndTime, bookingPausedDate }) {
+      const patch = {};
+      if (bookingStartTime !== undefined) patch.bookingStartTime = bookingStartTime;
+      if (bookingEndTime !== undefined) patch.bookingEndTime = bookingEndTime;
+      if (bookingPausedDate !== undefined) patch.bookingPausedDate = bookingPausedDate;
+      await updateDoc(doc(doctorsCol, doctorId), patch);
+      return patch;
+    },
     async callNext(doctorId) {
       const doctorRef = doc(doctorsCol, doctorId);
       const q = query(tokensCol, where("doctor_id", "==", doctorId));
@@ -2299,6 +2627,13 @@ function createFirebaseStore() {
         transaction.update(tokenRef, { status });
         return { ok: true };
       });
+    },
+    async markWhatsAppAlertSent(_doctorId, tokenId) {
+      await updateDoc(doc(tokensCol, tokenId), {
+        whatsapp_alert_sent: true,
+        whatsapp_alert_sent_at: Date.now()
+      });
+      return { ok: true };
     },
     async cancelToken({ doctorId, tokenId, tokenNumber }) {
       const doctorRef = doc(collection(db, "doctors"), doctorId);
@@ -2386,14 +2721,22 @@ function createFirebaseStore() {
 
 const store = isFirebaseConfigured ? createFirebaseStore() : createDemoStore();
 
+function renderActiveBanner() {
+  if (!activeBannerState) return;
+  if (activeBannerState.mode === "demo") {
+    showBanner("warning", `<strong>${escapeHtml(t("demoBannerTitle"))}</strong> ${escapeHtml(t("demoBannerDesc"))}`);
+  } else if (activeBannerState.mode === "firebase_error") {
+    const msg = escapeHtml(activeBannerState.rawErrorMessage || "Firestore error");
+    showBanner("error", `<strong>${escapeHtml(t("firebaseSyncErrTitle"))}</strong> ${msg}. ${escapeHtml(t("firebaseSyncErrHint"))}`);
+  }
+}
+
 if (isFirebaseConfigured) {
   setSyncStatus("firebase_live");
 } else {
   setSyncStatus("demo");
-  showBanner(
-    "warning",
-    "<strong>Local Demo Mode Active:</strong> Running locally in browser storage."
-  );
+  activeBannerState = { mode: "demo" };
+  renderActiveBanner();
 }
 
 // Subscribe to global doctors list
@@ -2407,11 +2750,11 @@ store.subscribeDoctors(
   },
   (err) => {
     setSyncStatus("firebase_error");
-    const msg = escapeHtml(err && err.message ? err.message : "Unknown Firestore error");
-    showBanner(
-      "error",
-      `<strong>Firebase Sync Error:</strong> ${msg}. Firebase Console ma Firestore Database ane Security Rules check karo.`
-    );
+    activeBannerState = {
+      mode: "firebase_error",
+      rawErrorMessage: err && err.message ? err.message : "Unknown Firestore error"
+    };
+    renderActiveBanner();
   }
 );
 
@@ -2648,11 +2991,16 @@ function applyAllTranslations() {
     if (el) el.placeholder = text;
   };
 
-  if (typeof document !== "undefined" && document.documentElement) {
-    document.documentElement.lang = patientLang;
+  if (typeof document !== "undefined") {
+    document.title = t("pageTitle");
+    if (document.documentElement) {
+      document.documentElement.lang = patientLang;
+    }
   }
 
   // Global & Landing Role Screen
+  setText("lblLoadingDocsInitial", t("loadingDoctors"));
+  setText("lblEmptyTokenListInitial", t("emptyQueueMsg"));
   setText("btnDismissBanner", t("dismiss"));
   setText("landingTitle", t("landingTitle"));
   setText("landingSubtitle", t("landingSubtitle"));
@@ -2761,6 +3109,13 @@ function applyAllTranslations() {
 
   // Doctor Dashboard
   setText("lblOpdCardTitle", t("opdCardTitle"));
+  setText("lblBookingWindowTitle", t("bookingWindowTitle"));
+  setText("lblBookingWindowRepeatNote", t("bookingWindowRepeatNote"));
+  setText("btnEditBookingWindow", t("editTimingBtn"));
+  setText("lblBookingStartTime", t("bookingStartTimeLabel"));
+  setText("lblBookingEndTime", t("bookingEndTimeLabel"));
+  setText("btnSaveBookingWindow", t("saveTimingBtn"));
+  setText("btnCancelBookingWindowEdit", t("cancelBtn"));
   setText("lblStatTotalPatients", t("statTotalPatientsLabel"));
   setText("lblStatOnlineVsWalkin", t("statOnlineVsWalkinLabel"));
   setText("lblStatEstValue", t("statEstValueLabel"));
@@ -2787,12 +3142,16 @@ function applyAllTranslations() {
     resetDoctorHeaderBranding();
   } else {
     renderDoctorOpdStatusCard();
+    renderDoctorBookingWindowCard();
   }
   if (selectedDoctorId) {
     renderPatientOpdStatusBanner();
+    renderPatientBookingWindowUI();
   }
 
   setSyncStatus(currentSyncStatus);
+  renderActiveBanner();
+  refreshVisibleFieldErrors();
   updateLanguageSwitcherButtons();
 }
 
@@ -2865,7 +3224,7 @@ function openPatientDoctorQueue(doctorId) {
     (docData) => {
       if (isFirebaseConfigured) setSyncStatus("firebase_live");
       if (!docData) {
-        showToast("Doctor clinic profile unavailable.", "error");
+        showToast(t("errDocProfileUnavailable"), "error");
         showPatientDirectory();
         return;
       }
@@ -2922,6 +3281,7 @@ function showDoctorAuth(tab = "login") {
 
   document.getElementById("doctorAuthStep").classList.remove("hidden");
   document.getElementById("doctorDashboardStep").classList.add("hidden");
+  closeBookingWindowEditForm();
   switchDoctorAuthTab(tab);
 }
 
@@ -2954,6 +3314,7 @@ function openDoctorDashboard(doctorId) {
 
   document.getElementById("doctorAuthStep").classList.add("hidden");
   document.getElementById("doctorDashboardStep").classList.remove("hidden");
+  closeBookingWindowEditForm();
 
   const initialDoc = doctorsList.find((d) => d.id === doctorId) || null;
   if (initialDoc) {
@@ -2967,7 +3328,7 @@ function openDoctorDashboard(doctorId) {
       if (isFirebaseConfigured) setSyncStatus("firebase_live");
       if (!docData) {
         clearDoctorStorage();
-        showToast("Doctor clinic record not found. Please log in again.", "error");
+        showToast(t("errDocRecordNotFoundLogin"), "error");
         showDoctorAuth("login");
         return;
       }
@@ -3029,7 +3390,7 @@ function renderPatientActiveTicketsBar(verifiedDocs) {
     const chip = document.createElement("button");
     chip.type = "button";
     chip.className = "text-xs font-bold bg-white hover:bg-blue-100 text-blue-800 border border-blue-200 px-3 py-1.5 rounded-xl shadow-xs transition";
-    chip.textContent = `Token #${saved.token} • ${doctor.name} (${doctor.clinic_name}) →`;
+    chip.textContent = `${t("tokenLabel")} #${saved.token} • ${doctor.name} (${doctor.clinic_name}) →`;
     chip.addEventListener("click", () => openPatientDoctorQueue(doctor.id));
     frag.appendChild(chip);
   });
@@ -3158,6 +3519,14 @@ function renderDoctorsDirectory() {
       leftBadges.appendChild(breakBadge);
     }
 
+    const dirWinStatus = getBookingWindowStatus(d);
+    if (!dirWinStatus.allowed) {
+      const closedBadge = document.createElement("span");
+      closedBadge.className = "text-[11px] font-bold text-rose-800 bg-rose-100 px-2 py-0.5 rounded-full";
+      closedBadge.textContent = dirWinStatus.isPausedToday ? t("bookingWindowPausedBadge") : t("bookingWindowClosedBadge");
+      leftBadges.appendChild(closedBadge);
+    }
+
     const rightBadges = document.createElement("div");
     rightBadges.className = "flex flex-wrap items-center gap-1.5";
 
@@ -3189,7 +3558,7 @@ function renderDoctorsDirectory() {
 
     const nameEl = document.createElement("h3");
     nameEl.className = "text-lg font-extrabold text-slate-900 truncate";
-    nameEl.textContent = d.name || "Doctor";
+    nameEl.textContent = d.name || t("doctorFallback");
 
     const degreeEl = document.createElement("p");
     degreeEl.className = "text-xs font-semibold text-slate-500";
@@ -3203,7 +3572,7 @@ function renderDoctorsDirectory() {
     // Clinic & Address
     const clinicEl = document.createElement("p");
     clinicEl.className = "text-sm font-bold text-slate-800 mt-3";
-    clinicEl.textContent = d.clinic_name || "Clinic";
+    clinicEl.textContent = d.clinic_name || t("clinicFallback");
 
     const addrEl = document.createElement("p");
     addrEl.className = "text-xs text-slate-500 mt-0.5";
@@ -3413,6 +3782,33 @@ function renderBookingCaseTypeUI() {
   }
 }
 
+function renderPatientBookingWindowUI() {
+  const notice = document.getElementById("pBookingWindowNotice");
+  const btn = document.getElementById("btnBookToken");
+  const doctor = activeDoctorData || (selectedDoctorId ? doctorsList.find((d) => d.id === selectedDoctorId) : null);
+  const winStatus = getBookingWindowStatus(doctor);
+
+  if (notice) {
+    if (winStatus.allowed) {
+      notice.className = "mb-4 text-xs rounded-xl px-3.5 py-2.5 font-semibold border border-blue-200 bg-blue-50 text-blue-900";
+      notice.textContent = `${t("bookingWindowTitle")}: ${formatBookingWindowOpenText(winStatus)}`;
+    } else {
+      notice.className = "mb-4 text-xs sm:text-sm rounded-xl px-3.5 py-3 font-semibold border border-rose-300 bg-rose-50 text-rose-900";
+      notice.textContent = formatBookingWindowClosedText(winStatus);
+    }
+  }
+
+  if (btn) {
+    if (winStatus.allowed) {
+      btn.disabled = false;
+      btn.textContent = tPatient("getLiveTokenBtn");
+    } else {
+      btn.disabled = true;
+      btn.textContent = t("btnBookingClosed");
+    }
+  }
+}
+
 function renderPatientDoctorHeader() {
   if (!activeDoctorData) return;
   const d = activeDoctorData;
@@ -3425,16 +3821,17 @@ function renderPatientDoctorHeader() {
 
   document.getElementById("pDocPhoto").src = getDoctorPortrait(d);
   document.getElementById("pDocDistanceBadge").textContent = `📍 ${distKm.toFixed(1)} ${t("distanceAwaySuffix")}`;
-  document.getElementById("pDocClinicName").textContent = d.clinic_name || "Clinic";
-  document.getElementById("pDocNameDegree").textContent = `${d.name || "Doctor"} (${d.degree || ""}${d.specialty ? ` • ${tSpecialty(d.specialty)}` : ""})`;
+  document.getElementById("pDocClinicName").textContent = d.clinic_name || t("clinicFallback");
+  document.getElementById("pDocNameDegree").textContent = `${d.name || t("doctorFallback")} (${d.degree || ""}${d.specialty ? ` • ${tSpecialty(d.specialty)}` : ""})`;
   document.getElementById("pDocAddress").textContent = `${t("addressLabel")}: ${d.address || ""}`;
   document.getElementById("pDocTimingsFees").textContent = `${t("timingsLabel")}: ${d.timings || ""} • ${feesSummary}`;
 
   document.getElementById("pCurrentServing").textContent = `#${queueState.current_serving}`;
   document.getElementById("pLastToken").textContent = `#${queueState.last_token}`;
-  document.getElementById("pAvgMins").textContent = `${queueState.avg_mins}m`;
+  document.getElementById("pAvgMins").textContent = `${queueState.avg_mins}${t("minsShortUnit")}`;
   renderPatientOpdStatusBanner();
   renderPatientBreakBanner();
+  renderPatientBookingWindowUI();
   renderBookingCaseTypeUI();
   syncWaitTimerInterval();
 }
@@ -3443,6 +3840,7 @@ function updatePatientTicketUI() {
   if (!selectedDoctorId) return;
   renderPatientOpdStatusBanner();
   renderPatientBreakBanner();
+  renderPatientBookingWindowUI();
   syncWaitTimerInterval();
 
   const saved = loadSavedTicket(selectedDoctorId);
@@ -3661,8 +4059,56 @@ function renderDoctorOpdStatusCard() {
   }
 }
 
+function renderDoctorBookingWindowCard() {
+  const titleEl = document.getElementById("lblBookingWindowTitle");
+  const repeatEl = document.getElementById("lblBookingWindowRepeatNote");
+  const badge = document.getElementById("bookingWindowStateBadge");
+  const displayEl = document.getElementById("docBookingWindowDisplay");
+  const btnPause = document.getElementById("btnToggleBookingPause");
+  const btnEdit = document.getElementById("btnEditBookingWindow");
+  const form = document.getElementById("bookingWindowEditForm");
+  const startInput = document.getElementById("inputBookingStartTime");
+  const endInput = document.getElementById("inputBookingEndTime");
+
+  if (titleEl) titleEl.textContent = t("bookingWindowTitle");
+  if (repeatEl) repeatEl.textContent = t("bookingWindowRepeatNote");
+  if (btnEdit) btnEdit.textContent = t("editTimingBtn");
+
+  const winStatus = getBookingWindowStatus(activeDoctorData);
+  if (displayEl) {
+    displayEl.textContent = `${t("dailyBookingOpenPrefix")} ${winStatus.startFormatted} – ${winStatus.endFormatted}`;
+  }
+  if (badge) {
+    if (winStatus.isPausedToday) {
+      badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900";
+      badge.textContent = t("bookingWindowPausedBadge");
+    } else if (winStatus.inTimeWindow) {
+      badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+      badge.textContent = t("bookingWindowOpenBadge");
+    } else {
+      badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800";
+      badge.textContent = t("bookingWindowClosedBadge");
+    }
+  }
+  if (btnPause) {
+    if (winStatus.isPausedToday) {
+      btnPause.className = "text-xs font-bold px-3.5 py-2 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition";
+      btnPause.textContent = t("reopenBookingTodayBtn");
+    } else {
+      btnPause.className = "text-xs font-bold px-3.5 py-2 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 transition";
+      btnPause.textContent = t("pauseBookingTodayBtn");
+    }
+  }
+
+  if (form && form.classList.contains("hidden")) {
+    if (startInput) startInput.value = winStatus.startTime;
+    if (endInput) endInput.value = winStatus.endTime;
+  }
+}
+
 function renderReceptionHeader() {
   renderDoctorOpdStatusCard();
+  renderDoctorBookingWindowCard();
   const clinicUrl = getClinicPatientShareUrl();
   const qrImg = document.getElementById("clinicQrImage");
   const qrText = document.getElementById("clinicQrUrlText");
@@ -3686,12 +4132,12 @@ function renderReceptionHeader() {
 
     document.getElementById("dHeaderClinicName").textContent = d.clinic_name || t("docDeskDefaultClinic");
     document.getElementById("dHeaderDoctorName").textContent =
-      `${d.name || "Doctor"}${d.degree ? ` • ${d.degree}` : ""}${d.specialty ? ` (${tSpecialty(d.specialty)})` : ""}`;
+      `${d.name || t("doctorFallback")}${d.degree ? ` • ${d.degree}` : ""}${d.specialty ? ` (${tSpecialty(d.specialty)})` : ""}`;
     document.getElementById("dHeaderVerifiedBadge").classList.remove("hidden");
 
     document.getElementById("rClinicTitle").textContent = d.clinic_name || t("docDeskDefaultClinic");
     document.getElementById("rDoctorSubtitle").textContent =
-      `${d.name || "Doctor"} (${d.degree || ""} • ${tSpecialty(d.specialty || "")}) • ₹${fees} • ${queueState.avg_mins}m/pt`;
+      `${d.name || t("doctorFallback")} (${d.degree || ""} • ${tSpecialty(d.specialty || "")}) • ₹${fees} • ${queueState.avg_mins}${t("perPatientShortUnit")}`;
   }
 
   const breakBtn = document.getElementById("btnToggleClinicBreak");
@@ -3762,9 +4208,18 @@ function renderTokenList() {
     return;
   }
 
+  const activeWaitingTokens = cachedTokens.filter((t) => getTokenStatus(t) === "waiting");
+  const waitingAheadMap = new Map();
+  activeWaitingTokens.forEach((wt, idx) => {
+    const ahead = queueState.current_serving > 0 ? idx + 1 : idx;
+    waitingAheadMap.set(wt.id || wt.token_number, ahead);
+  });
+
   const frag = document.createDocumentFragment();
   filtered.forEach((tok) => {
     const status = getTokenStatus(tok);
+    const aheadCount = waitingAheadMap.get(tok.id || tok.token_number);
+    const isUpcomingThird = status === "waiting" && aheadCount === 3;
     const row = document.createElement("div");
 
     let rowBg = "bg-white border-slate-200";
@@ -3785,9 +4240,11 @@ function renderTokenList() {
       badgeClass = "bg-rose-100 text-rose-700";
     } else if (tok.is_emergency) {
       rowBg = "bg-rose-50 border-rose-300";
+    } else if (isUpcomingThird) {
+      rowBg = "bg-amber-50/90 border-amber-400 ring-1 ring-amber-200";
     }
 
-    row.className = `flex items-center justify-between gap-2 p-3 rounded-xl border ${rowBg}`;
+    row.className = `flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 p-3 rounded-xl border ${rowBg}`;
 
     const left = document.createElement("div");
     left.className = "flex items-center gap-3 min-w-0";
@@ -3806,7 +4263,7 @@ function renderTokenList() {
 
     const nameEl = document.createElement("p");
     nameEl.className = "text-sm font-bold text-slate-800 truncate";
-    nameEl.textContent = tok.patient_name || "Patient";
+    nameEl.textContent = tok.patient_name || t("patientFallback");
     nameRow.appendChild(nameEl);
 
     if (tok.is_emergency) {
@@ -3814,6 +4271,13 @@ function renderTokenList() {
       emergBadge.className = "text-[10px] font-black uppercase bg-rose-600 text-white px-2 py-0.5 rounded-full shrink-0";
       emergBadge.textContent = t("emergencyBadge");
       nameRow.appendChild(emergBadge);
+    }
+
+    if (isUpcomingThird) {
+      const upcomingBadge = document.createElement("span");
+      upcomingBadge.className = "text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 rounded-full shrink-0";
+      upcomingBadge.textContent = t("upcomingTurnBadge");
+      nameRow.appendChild(upcomingBadge);
     }
 
     if (tok.case_type) {
@@ -3851,7 +4315,31 @@ function renderTokenList() {
     left.appendChild(info);
 
     const right = document.createElement("div");
-    right.className = "flex items-center gap-1.5 shrink-0";
+    right.className = "flex flex-wrap items-center justify-end gap-1.5 shrink-0";
+
+    if (status === "waiting") {
+      if (tok.whatsapp_alert_sent === true) {
+        const sentBadge = document.createElement("span");
+        sentBadge.className = "text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300 shrink-0";
+        sentBadge.textContent = t("alertSentBadge");
+        right.appendChild(sentBadge);
+      } else {
+        const cleanPhone = formatIndiaWhatsAppNumber(tok.phone);
+        const waBtn = document.createElement("button");
+        waBtn.type = "button";
+        if (cleanPhone) {
+          waBtn.className = "text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition shrink-0";
+          waBtn.textContent = t("whatsappAlertBtn");
+          waBtn.addEventListener("click", () => handleSendWhatsAppAlert(tok, aheadCount));
+        } else {
+          waBtn.disabled = true;
+          waBtn.title = t("whatsappNoPhoneTitle");
+          waBtn.className = "text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed shrink-0";
+          waBtn.textContent = t("whatsappAlertBtn");
+        }
+        right.appendChild(waBtn);
+      }
+    }
 
     if (tok.token_number > queueState.current_serving) {
       const actionBtn = document.createElement("button");
@@ -3883,20 +4371,17 @@ function renderTokenList() {
 
 // ==================== PATIENT OTP & BOOKING HANDLERS ====================
 function issueSimulatedOtp() {
-  const errBox = document.getElementById("pAuthError");
-  errBox.classList.add("hidden");
+  hideFieldError("pAuthError");
 
   const name = document.getElementById("pAuthName").value.trim();
   const phone = normalizePhone10(document.getElementById("pAuthPhone").value);
 
   if (name.length < 2) {
-    errBox.textContent = t("errEnterFullName");
-    errBox.classList.remove("hidden");
+    showFieldErrorKey("pAuthError", "errEnterFullName");
     return;
   }
   if (!phone) {
-    errBox.textContent = t("errEnterMobile");
-    errBox.classList.remove("hidden");
+    showFieldErrorKey("pAuthError", "errEnterMobile");
     return;
   }
 
@@ -3925,24 +4410,20 @@ function handleSendOtpSubmit(e) {
 
 function handleVerifyOtpSubmit(e) {
   e.preventDefault();
-  const errBox = document.getElementById("pOtpError");
-  errBox.classList.add("hidden");
+  hideFieldError("pOtpError");
 
   if (!pendingOtp) {
-    errBox.textContent = t("errRequestOtpFirst");
-    errBox.classList.remove("hidden");
+    showFieldErrorKey("pOtpError", "errRequestOtpFirst");
     return;
   }
   if (Date.now() > pendingOtp.expiresAt) {
-    errBox.textContent = t("errOtpExpired");
-    errBox.classList.remove("hidden");
+    showFieldErrorKey("pOtpError", "errOtpExpired");
     return;
   }
 
   const entered = document.getElementById("pOtpInput").value.trim();
   if (entered !== pendingOtp.code) {
-    errBox.textContent = t("errOtpIncorrect");
-    errBox.classList.remove("hidden");
+    showFieldErrorKey("pOtpError", "errOtpIncorrect");
     return;
   }
 
@@ -3959,19 +4440,26 @@ async function handleBookToken(e) {
   if (!selectedDoctorId) return;
 
   const errBox = document.getElementById("bookingError");
-  errBox.classList.add("hidden");
+  hideFieldError("bookingError");
+
+  const doctorObj = activeDoctorData || (selectedDoctorId ? doctorsList.find((d) => d.id === selectedDoctorId) : null);
+  const winStatus = getBookingWindowStatus(doctorObj);
+  if (!winStatus.allowed) {
+    errBox.textContent = formatBookingWindowClosedText(winStatus);
+    errBox.classList.remove("hidden");
+    renderPatientBookingWindowUI();
+    return;
+  }
 
   const name = document.getElementById("patientName").value.trim();
   const phone = normalizePhone10(document.getElementById("patientPhone").value);
 
   if (name.length < 2) {
-    errBox.textContent = t("errBookingName");
-    errBox.classList.remove("hidden");
+    showFieldErrorKey("bookingError", "errBookingName");
     return;
   }
   if (!phone) {
-    errBox.textContent = t("errBookingPhone");
-    errBox.classList.remove("hidden");
+    showFieldErrorKey("bookingError", "errBookingPhone");
     return;
   }
 
@@ -4012,8 +4500,7 @@ async function handleBookToken(e) {
     errBox.textContent = `${t("errBookingFailedPrefix")} ${err.message}`;
     errBox.classList.remove("hidden");
   } finally {
-    btn.disabled = false;
-    btn.textContent = tPatient("getLiveTokenBtn");
+    renderPatientBookingWindowUI();
   }
 }
 
@@ -4295,12 +4782,11 @@ async function handleDegreePhotoChange(e) {
 async function handleDoctorLoginSubmit(e) {
   e.preventDefault();
   const errBox = document.getElementById("dLoginError");
-  errBox.classList.add("hidden");
+  hideFieldError("dLoginError");
 
   const phone = normalizePhone10(document.getElementById("dLoginPhone").value);
   if (!phone) {
-    errBox.textContent = t("errDocLoginPhone");
-    errBox.classList.remove("hidden");
+    showFieldErrorKey("dLoginError", "errDocLoginPhone");
     return;
   }
 
@@ -4311,8 +4797,7 @@ async function handleDoctorLoginSubmit(e) {
   try {
     const doctor = await store.findDoctorByPhone(phone);
     if (!doctor) {
-      errBox.textContent = t("errDocNotFound");
-      errBox.classList.remove("hidden");
+      showFieldErrorKey("dLoginError", "errDocNotFound");
       return;
     }
 
@@ -4331,7 +4816,7 @@ async function handleDoctorLoginSubmit(e) {
 async function handleDoctorRegisterSubmit(e) {
   e.preventDefault();
   const errBox = document.getElementById("dRegError");
-  errBox.classList.add("hidden");
+  hideFieldError("dRegError");
 
   const name = document.getElementById("regName").value.trim();
   const specialty = document.getElementById("regSpecialty").value;
@@ -4349,23 +4834,19 @@ async function handleDoctorRegisterSubmit(e) {
   const phone = normalizePhone10(document.getElementById("regPhone").value);
 
   if (name.length < 2) {
-    errBox.textContent = t("errRegName");
-    errBox.classList.remove("hidden");
+    showFieldErrorKey("dRegError", "errRegName");
     return;
   }
   if (degree.length < 2) {
-    errBox.textContent = t("errRegDegree");
-    errBox.classList.remove("hidden");
+    showFieldErrorKey("dRegError", "errRegDegree");
     return;
   }
   if (!/^[A-Za-z0-9\-\/]{4,40}$/.test(regNo)) {
-    errBox.textContent = t("errRegNo");
-    errBox.classList.remove("hidden");
+    showFieldErrorKey("dRegError", "errRegNo");
     return;
   }
   if (clinicName.length < 2 || address.length < 5 || timings.length < 3) {
-    errBox.textContent = t("errRegClinicDetails");
-    errBox.classList.remove("hidden");
+    showFieldErrorKey("dRegError", "errRegClinicDetails");
     return;
   }
   if (
@@ -4380,18 +4861,15 @@ async function handleDoctorRegisterSubmit(e) {
     avgMins < 1 ||
     avgMins > 60
   ) {
-    errBox.textContent = t("errRegNumbers");
-    errBox.classList.remove("hidden");
+    showFieldErrorKey("dRegError", "errRegNumbers");
     return;
   }
   if (!phone) {
-    errBox.textContent = t("errRegPhone");
-    errBox.classList.remove("hidden");
+    showFieldErrorKey("dRegError", "errRegPhone");
     return;
   }
   if (!aiVerified) {
-    errBox.textContent = t("errRegAiPhoto");
-    errBox.classList.remove("hidden");
+    showFieldErrorKey("dRegError", "errRegAiPhoto");
     return;
   }
 
@@ -4402,8 +4880,7 @@ async function handleDoctorRegisterSubmit(e) {
   try {
     const existing = await store.findDoctorByPhone(phone);
     if (existing) {
-      errBox.textContent = t("errRegDuplicatePhone");
-      errBox.classList.remove("hidden");
+      showFieldErrorKey("dRegError", "errRegDuplicatePhone");
       btn.disabled = false;
       btn.textContent = t("btnRegSubmitReady");
       return;
@@ -4491,6 +4968,84 @@ async function handleEmergencyClick() {
   }
 }
 
+function closeBookingWindowEditForm() {
+  const form = document.getElementById("bookingWindowEditForm");
+  const errBox = document.getElementById("bookingWindowError");
+  if (errBox) errBox.classList.add("hidden");
+  if (form) form.classList.add("hidden");
+}
+
+function toggleBookingWindowEditForm() {
+  const form = document.getElementById("bookingWindowEditForm");
+  const errBox = document.getElementById("bookingWindowError");
+  const startInput = document.getElementById("inputBookingStartTime");
+  const endInput = document.getElementById("inputBookingEndTime");
+  if (!form) return;
+
+  const isCurrentlyHidden = form.classList.contains("hidden");
+  if (errBox) errBox.classList.add("hidden");
+
+  if (isCurrentlyHidden) {
+    const winStatus = getBookingWindowStatus(activeDoctorData);
+    if (startInput) startInput.value = winStatus.startTime;
+    if (endInput) endInput.value = winStatus.endTime;
+    form.classList.remove("hidden");
+  } else {
+    form.classList.add("hidden");
+  }
+}
+
+async function handleSaveBookingWindowSubmit(e) {
+  e.preventDefault();
+  if (!activeDoctorId) return;
+
+  const startVal = (document.getElementById("inputBookingStartTime").value || "").trim();
+  const endVal = (document.getElementById("inputBookingEndTime").value || "").trim();
+  const errBox = document.getElementById("bookingWindowError");
+  hideFieldError("bookingWindowError");
+
+  const startMins = parseTimeToMinutes(startVal);
+  const endMins = parseTimeToMinutes(endVal);
+  if (startMins === null || endMins === null || startMins >= endMins) {
+    showFieldErrorKey("bookingWindowError", "errBookingWindowInvalid");
+    return;
+  }
+
+  const btnSave = document.getElementById("btnSaveBookingWindow");
+  if (btnSave) btnSave.disabled = true;
+  try {
+    await store.setBookingWindow(activeDoctorId, {
+      bookingStartTime: startVal,
+      bookingEndTime: endVal
+    });
+    closeBookingWindowEditForm();
+    showToast(t("bookingWindowSavedToast"), "success");
+  } catch (err) {
+    if (errBox) {
+      errBox.textContent = err.message;
+      errBox.classList.remove("hidden");
+    }
+  } finally {
+    if (btnSave) btnSave.disabled = false;
+  }
+}
+
+async function handleToggleBookingPauseClick() {
+  if (!activeDoctorId) return;
+  const winStatus = getBookingWindowStatus(activeDoctorData);
+  const nextPausedDate = winStatus.isPausedToday ? null : getLocalTodayIso();
+  const btn = document.getElementById("btnToggleBookingPause");
+  if (btn) btn.disabled = true;
+  try {
+    await store.setBookingWindow(activeDoctorId, { bookingPausedDate: nextPausedDate });
+    showToast(nextPausedDate ? t("bookingPausedToast") : t("bookingReopenedToast"), "info");
+  } catch (err) {
+    showToast(`Error: ${err.message}`, "error");
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
 async function handleStartOpdClick() {
   if (!activeDoctorId) return;
   const btn = document.getElementById("btnStartOpd");
@@ -4549,6 +5104,35 @@ async function callNextPatient() {
     showToast(`Error: ${err.message}`, "error");
   } finally {
     renderReceptionHeader();
+  }
+}
+
+async function handleSendWhatsAppAlert(tok, aheadCount) {
+  if (!activeDoctorId || !tok || tok.whatsapp_alert_sent === true) return;
+  const cleanPhone = formatIndiaWhatsAppNumber(tok.phone);
+  if (!cleanPhone) {
+    showToast(t("whatsappNoPhoneTitle"), "error");
+    return;
+  }
+
+  const msg = buildWhatsAppAlertMessage({
+    token: tok,
+    doctorData: activeDoctorData,
+    aheadCount,
+    lang: patientLang
+  });
+  const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
+  window.open(waUrl, "_blank", "noopener,noreferrer");
+
+  try {
+    tok.whatsapp_alert_sent = true;
+    await store.markWhatsAppAlertSent(activeDoctorId, tok.id);
+    renderTokenList();
+    showToast(`${t("toastWhatsAppOpened")} #${tok.token_number} (${tok.patient_name || t("patientFallback")})`, "success");
+  } catch (err) {
+    tok.whatsapp_alert_sent = false;
+    renderTokenList();
+    showToast(`WhatsApp alert error: ${err.message}`, "error");
   }
 }
 
@@ -4688,6 +5272,10 @@ function bindEvents() {
   document.getElementById("btnDoctorLogout").addEventListener("click", logoutDoctor);
   document.getElementById("btnStartOpd").addEventListener("click", handleStartOpdClick);
   document.getElementById("btnEndOpd").addEventListener("click", handleEndOpdClick);
+  document.getElementById("btnEditBookingWindow").addEventListener("click", toggleBookingWindowEditForm);
+  document.getElementById("btnCancelBookingWindowEdit").addEventListener("click", closeBookingWindowEditForm);
+  document.getElementById("bookingWindowEditForm").addEventListener("submit", handleSaveBookingWindowSubmit);
+  document.getElementById("btnToggleBookingPause").addEventListener("click", handleToggleBookingPauseClick);
   document.getElementById("btnToggleClinicBreak").addEventListener("click", handleToggleClinicBreak);
   document.getElementById("btnTabDoctorLogin").addEventListener("click", () => switchDoctorAuthTab("login"));
   document.getElementById("btnTabDoctorRegister").addEventListener("click", () => switchDoctorAuthTab("register"));
