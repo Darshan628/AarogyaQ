@@ -159,11 +159,11 @@ const APP_I18N = {
     noVerifiedDocs: "No verified doctors registered yet.",
     noMatchingDocs: "No doctors match your search or specialty filter.",
     caseTypeLabel: "Case Type *",
-    navoCaseTitle: "Navo Case (New Case)",
-    junoCaseTitle: "Juno Case (Old Case)",
+    navoCaseTitle: "New Case",
+    junoCaseTitle: "Old Case (Follow-up)",
     reportCheckTitle: "Report Check",
-    navoCaseShort: "Navo Case",
-    junoCaseShort: "Juno Case",
+    navoCaseShort: "New Case",
+    junoCaseShort: "Old Case",
     reportCheckShort: "Report Check",
     reportCheckFastSub: "⚡ Fast-Track (~2m)",
     reportCheckBadge: "🩺 Report Check",
@@ -171,7 +171,7 @@ const APP_I18N = {
     standardVisit: "Standard Visit",
     bookingSummaryLabel: "Summary",
     consultationFeeLabel: "Consultation Fee",
-    junoNotePrefix: "Note: Juno Case is valid only within",
+    junoNotePrefix: "Note: Old Case (Follow-up) is valid only within",
     junoNoteSuffix: "from your last visit.",
     monthSingular: "month",
     monthPlural: "months",
@@ -207,11 +207,11 @@ const APP_I18N = {
     regTimingsLabel: "Clinic Timings *",
     regTimingsPlaceholder: "e.g., 9:00 AM - 1:00 PM, 5:00 PM - 8:00 PM",
     regAvgMinsLabel: "Avg Mins / Patient *",
-    regFeesLabel: "Navo Case Fee (₹) *",
-    regOldCaseFeesLabel: "Juno Case Fee (₹)",
+    regFeesLabel: "New Case Fee (₹) *",
+    regOldCaseFeesLabel: "Old Case Fee (₹)",
     regOldCaseFeesPlaceholder: "Optional (same if blank)",
     regValidityMonthsLabel: "Juno Validity (Months)",
-    regValidityHint: "0 = Hide Navo/Juno rule",
+    regValidityHint: "0 = Hide New/Old Case rule",
     clinicGpsPrefix: "Clinic GPS:",
     clinicGpsCapturing: "📍 Capturing clinic GPS...",
     clinicGpsCaptured: "📍 Clinic GPS Captured",
@@ -415,8 +415,8 @@ const APP_I18N = {
     fullDayTotalBadgePrefix: "Full-Day Total:",
     fullDayTotalsPrefix: "Today's Full-Day Totals:",
     sumTotalPatients: "Total Patients",
-    sumNavoCase: "Navo Case (New)",
-    sumJunoCase: "Juno Case (Old)",
+    sumNavoCase: "New Case",
+    sumJunoCase: "Old Case",
     sumReportCheck: "Report Check",
     sumNoShowSkipped: "No-Show / Skipped",
     shortTotalLbl: "Total",
@@ -1618,6 +1618,11 @@ function formatCaseDisplay(rawCaseKey, rawCaseType) {
     return t("junoCaseShort");
   }
   return t("navoCaseShort");
+}
+
+function setText(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = value;
 }
 
 function normalizeShiftKey(shift) {
@@ -7879,8 +7884,8 @@ function addFamilyMemberRow() {
       <input type="text" required maxlength="60" placeholder="${tPatient("familyMemberNamePlaceholder")}"
         class="family-member-name w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:border-blue-600" />
       <select class="family-member-case w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:border-blue-600">
-        <option value="navo">${tPatient("caseNavoTitle") || "Navo Case"}</option>
-        <option value="juno">${tPatient("caseJunoTitle") || "Juno Case"}</option>
+        <option value="navo">${tPatient("caseNavoTitle") || "New Case"}</option>
+        <option value="juno">${tPatient("caseJunoTitle") || "Old Case"}</option>
         <option value="report">${tPatient("caseReportTitle") || "Report Check"}</option>
       </select>
     </div>

@@ -408,7 +408,7 @@
                   class="flex flex-col items-start justify-between p-3 rounded-xl border-2 border-blue-600 bg-blue-50 text-left transition cursor-pointer"
                 >
                   <span id="lblCaseNavoTitle" class="text-xs sm:text-sm font-bold text-blue-800 leading-snug">
-                    Navo Case (New Case)
+                    New Case
                   </span>
                   <span id="lblCaseNavoFee" class="text-[11px] font-bold text-blue-600 mt-1">
                     ₹0
@@ -422,7 +422,7 @@
                   class="flex flex-col items-start justify-between p-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-left transition cursor-pointer"
                 >
                   <span id="lblCaseJunoTitle" class="text-xs sm:text-sm font-bold text-slate-700 leading-snug">
-                    Juno Case (Old Case)
+                    Old Case (Follow-up)
                   </span>
                   <span id="lblCaseJunoFee" class="text-[11px] font-semibold text-slate-500 mt-1">
                     ₹0
@@ -559,8 +559,8 @@
               <div>
                 <label id="lblEditCaseType" for="pEditCaseType" class="block text-[11px] font-semibold text-slate-600 mb-1">Case Type</label>
                 <select id="pEditCaseType" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:border-indigo-500">
-                  <option value="navo">Navo Case (New)</option>
-                  <option value="juno">Juno Case (Follow-up)</option>
+                  <option value="navo">New Case</option>
+                  <option value="juno">Old Case (Follow-up)</option>
                   <option value="report">Report Check</option>
                 </select>
               </div>
@@ -816,7 +816,7 @@
                 <label id="lblRegCaseValidityMonths" for="regCaseValidityMonths" class="block text-xs font-semibold text-slate-600 mb-1">Juno Validity (Months)</label>
                 <input id="regCaseValidityMonths" type="number" min="0" max="24" value="1"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600" />
-                <p id="lblRegValidityHint" class="text-[10px] text-slate-400 mt-0.5">0 = Hide Navo/Juno rule</p>
+                <p id="lblRegValidityHint" class="text-[10px] text-slate-400 mt-0.5">0 = Hide New/Old Case rule</p>
               </div>
             </div>
           </div>
@@ -994,11 +994,11 @@
                 <p id="sumShiftTotal" class="text-xl font-black text-slate-900 mt-0.5">0</p>
               </div>
               <div class="bg-sky-50 border border-sky-200 rounded-xl p-2.5 text-center">
-                <p id="lblSumShiftNavo" class="text-[11px] font-semibold text-sky-700">Navo Case (New)</p>
+                <p id="lblSumShiftNavo" class="text-[11px] font-semibold text-sky-700">New Case</p>
                 <p id="sumShiftNavo" class="text-xl font-black text-sky-800 mt-0.5">0</p>
               </div>
               <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2.5 text-center">
-                <p id="lblSumShiftJuno" class="text-[11px] font-semibold text-indigo-700">Juno Case (Old)</p>
+                <p id="lblSumShiftJuno" class="text-[11px] font-semibold text-indigo-700">Old Case</p>
                 <p id="sumShiftJuno" class="text-xl font-black text-indigo-800 mt-0.5">0</p>
               </div>
               <div class="bg-purple-50 border border-purple-200 rounded-xl p-2.5 text-center">
@@ -1012,7 +1012,7 @@
             </div>
             <div id="fullDayMetricsBar" class="mt-2.5 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-semibold text-slate-600">
               <span id="lblFullDayTotalsPrefix" class="font-bold text-slate-800">Today's Full-Day Totals:</span>
-              <span id="sumDayBreakdownText">Total: 0 • Navo: 0 • Juno: 0 • Report: 0 • Skipped: 0</span>
+              <span id="sumDayBreakdownText">Total: 0 • New: 0 • Old: 0 • Report: 0 • Skipped: 0</span>
             </div>
             <div id="archivedShiftsSection" class="hidden mt-2.5 pt-2.5 border-t border-slate-100">
               <p id="lblArchivedShiftsTitle" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
@@ -1399,10 +1399,10 @@
       <div class="space-y-2.5 pt-2 border-t border-slate-200">
         <p class="font-extrabold text-slate-800">💰 Consultation Fees &amp; Review Link</p>
         <div class="grid grid-cols-3 gap-2">
-          <label class="block font-bold text-slate-700"><span id="lblDocFeeNavo">Navo (₹)</span>
+          <label class="block font-bold text-slate-700"><span id="lblDocFeeNavo">New Case (₹)</span>
             <input id="docFeeNavo" type="number" min="0" value="500" class="w-full mt-1 px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold" />
           </label>
-          <label class="block font-bold text-slate-700"><span id="lblDocFeeJuno">Juno (₹)</span>
+          <label class="block font-bold text-slate-700"><span id="lblDocFeeJuno">Old Case (₹)</span>
             <input id="docFeeJuno" type="number" min="0" value="200" class="w-full mt-1 px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold" />
           </label>
           <label class="block font-bold text-slate-700"><span id="lblDocFeeReport">Report (₹)</span>
