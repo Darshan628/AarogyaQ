@@ -492,7 +492,12 @@ const APP_I18N = {
     payFree: "🆓 Free",
     lblFeedbackPrompt: "How was your visit today?",
     feedbackThanksMsg: "Thank you for your feedback!",
-    btnGoogleReviewLink: "⭐ Rate Us on Google"
+    btnGoogleReviewLink: "⭐ Rate Us on Google",
+    lblDocSettingsDrawerTitle: "⚙️ Clinic Settings",
+    lblDrawerSecSettings: "Clinic Settings & Rules",
+    lblDrawerSecFees: "Fees, Reviews & Security",
+    lblDrawerSecQr: "QR Code & Sharing",
+    lblDrawerSecReports: "Reports & Shift Controls"
   },
   hi: {
     dismiss: "बंद करें",
@@ -943,7 +948,12 @@ const APP_I18N = {
     payFree: "🆓 निःशुल्क (Free)",
     lblFeedbackPrompt: "आज आपकी विज़िट कैसी रही?",
     feedbackThanksMsg: "आपकी प्रतिक्रिया के लिए धन्यवाद!",
-    btnGoogleReviewLink: "⭐ Google पर रेटिंग दें"
+    btnGoogleReviewLink: "⭐ Google पर रेटिंग दें",
+    lblDocSettingsDrawerTitle: "⚙️ क्लिनिक सेटिंग्स",
+    lblDrawerSecSettings: "क्लिनिक सेटिंग्स और नियम",
+    lblDrawerSecFees: "फीस, रिव्यू और सुरक्षा",
+    lblDrawerSecQr: "QR कोड और शेयरिंग",
+    lblDrawerSecReports: "रिपोर्ट और शिफ्ट नियंत्रण"
   },
   gu: {
     dismiss: "બંધ કરો",
@@ -1394,7 +1404,12 @@ const APP_I18N = {
     payFree: "🆓 મફત (Free)",
     lblFeedbackPrompt: "આજની તમારી મુલાકાત કેવી રહી?",
     feedbackThanksMsg: "તમારા પ્રતિભાવ બદલ આભાર!",
-    btnGoogleReviewLink: "⭐ Google પર રેટિંગ આપો"
+    btnGoogleReviewLink: "⭐ Google પર રેટિંગ આપો",
+    lblDocSettingsDrawerTitle: "⚙️ ક્લિનિક સેટિંગ્સ",
+    lblDrawerSecSettings: "ક્લિનિક સેટિંગ્સ અને નિયમો",
+    lblDrawerSecFees: "ફી, રિવ્યુ અને સુરક્ષા",
+    lblDrawerSecQr: "QR કોડ અને શેરિંગ",
+    lblDrawerSecReports: "રિપોર્ટ અને શિફ્ટ કંટ્રોલ"
   }
 };
 
@@ -2721,6 +2736,10 @@ function createDemoStore() {
     if (e.key === DEMO_STATE_KEY) emitState();
   };
   window.addEventListener("storage", handleStorage);
+  window.addEventListener("focus", () => emitState());
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) emitState();
+  });
   if (channel) {
     channel.onmessage = () => emitState();
   }
@@ -4315,6 +4334,11 @@ function applyAllTranslations() {
   setText("lblFeedbackPrompt", t("lblFeedbackPrompt"));
   setText("feedbackThanksMsg", t("feedbackThanksMsg"));
   setText("btnGoogleReviewLink", t("btnGoogleReviewLink"));
+  setText("lblDocSettingsDrawerTitle", t("lblDocSettingsDrawerTitle"));
+  setText("lblDrawerSecSettings", t("lblDrawerSecSettings"));
+  setText("lblDrawerSecFees", t("lblDrawerSecFees"));
+  setText("lblDrawerSecQr", t("lblDrawerSecQr"));
+  setText("lblDrawerSecReports", t("lblDrawerSecReports"));
   setText("lblSumShiftTotal", t("sumTotalPatients"));
   setText("lblSumShiftNavo", t("sumNavoCase"));
   setText("lblSumShiftJuno", t("sumJunoCase"));
@@ -5612,6 +5636,11 @@ function renderShiftSummaryCard() {
   setText("lblFeedbackPrompt", t("lblFeedbackPrompt"));
   setText("feedbackThanksMsg", t("feedbackThanksMsg"));
   setText("btnGoogleReviewLink", t("btnGoogleReviewLink"));
+  setText("lblDocSettingsDrawerTitle", t("lblDocSettingsDrawerTitle"));
+  setText("lblDrawerSecSettings", t("lblDrawerSecSettings"));
+  setText("lblDrawerSecFees", t("lblDrawerSecFees"));
+  setText("lblDrawerSecQr", t("lblDrawerSecQr"));
+  setText("lblDrawerSecReports", t("lblDrawerSecReports"));
   setText("lblActiveShiftSummaryTitle", `${t("shiftSummaryTitlePrefix")} — ${formatShiftLabel(activeShift)}`);
 
   const shiftStats = computeTokenSummaryMetrics(getShiftFilteredTokens(cachedTokens, activeShift));
@@ -6535,6 +6564,14 @@ async function handleDoctorLoginSubmit(e) {
   e.preventDefault();
   const errBox = document.getElementById("dLoginError");
   hideFieldError("dLoginError");
+  if (doctorLoginStep === "phone") {
+    handleDocLoginNext();
+    return;
+  }
+  if (doctorLoginStep === "pin") {
+    handleDocLoginVerifyPin();
+    return;
+  }
   if (pendingDocLoginOtp) {
     const enteredOtp = (document.getElementById("dLoginOtp")?.value || "").trim();
     if (enteredOtp !== pendingDocLoginOtp) {
@@ -7217,6 +7254,7 @@ function logoutPatient() {
 function logoutDoctor() {
   clearDoctorStorage();
   resetDoctorHeaderBranding();
+  if (typeof setDoctorLoginStep === "function") setDoctorLoginStep("phone");
   document.getElementById("dLoginPhone").value = "";
   showLandingRoleScreen();
 }
@@ -7302,6 +7340,8 @@ function bindEvents() {
   document.getElementById("doctorLoginForm").addEventListener("submit", handleDoctorLoginSubmit);
   document.getElementById("btnDocLoginNext")?.addEventListener("click", handleDocLoginNext);
   document.getElementById("btnDocLoginVerifyPin")?.addEventListener("click", handleDocLoginVerifyPin);
+  document.getElementById("btnDocLoginBackToPhone")?.addEventListener("click", () => setDoctorLoginStep("phone"));
+  document.getElementById("btnDocLoginBackToPin")?.addEventListener("click", () => setDoctorLoginStep("pin"));
   document.getElementById("btnPrintClinicQrPoster")?.addEventListener("click", openQrPosterModal);
   document.getElementById("btnCloseQrPoster")?.addEventListener("click", closeQrPosterModal);
   document.getElementById("btnPrintPosterNow")?.addEventListener("click", () => window.print());
@@ -7316,6 +7356,12 @@ function bindEvents() {
   });
   document.getElementById("btnShareWhatsAppHisab")?.addEventListener("click", handleShareWhatsAppHisab);
   document.getElementById("btnExportCsvReport")?.addEventListener("click", handleExportCsvReport);
+  document.querySelectorAll(".doc-tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => switchDoctorDashboardTab(btn.dataset.docTab));
+  });
+  document.getElementById("btnOpenDocSettingsDrawer")?.addEventListener("click", openDocSettingsDrawer);
+  document.getElementById("btnCloseDocSettingsDrawer")?.addEventListener("click", closeDocSettingsDrawer);
+  document.getElementById("docSettingsBackdrop")?.addEventListener("click", closeDocSettingsDrawer);
   window.addEventListener("online", syncOfflineBanner);
   window.addEventListener("offline", syncOfflineBanner);
   syncOfflineBanner();
@@ -7426,8 +7472,8 @@ async function handlePatientTokenLookup(e) {
   const demo = typeof loadDemoState === "function" ? loadDemoState() : null;
   const allDocs = (demo && Array.isArray(demo.doctors) && demo.doctors.length) ? demo.doctors : doctorsList;
   for (const doc of allDocs) {
-    const docTokens = (demo && demo.tokensByDoctor && Array.isArray(demo.tokensByDoctor[doc.id]))
-      ? demo.tokensByDoctor[doc.id]
+    const docTokens = (demo && Array.isArray(demo.tokens))
+      ? demo.tokens.filter((tItem) => tItem.doctor_id === doc.id)
       : [];
     const match = docTokens.find((tok) => {
       const tokPhone = normalizePhone10(tok.phone || tok.patient_phone || "");
@@ -7504,12 +7550,11 @@ async function handleUndoCancelToken() {
   cancelledTokenSnapshot = null;
 
   const demo = typeof loadDemoState === "function" ? loadDemoState() : null;
-  if (demo && demo.tokensByDoctor && Array.isArray(demo.tokensByDoctor[snap.doctorId])) {
-    const list = demo.tokensByDoctor[snap.doctorId];
-    const exists = list.some((tItem) => tItem.id === snap.tokenRecord.id);
+  if (demo && Array.isArray(demo.tokens)) {
+    const exists = demo.tokens.some((tItem) => tItem.id === snap.tokenRecord.id);
     if (!exists) {
-      list.push(snap.tokenRecord);
-      list.sort((a, b) => a.token_number - b.token_number);
+      demo.tokens.push(snap.tokenRecord);
+      demo.tokens.sort((a, b) => a.token_number - b.token_number);
       saveDemoState(demo);
     }
   }
@@ -7544,9 +7589,9 @@ async function handleSavePatientEditDetails() {
   const caseMeta = resolveIssueCaseMeta(activeDoctorData, newCaseKey);
 
   const demo = typeof loadDemoState === "function" ? loadDemoState() : null;
-  if (demo && demo.tokensByDoctor && Array.isArray(demo.tokensByDoctor[selectedDoctorId])) {
-    const tok = demo.tokensByDoctor[selectedDoctorId].find(
-      (item) => (saved.tokenId && item.id === saved.tokenId) || item.token_number === saved.token
+  if (demo && Array.isArray(demo.tokens)) {
+    const tok = demo.tokens.find(
+      (item) => item.doctor_id === selectedDoctorId && ((saved.tokenId && item.id === saved.tokenId) || item.token_number === saved.token)
     );
     if (tok) {
       tok.case_type_key = newCaseKey;
@@ -7581,8 +7626,8 @@ function recordDoctorUndoAction(action) {
 async function moveTokenBackToWaiting(tokenId) {
   if (!activeDoctorId || !tokenId) return;
   const demo = typeof loadDemoState === "function" ? loadDemoState() : null;
-  if (demo && demo.tokensByDoctor && Array.isArray(demo.tokensByDoctor[activeDoctorId])) {
-    const tok = demo.tokensByDoctor[activeDoctorId].find((tItem) => tItem.id === tokenId);
+  if (demo && Array.isArray(demo.tokens)) {
+    const tok = demo.tokens.find((tItem) => tItem.doctor_id === activeDoctorId && tItem.id === tokenId);
     if (tok) {
       recordDoctorUndoAction({
         type: "status_change",
@@ -7593,8 +7638,8 @@ async function moveTokenBackToWaiting(tokenId) {
       tok.status = "waiting";
       tok.auto_skipped = false;
       if (tok.token_number <= queueState.current_serving) {
-        const q = demo.queuesByDoctor && demo.queuesByDoctor[activeDoctorId];
-        if (q) q.current_serving = Math.max(0, tok.token_number - 1);
+        const doc = (demo.doctors || []).find((d) => d.id === activeDoctorId);
+        if (doc) doc.current_serving = Math.max(0, tok.token_number - 1);
       }
       saveDemoState(demo);
     }
@@ -7613,12 +7658,13 @@ async function handleDoctorUndoLastAction() {
     btn.classList.add("hidden");
   }
   const demo = typeof loadDemoState === "function" ? loadDemoState() : null;
-  if (demo && demo.tokensByDoctor && Array.isArray(demo.tokensByDoctor[activeDoctorId])) {
-    const tok = demo.tokensByDoctor[activeDoctorId].find((tItem) => tItem.id === act.tokenId);
+  if (demo && Array.isArray(demo.tokens)) {
+    const tok = demo.tokens.find((tItem) => tItem.doctor_id === activeDoctorId && tItem.id === act.tokenId);
     if (tok) {
       tok.status = act.prevStatus || "waiting";
-      if (typeof act.prevServing === "number" && demo.queuesByDoctor && demo.queuesByDoctor[activeDoctorId]) {
-        demo.queuesByDoctor[activeDoctorId].current_serving = act.prevServing;
+      if (typeof act.prevServing === "number") {
+        const doc = (demo.doctors || []).find((d) => d.id === activeDoctorId);
+        if (doc) doc.current_serving = act.prevServing;
       }
       saveDemoState(demo);
     }
@@ -7661,6 +7707,21 @@ async function handleDoctorHousefullToggle(e) {
 // ==================== QR POSTER, 3-STEP DOCTOR LOGIN & WEEKLY OFF ====================
 let pendingDocLoginOtp = null;
 let pendingDocLoginCandidate = null;
+let doctorLoginStep = "phone";
+
+function setDoctorLoginStep(step) {
+  doctorLoginStep = step;
+  hideFieldError("dLoginError");
+  const ind = document.getElementById("dLoginStepIndicator");
+  if (ind) {
+    if (step === "phone") ind.textContent = "Step 1 of 3: Mobile";
+    else if (step === "pin") ind.textContent = "Step 2 of 3: PIN";
+    else ind.textContent = "Step 3 of 3: OTP";
+  }
+  document.getElementById("dLoginStep1")?.classList.toggle("hidden", step !== "phone");
+  document.getElementById("dLoginStep2")?.classList.toggle("hidden", step !== "pin");
+  document.getElementById("dLoginStep3")?.classList.toggle("hidden", step !== "otp");
+}
 
 function openQrPosterModal() {
   const modal = document.getElementById("qrPosterModal");
@@ -7711,8 +7772,7 @@ function handleDocLoginNext() {
     return;
   }
   pendingDocLoginCandidate = doc;
-  document.getElementById("dLoginStep1")?.classList.add("hidden");
-  document.getElementById("dLoginStep2")?.classList.remove("hidden");
+  setDoctorLoginStep("pin");
   document.getElementById("dLoginPin")?.focus();
 }
 
@@ -7732,8 +7792,7 @@ function handleDocLoginVerifyPin() {
   const hintEl = document.getElementById("dLoginOtpDemoHint");
   if (hintEl) hintEl.textContent = `${t("demoOtpPrefix")} ${pendingDocLoginOtp}`;
   showToast(`${t("demoOtpPrefix")} ${pendingDocLoginOtp}`, "info", 8000);
-  document.getElementById("dLoginStep2")?.classList.add("hidden");
-  document.getElementById("dLoginStep3")?.classList.remove("hidden");
+  setDoctorLoginStep("otp");
   document.getElementById("dLoginOtp")?.focus();
 }
 
@@ -7882,20 +7941,9 @@ async function cancelFamilyTokenById(tokenId, tokenNumber) {
 
 // ==================== FEES, CASH/UPI TRACKER, MULTI-DOCTOR SWITCHER & FEEDBACK ====================
 function syncReceptionDoctorSwitcherAndFees() {
-  const switcher = document.getElementById("receptionDoctorSwitcher");
-  if (switcher && activeDoctorId) {
-    const demo = typeof loadDemoState === "function" ? loadDemoState() : null;
-    const allDocs = (demo && Array.isArray(demo.doctors) && demo.doctors.length) ? demo.doctors : doctorsList;
-    if (switcher.options.length !== allDocs.length) {
-      switcher.innerHTML = "";
-      allDocs.forEach((d) => {
-        const opt = document.createElement("option");
-        opt.value = d.id;
-        opt.textContent = `${d.name} (${d.specialty || "OPD"})`;
-        switcher.appendChild(opt);
-      });
-    }
-    switcher.value = activeDoctorId;
+  const badge = document.getElementById("loggedInDoctorBadge");
+  if (badge && activeDoctorData) {
+    badge.textContent = `🩺 ${activeDoctorData.name || "Doctor"} — ${activeDoctorData.specialty || "OPD"}`;
   }
   if (activeDoctorData) {
     const navoEl = document.getElementById("docFeeNavo");
@@ -7944,8 +7992,8 @@ async function handleSaveDocFees() {
 async function setTokenPaymentMode(tokenId, mode) {
   if (!activeDoctorId || !tokenId) return;
   const demo = typeof loadDemoState === "function" ? loadDemoState() : null;
-  if (demo && demo.tokensByDoctor && Array.isArray(demo.tokensByDoctor[activeDoctorId])) {
-    const tok = demo.tokensByDoctor[activeDoctorId].find((tItem) => tItem.id === tokenId);
+  if (demo && Array.isArray(demo.tokens)) {
+    const tok = demo.tokens.find((tItem) => tItem.doctor_id === activeDoctorId && tItem.id === tokenId);
     if (tok) {
       tok.payment_mode = mode;
       saveDemoState(demo);
@@ -8014,9 +8062,9 @@ async function handlePatientEmojiRating(rating) {
   const saved = loadSavedTicket(selectedDoctorId);
   if (!saved) return;
   const demo = typeof loadDemoState === "function" ? loadDemoState() : null;
-  if (demo && demo.tokensByDoctor && Array.isArray(demo.tokensByDoctor[selectedDoctorId])) {
-    const tok = demo.tokensByDoctor[selectedDoctorId].find(
-      (item) => (saved.tokenId && item.id === saved.tokenId) || item.token_number === saved.token
+  if (demo && Array.isArray(demo.tokens)) {
+    const tok = demo.tokens.find(
+      (item) => item.doctor_id === selectedDoctorId && ((saved.tokenId && item.id === saved.tokenId) || item.token_number === saved.token)
     );
     if (tok) {
       tok.feedback_rating = rating;
@@ -8093,6 +8141,42 @@ function handleExportCsvReport() {
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
+}
+
+// ==================== 3-TAB DASHBOARD SWITCHER & QR FALLBACK ====================
+function switchDoctorDashboardTab(tab = "queue") {
+  document.querySelectorAll(".doc-tab-btn").forEach((btn) => {
+    const isActive = btn.dataset.docTab === tab;
+    btn.className = isActive
+      ? "doc-tab-btn flex-1 min-w-[130px] py-2 px-3 rounded-lg bg-white text-blue-700 font-extrabold text-xs shadow-xs transition"
+      : "doc-tab-btn flex-1 min-w-[130px] py-2 px-3 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-xs transition";
+    btn.setAttribute("aria-selected", String(isActive));
+  });
+
+  // Ensure QR image is always populated with a scannable QR code
+  const qrImg = document.getElementById("clinicQrImage");
+  if (qrImg && (!qrImg.src || qrImg.src === window.location.href)) {
+    const docId = activeDoctorId || "doc_1";
+    const bookingUrl = `${window.location.origin}${window.location.pathname}?doctor=${encodeURIComponent(docId)}`;
+    qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(bookingUrl)}`;
+  }
+}
+
+function openDocSettingsDrawer() {
+  const qrImg = document.getElementById("clinicQrImage");
+  const qrUrlEl = document.getElementById("clinicQrUrlText");
+  if (activeDoctorId) {
+    const bookingUrl = `${window.location.origin}${window.location.pathname}?doctor=${encodeURIComponent(activeDoctorId)}`;
+    if (qrImg) qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(bookingUrl)}`;
+    if (qrUrlEl) qrUrlEl.textContent = bookingUrl;
+  }
+  document.getElementById("docSettingsBackdrop")?.classList.remove("hidden");
+  document.getElementById("docSettingsDrawer")?.classList.remove("-translate-x-full");
+}
+
+function closeDocSettingsDrawer() {
+  document.getElementById("docSettingsBackdrop")?.classList.add("hidden");
+  document.getElementById("docSettingsDrawer")?.classList.add("-translate-x-full");
 }
 
 bindEvents();
