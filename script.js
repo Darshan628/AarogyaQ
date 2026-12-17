@@ -1621,7 +1621,7 @@ function formatCaseDisplay(rawCaseKey, rawCaseType) {
 }
 
 function normalizeShiftKey(shift) {
-  return shift === "evening" ? "evening" : "morning";
+  return String(shift || "").trim().toLowerCase() === "evening" ? "evening" : "morning";
 }
 
 function formatShiftLabel(shift) {
@@ -3330,6 +3330,12 @@ function createFirebaseStore() {
       const unsubTokens = onSnapshot(
         tokensQuery,
         (snapshot) => {
+          console.log("[AarogyaQ Sync] path: tokens", {
+            doctorId,
+            shift: normalizeShiftKey(activeDoctorData && activeDoctorData.active_shift),
+            date: getLocalTodayIso(),
+            totalDocs: snapshot.size
+          });
           const items = snapshot.docs
             .map((d) => ({ id: d.id, ...d.data() }))
             .sort((a, b) => (a.token_number || 0) - (b.token_number || 0));
@@ -6269,8 +6275,11 @@ async function handleBookToken(e) {
       : `#${tokenNumber} ${t("toastTokenConfirmed")}`;
     showToast(summaryToast, "success");
   } catch (err) {
-    errBox.textContent = `${t("errBookingFailedPrefix")} ${err.message}`;
+    console.error("[AarogyaQ] Booking Firebase write failed:", err);
+    const exactMsg = err && err.message ? err.message : String(err);
+    errBox.textContent = `${t("errBookingFailedPrefix")} ${exactMsg}`;
     errBox.classList.remove("hidden");
+    showToast(`${t("errBookingFailedPrefix")} ${exactMsg}`, "error");
   } finally {
     renderPatientBookingWindowUI();
   }
