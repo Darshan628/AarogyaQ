@@ -266,6 +266,8 @@ const APP_I18N = {
     waitingStatLabel: "Waiting:",
     patientInsideFallback: "Patient Inside",
     noActiveConsultation: "No active consultation yet",
+    completePatientBtn: "✓ Complete Patient",
+    markDoneBtn: "✓ Done",
     callNextPrefix: "Call Next Patient",
     noPatientsWaitingBtn: "No Patients Waiting",
     walkinCounterTitle: "Walk-In & Emergency Counter",
@@ -5849,6 +5851,18 @@ function renderReceptionHeader() {
     btnNext.disabled = true;
     btnNext.textContent = t("noPatientsWaitingBtn");
   }
+
+  const btnComplete = document.getElementById("btnCompleteCurrentPatient");
+  if (btnComplete) {
+    if (inCabinToken) {
+      btnComplete.classList.remove("hidden");
+      btnComplete.textContent = t("completePatientBtn");
+      btnComplete.dataset.tokenId = inCabinToken.id || "";
+    } else {
+      btnComplete.classList.add("hidden");
+      delete btnComplete.dataset.tokenId;
+    }
+  }
 }
 
 function appendTokenBadges(nameRow, tok, isUpcomingThird = false) {
@@ -6059,6 +6073,16 @@ function renderTokenList() {
 
     const right = document.createElement("div");
     right.className = "flex flex-wrap items-center justify-end gap-1.5";
+
+    // Mark Done button for In-Cabin patient
+    if (status === "in_cabin") {
+      const doneBtn = document.createElement("button");
+      doneBtn.type = "button";
+      doneBtn.className = "text-[11px] font-bold px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition shrink-0";
+      doneBtn.textContent = t("markDoneBtn");
+      doneBtn.addEventListener("click", () => completeCurrentPatient(tok.id));
+      right.appendChild(doneBtn);
+    }
 
     // Arrived / Checked-In toggle button for online-booked waiting patients
     if (status === "waiting" && tok.type === "qr_online") {
@@ -7105,6 +7129,36 @@ async function handleToggleClinicBreak() {
   }
 }
 
+async function completeCurrentPatient(tokenId = null) {
+  if (!activeDoctorId) return;
+  const activeShift = getDoctorActiveShift();
+  const shiftTokens = getShiftFilteredTokens(cachedTokens, activeShift, activeDoctorId);
+  const targetToken = tokenId
+    ? shiftTokens.find((t) => t.id === tokenId)
+    : shiftTokens.find((t) => getTokenStatus(t) === "in_cabin");
+  if (!targetToken || !targetToken.id) return;
+
+  try {
+    if (isFirebaseConfigured) {
+      const { doc: fsDoc, updateDoc: fsUpdateDoc, getFirestore: fsGetFirestore } = await import(
+        "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js"
+      );
+      const db = fsGetFirestore();
+      await fsUpdateDoc(fsDoc(db, "tokens", targetToken.id), { status: "done" });
+      await fsUpdateDoc(fsDoc(db, "doctors", activeDoctorId), { current_serving: 0 });
+    } else {
+      targetToken.status = "done";
+      queueState.current_serving = 0;
+      renderReceptionHeader();
+      renderTokenList();
+    }
+    showToast(`#${targetToken.token_number} ${t("statusDone")}`, "success");
+  } catch (err) {
+    console.error("[AarogyaQ] Complete patient failed:", err);
+    showToast(err.message || "Failed to complete patient", "error");
+  }
+}
+
 async function callNextPatient() {
   if (!activeDoctorId) return;
   const btn = document.getElementById("btnCallNext");
@@ -7405,6 +7459,7 @@ function bindEvents() {
   document.getElementById("btnCopyPatientLinkQr").addEventListener("click", copyPatientLink);
   document.getElementById("btnResetDemo").addEventListener("click", resetDemo);
   document.getElementById("btnCallNext").addEventListener("click", callNextPatient);
+  document.getElementById("btnCompleteCurrentPatient")?.addEventListener("click", () => completeCurrentPatient());
   document.getElementById("quickWalkinForm").addEventListener("submit", handleTopQuickWalkinSubmit);
   document.getElementById("btnQuickWalkinEmergencyToggle").addEventListener("click", () => {
     quickWalkinEmergencyOn = !quickWalkinEmergencyOn;
