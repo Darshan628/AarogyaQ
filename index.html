@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AarogyaQ ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Multi-Doctor Live Clinic Queue</title>
+  <title>AarogyaQ — Multi-Doctor Live Clinic Queue</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -11,7 +11,7 @@
 
   <!-- Offline / Connection Lost Warning Banner -->
   <div id="offlineWarningBanner" class="hidden bg-amber-500 text-slate-950 text-xs font-extrabold text-center py-2 px-4 sticky top-0 z-50 shadow-sm">
-    ÃƒÂ¢Ã…Â¡Ã‚Â ÃƒÂ¯Ã‚Â¸Ã‚Â You are currently offline. Changes are saved locally ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â avoid refreshing until internet reconnects.
+    ⚠️ You are currently offline. Changes are saved locally — avoid refreshing until internet reconnects.
   </div>
 
   <!-- Mode / Error Banner -->
@@ -31,7 +31,7 @@
       <div class="inline-flex items-center gap-2 bg-slate-900 text-white px-3.5 py-1.5 rounded-full text-xs font-bold shadow-sm">
         <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
         <span>Aarogya<span class="text-blue-400">Q</span></span>
-        <span class="text-slate-400">ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢</span>
+        <span class="text-slate-400">•</span>
         <span id="landingSyncBadge" class="text-slate-300">Connecting...</span>
       </div>
       <h1 id="landingTitle" class="text-3xl sm:text-4xl font-black text-slate-900 mt-4">Smart Clinic Queue Platform</h1>
@@ -49,11 +49,11 @@
         </button>
         <button type="button" data-lang="hi" data-lang-theme="light"
           class="lang-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">
-          ÃƒÂ Ã‚Â¤Ã‚Â¹ÃƒÂ Ã‚Â¤Ã‚Â¿ÃƒÂ Ã‚Â¤Ã¢â‚¬Å¡ÃƒÂ Ã‚Â¤Ã‚Â¦ÃƒÂ Ã‚Â¥Ã¢â€šÂ¬
+          हिंदी
         </button>
         <button type="button" data-lang="gu" data-lang-theme="light"
           class="lang-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition">
-          ÃƒÂ Ã‚ÂªÃ¢â‚¬â€ÃƒÂ Ã‚Â«Ã‚ÂÃƒÂ Ã‚ÂªÃ…â€œÃƒÂ Ã‚ÂªÃ‚Â°ÃƒÂ Ã‚ÂªÃ‚Â¾ÃƒÂ Ã‚ÂªÃ‚Â¤ÃƒÂ Ã‚Â«Ã¢â€šÂ¬
+          ગુજરાતી
         </button>
       </div>
     </div>
@@ -73,7 +73,7 @@
         </div>
         <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-blue-600">
           <span id="lblPatientRoleCta">Enter Patient Portal</span>
-          <span class="group-hover:translate-x-1 transition">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢</span>
+          <span class="group-hover:translate-x-1 transition">→</span>
         </div>
       </button>
 
@@ -91,7 +91,7 @@
         </div>
         <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-emerald-600">
           <span id="lblDoctorRoleCta">Enter Doctor Portal</span>
-          <span class="group-hover:translate-x-1 transition">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢</span>
+          <span class="group-hover:translate-x-1 transition">→</span>
         </div>
       </button>
     </div>
@@ -115,11 +115,11 @@
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0 flex-wrap">
-          <!-- 3-Language Toggle: English | ÃƒÂ Ã‚Â¤Ã‚Â¹ÃƒÂ Ã‚Â¤Ã‚Â¿ÃƒÂ Ã‚Â¤Ã¢â‚¬Å¡ÃƒÂ Ã‚Â¤Ã‚Â¦ÃƒÂ Ã‚Â¥Ã¢â€šÂ¬ | ÃƒÂ Ã‚ÂªÃ¢â‚¬â€ÃƒÂ Ã‚Â«Ã‚ÂÃƒÂ Ã‚ÂªÃ…â€œÃƒÂ Ã‚ÂªÃ‚Â°ÃƒÂ Ã‚ÂªÃ‚Â¾ÃƒÂ Ã‚ÂªÃ‚Â¤ÃƒÂ Ã‚Â«Ã¢â€šÂ¬ -->
+          <!-- 3-Language Toggle: English | हिंदी | ગુજરાતી -->
           <div class="inline-flex bg-blue-800/80 border border-blue-400/50 rounded-xl p-0.5 text-[11px] font-bold" role="group" aria-label="Language selector">
             <button type="button" data-lang="en" data-lang-theme="blue" class="lang-btn px-2 sm:px-2.5 py-1 rounded-lg bg-white text-blue-700 transition">English</button>
-            <button type="button" data-lang="hi" data-lang-theme="blue" class="lang-btn px-2 sm:px-2.5 py-1 rounded-lg text-blue-100 hover:text-white transition">ÃƒÂ Ã‚Â¤Ã‚Â¹ÃƒÂ Ã‚Â¤Ã‚Â¿ÃƒÂ Ã‚Â¤Ã¢â‚¬Å¡ÃƒÂ Ã‚Â¤Ã‚Â¦ÃƒÂ Ã‚Â¥Ã¢â€šÂ¬</button>
-            <button type="button" data-lang="gu" data-lang-theme="blue" class="lang-btn px-2 sm:px-2.5 py-1 rounded-lg text-blue-100 hover:text-white transition">ÃƒÂ Ã‚ÂªÃ¢â‚¬â€ÃƒÂ Ã‚Â«Ã‚ÂÃƒÂ Ã‚ÂªÃ…â€œÃƒÂ Ã‚ÂªÃ‚Â°ÃƒÂ Ã‚ÂªÃ‚Â¾ÃƒÂ Ã‚ÂªÃ‚Â¤ÃƒÂ Ã‚Â«Ã¢â€šÂ¬</button>
+            <button type="button" data-lang="hi" data-lang-theme="blue" class="lang-btn px-2 sm:px-2.5 py-1 rounded-lg text-blue-100 hover:text-white transition">हिंदी</button>
+            <button type="button" data-lang="gu" data-lang-theme="blue" class="lang-btn px-2 sm:px-2.5 py-1 rounded-lg text-blue-100 hover:text-white transition">ગુજરાતી</button>
           </div>
           <button id="btnPatientLogout" type="button"
             class="bg-white hover:bg-blue-50 text-blue-700 font-bold text-xs px-3.5 py-1.5 rounded-xl shadow-xs transition shrink-0">
@@ -147,7 +147,7 @@
           </button>
           <button id="btnTabPatientLookup" type="button" role="tab" aria-selected="false"
             class="flex-1 py-2 px-3 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-xs transition">
-            ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â Check My Existing Token
+            🔍 Check My Existing Token
           </button>
         </div>
 
@@ -163,7 +163,7 @@
           <p id="pLookupError" class="hidden text-xs text-rose-600 font-medium bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
           <button id="btnLookupToken" type="submit"
             class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl shadow-sm transition text-sm">
-            ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â Find My Active Token
+            🔍 Find My Active Token
           </button>
         </form>
 
@@ -237,7 +237,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2.5">
               <div class="flex items-center gap-2 text-xs text-slate-600 flex-wrap">
                 <span id="gpsStatusText" class="font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
-                  ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â Detecting your location...
+                  📍 Detecting your location...
                 </span>
                 <button id="btnRefreshGps" type="button"
                   class="font-semibold text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-lg transition">
@@ -278,21 +278,21 @@
       <section id="patientQueueStep" class="hidden max-w-md mx-auto card-enter">
         <div class="mb-3 flex items-center justify-between">
           <button id="btnBackToDirectory" type="button" class="text-xs font-bold text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg border border-blue-200 transition">
-            ÃƒÂ¢Ã¢â‚¬Â Ã‚Â Back to Doctors Directory
+            ← Back to Doctors Directory
           </button>
         </div>
 
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 mb-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span id="lblLiveStatusPill" class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">
-              AarogyaQ ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Live Status
+              AarogyaQ • Live Status
             </span>
             <div class="flex items-center gap-1.5">
               <span id="pDocDistanceBadge" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
-                ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â -- km away
+                📍 -- km away
               </span>
               <span id="pSelectedVerifiedBadge" class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
-                ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“ AI-Verified
+                ✓ AI-Verified
               </span>
             </div>
           </div>
@@ -327,7 +327,7 @@
 
         <!-- Doctor Arrival & Real-Time OPD Status Banner -->
         <div id="pOpdStatusBanner" class="mb-4 bg-amber-50 border border-amber-300 text-amber-900 rounded-xl p-3.5 text-xs sm:text-sm font-semibold shadow-xs flex flex-wrap items-center justify-between gap-2">
-          <span id="pOpdStatusText">ÃƒÂ¢Ã‚ÂÃ‚Â³ Doctor hasn't arrived yet. Checking will start soon.</span>
+          <span id="pOpdStatusText">⏳ Doctor hasn't arrived yet. Checking will start soon.</span>
           <span id="pOpdStatusTimeBadge" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0"></span>
         </div>
 
@@ -343,7 +343,7 @@
 
           <!-- Housefull / Bookings Closed Notice -->
           <div id="patientHousefullBanner" class="hidden mb-4 text-xs sm:text-sm rounded-xl px-4 py-3 font-bold border-2 border-rose-300 bg-rose-50 text-rose-800 text-center">
-            ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂºÃ¢â‚¬Ëœ Bookings Closed / Housefull for Today
+            🛑 Bookings Closed / Housefull for Today
           </div>
 
           <form id="bookingForm" class="space-y-3" novalidate>
@@ -380,7 +380,7 @@
                   aria-pressed="true"
                   class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border-2 border-blue-600 bg-blue-50 text-xs sm:text-sm font-bold text-blue-800 transition cursor-pointer"
                 >
-                  <span id="lblPatientShiftMorningTitle">ÃƒÂ¢Ã‹Å“Ã¢â€šÂ¬ÃƒÂ¯Ã‚Â¸Ã‚Â Morning OPD</span>
+                  <span id="lblPatientShiftMorningTitle">☀️ Morning OPD</span>
                 </button>
                 <button
                   id="btnPatientShiftEvening"
@@ -389,7 +389,7 @@
                   aria-pressed="false"
                   class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs sm:text-sm font-bold text-slate-700 transition cursor-pointer"
                 >
-                  <span id="lblPatientShiftEveningTitle">ÃƒÂ°Ã…Â¸Ã…â€™Ã¢â€žÂ¢ Evening OPD</span>
+                  <span id="lblPatientShiftEveningTitle">🌙 Evening OPD</span>
                 </button>
               </div>
             </div>
@@ -411,7 +411,7 @@
                     Navo Case (New Case)
                   </span>
                   <span id="lblCaseNavoFee" class="text-[11px] font-bold text-blue-600 mt-1">
-                    ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¹0
+                    ₹0
                   </span>
                 </button>
                 <button
@@ -425,7 +425,7 @@
                     Juno Case (Old Case)
                   </span>
                   <span id="lblCaseJunoFee" class="text-[11px] font-semibold text-slate-500 mt-1">
-                    ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¹0
+                    ₹0
                   </span>
                 </button>
                 <button
@@ -439,7 +439,7 @@
                     Report Check
                   </span>
                   <span id="lblCaseReportSub" class="text-[11px] font-semibold text-teal-700 mt-1">
-                    ÃƒÂ¢Ã…Â¡Ã‚Â¡ Fast-Track (~2m)
+                    ⚡ Fast-Track (~2m)
                   </span>
                 </button>
               </div>
@@ -462,7 +462,7 @@
                     Standard Visit
                   </span>
                   <span id="lblStandaloneStandardFee" class="text-[11px] font-bold text-blue-600 mt-0.5">
-                    ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¹0
+                    ₹0
                   </span>
                 </button>
                 <button
@@ -472,10 +472,10 @@
                   class="flex flex-col items-start justify-between p-2.5 rounded-xl border border-purple-200 bg-white hover:bg-purple-50/50 text-left transition cursor-pointer"
                 >
                   <span id="lblStandaloneReportTitle" class="text-xs sm:text-sm font-bold text-purple-800 leading-snug">
-                    ÃƒÂ°Ã…Â¸Ã‚Â©Ã‚Âº Report Check
+                    🩺 Report Check
                   </span>
                   <span id="lblStandaloneReportSub" class="text-[11px] font-semibold text-teal-700 mt-0.5">
-                    ÃƒÂ¢Ã…Â¡Ã‚Â¡ Fast-Track (~2m)
+                    ⚡ Fast-Track (~2m)
                   </span>
                 </button>
               </div>
@@ -489,14 +489,14 @@
               </div>
               <div class="flex items-center gap-1">
                 <span id="lblBookingFeePrefix" class="text-slate-500">Consultation Fee:</span>
-                <span id="bookingSummaryFee" class="text-sm font-extrabold text-blue-700">ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¹0</span>
+                <span id="bookingSummaryFee" class="text-sm font-extrabold text-blue-700">₹0</span>
               </div>
             </div>
 
             <p id="bookingError" class="hidden text-xs text-rose-600 font-medium bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
             <button type="submit" id="btnBookToken"
               class="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold py-3 rounded-xl shadow-sm transition text-sm mt-2">
-              Book Token ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢
+              Book Token →
             </button>
           </form>
         </div>
@@ -510,7 +510,7 @@
               AarogyaQ Token Confirmed
             </span>
             <span id="ticketShiftBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-200">
-              ÃƒÂ¢Ã‹Å“Ã¢â€šÂ¬ÃƒÂ¯Ã‚Â¸Ã‚Â Morning OPD
+              ☀️ Morning OPD
             </span>
           </div>
           <p id="lblYourTokenNumber" class="text-sm text-slate-500 mt-3">Your Token Number</p>
@@ -523,7 +523,7 @@
           <!-- Multi-Token Family Stacked Live View -->
           <div id="familyTokensStack" class="hidden mt-4 text-left space-y-2.5">
             <p id="lblFamilyTokensTitle" class="text-xs font-extrabold uppercase tracking-wider text-blue-700">
-              ÃƒÂ°Ã…Â¸Ã¢â‚¬ËœÃ‚Â¨ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ°Ã…Â¸Ã¢â‚¬ËœÃ‚Â©ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ°Ã…Â¸Ã¢â‚¬ËœÃ‚Â§ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ°Ã…Â¸Ã¢â‚¬ËœÃ‚Â¦ Family Tokens (Same Mobile)
+              👨‍👩‍👧‍👦 Family Tokens (Same Mobile)
             </p>
             <div id="familyTokensList" class="space-y-2"></div>
           </div>
@@ -532,11 +532,11 @@
           <div id="patientCheckInBox" class="hidden mt-3">
             <button id="btnPatientCheckIn" type="button"
               class="w-full bg-teal-600 hover:bg-teal-700 active:scale-[0.99] disabled:opacity-60 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xs transition">
-              ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â I Have Reached Clinic
+              📍 I Have Reached Clinic
             </button>
             <div id="patientCheckedInBadge"
               class="hidden w-full bg-emerald-50 border border-emerald-300 text-emerald-800 font-bold text-xs px-3 py-2 rounded-xl">
-              ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“ Arrived / Checked In at Clinic
+              ✓ Arrived / Checked In at Clinic
             </div>
           </div>
 
@@ -548,13 +548,13 @@
             </div>
             <a id="btnTicketGoogleMaps" href="#" target="_blank" rel="noopener noreferrer"
               class="inline-flex items-center gap-1 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-3 py-2 rounded-lg shadow-xs transition shrink-0">
-              ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â Open in Google Maps
+              📍 Open in Google Maps
             </a>
           </div>
 
           <!-- Inline Edit Details (Case Type / Shift) -->
           <div id="patientEditDetailsBox" class="hidden mt-3 bg-indigo-50/70 border border-indigo-200 rounded-xl p-3 text-left space-y-2.5">
-            <p id="lblEditDetailsTitle" class="text-xs font-extrabold text-indigo-900">ÃƒÂ¢Ã…â€œÃ‚ÂÃƒÂ¯Ã‚Â¸Ã‚Â Edit Booking Details</p>
+            <p id="lblEditDetailsTitle" class="text-xs font-extrabold text-indigo-900">✏️ Edit Booking Details</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
                 <label id="lblEditCaseType" for="pEditCaseType" class="block text-[11px] font-semibold text-slate-600 mb-1">Case Type</label>
@@ -567,8 +567,8 @@
               <div>
                 <label id="lblEditShift" for="pEditShift" class="block text-[11px] font-semibold text-slate-600 mb-1">OPD Shift</label>
                 <select id="pEditShift" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:border-indigo-500">
-                  <option value="morning">ÃƒÂ¢Ã‹Å“Ã¢â€šÂ¬ÃƒÂ¯Ã‚Â¸Ã‚Â Morning OPD</option>
-                  <option value="evening">ÃƒÂ°Ã…Â¸Ã…â€™Ã¢â€žÂ¢ Evening OPD</option>
+                  <option value="morning">☀️ Morning OPD</option>
+                  <option value="evening">🌙 Evening OPD</option>
                 </select>
               </div>
             </div>
@@ -586,21 +586,21 @@
           <div id="patientFeedbackCard" class="hidden mt-4 bg-amber-50/70 border border-amber-200 rounded-xl p-4 text-center space-y-2.5">
             <p id="lblFeedbackPrompt" class="text-xs sm:text-sm font-extrabold text-slate-900">How was your visit today?</p>
             <div class="flex items-center justify-center gap-2.5">
-              <button type="button" data-rating="1" class="btn-emoji-rate text-2xl p-2 rounded-xl bg-white border border-slate-200 hover:scale-110 transition" title="Poor">ÃƒÂ°Ã…Â¸Ã‹Å“Ã‚Â¡</button>
-              <button type="button" data-rating="2" class="btn-emoji-rate text-2xl p-2 rounded-xl bg-white border border-slate-200 hover:scale-110 transition" title="Okay">ÃƒÂ°Ã…Â¸Ã‹Å“Ã‚Â</button>
-              <button type="button" data-rating="3" class="btn-emoji-rate text-2xl p-2 rounded-xl bg-white border border-slate-200 hover:scale-110 transition" title="Good">ÃƒÂ°Ã…Â¸Ã‹Å“Ã…Â </button>
-              <button type="button" data-rating="4" class="btn-emoji-rate text-2xl p-2 rounded-xl bg-white border border-slate-200 hover:scale-110 transition" title="Excellent">ÃƒÂ°Ã…Â¸Ã‹Å“Ã‚Â</button>
+              <button type="button" data-rating="1" class="btn-emoji-rate text-2xl p-2 rounded-xl bg-white border border-slate-200 hover:scale-110 transition" title="Poor">😡</button>
+              <button type="button" data-rating="2" class="btn-emoji-rate text-2xl p-2 rounded-xl bg-white border border-slate-200 hover:scale-110 transition" title="Okay">😐</button>
+              <button type="button" data-rating="3" class="btn-emoji-rate text-2xl p-2 rounded-xl bg-white border border-slate-200 hover:scale-110 transition" title="Good">😊</button>
+              <button type="button" data-rating="4" class="btn-emoji-rate text-2xl p-2 rounded-xl bg-white border border-slate-200 hover:scale-110 transition" title="Excellent">😍</button>
             </div>
             <p id="feedbackThanksMsg" class="hidden text-xs font-bold text-emerald-700">Thank you for your feedback!</p>
             <a id="btnGoogleReviewLink" href="#" target="_blank" rel="noopener noreferrer"
               class="hidden inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-xs transition">
-              ÃƒÂ¢Ã‚Â­Ã‚Â Rate Us on Google
+              ⭐ Rate Us on Google
             </a>
           </div>
 
           <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
             <button id="btnEditBookingDetails" type="button" class="hidden bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold text-xs px-4 py-2.5 rounded-xl transition">
-              ÃƒÂ¢Ã…â€œÃ‚ÂÃƒÂ¯Ã‚Â¸Ã‚Â Edit Details / Undo
+              ✏️ Edit Details / Undo
             </button>
             <button id="btnCancelToken" type="button" class="bg-rose-600 hover:bg-rose-700 active:scale-95 disabled:opacity-60 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-xs transition">
               Cancel Token
@@ -619,7 +619,7 @@
           </div>
           <button id="btnUndoCancelToken" type="button"
             class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs px-4 py-2 rounded-xl shadow-xs transition">
-            ÃƒÂ¢Ã¢â‚¬Â Ã‚Â©ÃƒÂ¯Ã‚Â¸Ã‚Â Undo Cancellation
+            ↩️ Undo Cancellation
           </button>
         </div>
       </section>
@@ -634,14 +634,14 @@
         <div class="flex items-center gap-3 min-w-0">
           <button id="btnOpenDocSettingsDrawer" type="button" aria-label="Open Clinic Settings"
             class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-base leading-none border border-slate-700 transition shrink-0">
-            ÃƒÂ¢Ã‹Å“Ã‚Â°
+            ☰
           </button>
           <img id="rDoctorPhoto" alt="Doctor portrait" class="hidden w-10 h-10 rounded-xl object-cover border border-emerald-400/50 bg-slate-800 shrink-0" />
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
               <h1 id="dHeaderClinicName" class="text-sm sm:text-base font-extrabold text-white truncate">AarogyaQ Doctor Desk</h1>
               <span id="dHeaderVerifiedBadge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0">
-                ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“ AI Verified
+                ✓ AI Verified
               </span>
               <span id="dSyncModeBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 shrink-0">
                 Connecting...
@@ -651,11 +651,11 @@
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0 flex-wrap">
-          <!-- 3-Language Toggle: English | ÃƒÂ Ã‚Â¤Ã‚Â¹ÃƒÂ Ã‚Â¤Ã‚Â¿ÃƒÂ Ã‚Â¤Ã¢â‚¬Å¡ÃƒÂ Ã‚Â¤Ã‚Â¦ÃƒÂ Ã‚Â¥Ã¢â€šÂ¬ | ÃƒÂ Ã‚ÂªÃ¢â‚¬â€ÃƒÂ Ã‚Â«Ã‚ÂÃƒÂ Ã‚ÂªÃ…â€œÃƒÂ Ã‚ÂªÃ‚Â°ÃƒÂ Ã‚ÂªÃ‚Â¾ÃƒÂ Ã‚ÂªÃ‚Â¤ÃƒÂ Ã‚Â«Ã¢â€šÂ¬ -->
+          <!-- 3-Language Toggle: English | हिंदी | ગુજરાતી -->
           <div class="inline-flex bg-slate-800 border border-slate-700 rounded-xl p-0.5 text-[11px] font-bold" role="group" aria-label="Language selector">
             <button type="button" data-lang="en" data-lang-theme="dark" class="lang-btn px-2 sm:px-2.5 py-1 rounded-lg bg-emerald-500 text-white transition">English</button>
-            <button type="button" data-lang="hi" data-lang-theme="dark" class="lang-btn px-2 sm:px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition">ÃƒÂ Ã‚Â¤Ã‚Â¹ÃƒÂ Ã‚Â¤Ã‚Â¿ÃƒÂ Ã‚Â¤Ã¢â‚¬Å¡ÃƒÂ Ã‚Â¤Ã‚Â¦ÃƒÂ Ã‚Â¥Ã¢â€šÂ¬</button>
-            <button type="button" data-lang="gu" data-lang-theme="dark" class="lang-btn px-2 sm:px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition">ÃƒÂ Ã‚ÂªÃ¢â‚¬â€ÃƒÂ Ã‚Â«Ã‚ÂÃƒÂ Ã‚ÂªÃ…â€œÃƒÂ Ã‚ÂªÃ‚Â°ÃƒÂ Ã‚ÂªÃ‚Â¾ÃƒÂ Ã‚ÂªÃ‚Â¤ÃƒÂ Ã‚Â«Ã¢â€šÂ¬</button>
+            <button type="button" data-lang="hi" data-lang-theme="dark" class="lang-btn px-2 sm:px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition">हिंदी</button>
+            <button type="button" data-lang="gu" data-lang-theme="dark" class="lang-btn px-2 sm:px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition">ગુજરાતી</button>
           </div>
           <button id="btnDoctorLogout" type="button"
             class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3.5 py-1.5 rounded-xl transition shrink-0">
@@ -687,7 +687,7 @@
 
         <form id="doctorLoginForm" class="space-y-4" novalidate>
           <p id="lblDoctorLoginHint" class="text-xs text-slate-500">
-            Enter your registered 10-digit clinic mobile number (demo clinics: <code>9825011101</code>ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“<code>9825011106</code>) to open your Cabin Dashboard.
+            Enter your registered 10-digit clinic mobile number (demo clinics: <code>9825011101</code>–<code>9825011106</code>) to open your Cabin Dashboard.
           </p>
           <div id="dLoginStepIndicator" class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-1.5 inline-block">
             Step 1 of 3: Mobile
@@ -701,7 +701,7 @@
             </div>
             <button id="btnDocLoginNext" type="button"
               class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-sm transition text-sm">
-              Next ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢
+              Next →
             </button>
           </div>
 
@@ -714,11 +714,11 @@
             <div class="flex gap-2">
               <button id="btnDocLoginBackToPhone" type="button"
                 class="px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm transition">
-                ÃƒÂ¢Ã¢â‚¬Â Ã‚Â Back
+                ← Back
               </button>
               <button id="btnDocLoginVerifyPin" type="button"
                 class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-sm transition text-sm">
-                Verify PIN ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢
+                Verify PIN →
               </button>
             </div>
           </div>
@@ -733,7 +733,7 @@
             <div class="flex gap-2">
               <button id="btnDocLoginBackToPin" type="button"
                 class="px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm transition">
-                ÃƒÂ¢Ã¢â‚¬Â Ã‚Â Back
+                ← Back
               </button>
               <button id="btnDoctorLogin" type="submit"
                 class="flex-1 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-bold py-3 rounded-xl shadow-sm transition text-sm">
@@ -803,12 +803,12 @@
             </div>
             <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label id="lblRegFees" for="regFees" class="block text-xs font-semibold text-slate-600 mb-1">Navo Case Fee (ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¹) *</label>
+                <label id="lblRegFees" for="regFees" class="block text-xs font-semibold text-slate-600 mb-1">Navo Case Fee (₹) *</label>
                 <input id="regFees" type="number" required min="0" max="50000" value="500"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600" />
               </div>
               <div>
-                <label id="lblRegOldCaseFees" for="regOldCaseFees" class="block text-xs font-semibold text-slate-600 mb-1">Juno Case Fee (ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¹)</label>
+                <label id="lblRegOldCaseFees" for="regOldCaseFees" class="block text-xs font-semibold text-slate-600 mb-1">Juno Case Fee (₹)</label>
                 <input id="regOldCaseFees" type="number" min="0" max="50000" placeholder="Optional (same if blank)"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600" />
               </div>
@@ -823,7 +823,7 @@
 
           <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
             <span id="regGpsStatusText" class="font-medium text-emerald-800">
-              ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â Clinic GPS: Chandkheda, Ahmedabad (Default)
+              📍 Clinic GPS: Chandkheda, Ahmedabad (Default)
             </span>
             <button id="btnRegRefreshGps" type="button"
               class="font-semibold text-emerald-800 bg-white hover:bg-emerald-100 border border-emerald-300 px-2.5 py-1 rounded-lg transition">
@@ -842,7 +842,7 @@
                 </p>
               </div>
               <span id="aiVerifiedPill" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“ AI Verified
+                ✓ AI Verified
               </span>
             </div>
 
@@ -863,9 +863,9 @@
                 </div>
               </div>
               <ul class="text-xs space-y-1 text-slate-600">
-                <li id="aiStep1" class="flex items-center gap-2"><span>ÃƒÂ¢Ã¢â‚¬â€Ã¢â‚¬Â¹</span> Checking image clarity</li>
-                <li id="aiStep2" class="flex items-center gap-2"><span>ÃƒÂ¢Ã¢â‚¬â€Ã¢â‚¬Â¹</span> Validating Degree &amp; Medical Registration format</li>
-                <li id="aiStep3" class="flex items-center gap-2"><span>ÃƒÂ¢Ã¢â‚¬â€Ã¢â‚¬Â¹</span> AI Verified</li>
+                <li id="aiStep1" class="flex items-center gap-2"><span>○</span> Checking image clarity</li>
+                <li id="aiStep2" class="flex items-center gap-2"><span>○</span> Validating Degree &amp; Medical Registration format</li>
+                <li id="aiStep3" class="flex items-center gap-2"><span>○</span> AI Verified</li>
               </ul>
             </div>
           </div>
@@ -884,21 +884,21 @@
         <!-- Multi-Doctor Reception Switcher -->
         <div class="bg-slate-900 text-white rounded-2xl p-3.5 mb-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
           <div class="flex items-center gap-2">
-            <span id="loggedInDoctorBadge" class="text-xs sm:text-sm font-extrabold text-emerald-300">ÃƒÂ°Ã…Â¸Ã‚Â©Ã‚Âº Doctor Dashboard</span>
+            <span id="loggedInDoctorBadge" class="text-xs sm:text-sm font-extrabold text-emerald-300">🩺 Doctor Dashboard</span>
           </div>
           <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
-            <span id="sumCashCollected" class="text-emerald-300">ÃƒÂ°Ã…Â¸Ã¢â‚¬â„¢Ã‚Âµ Cash: ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¹0</span>
-            <span id="sumUpiCollected" class="text-blue-300">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â² UPI: ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¹0</span>
-            <span id="sumTotalRevenue" class="text-amber-300">ÃƒÂ°Ã…Â¸Ã¢â‚¬â„¢Ã‚Â° Total: ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¹0</span>
-            <span id="sumFreeCount" class="text-slate-300">ÃƒÂ°Ã…Â¸Ã¢â‚¬Â Ã¢â‚¬Å“ Free: 0</span>
-            <span id="sumAvgRating" class="text-yellow-300">ÃƒÂ¢Ã‚Â­Ã‚Â Rating: --</span>
+            <span id="sumCashCollected" class="text-emerald-300">💵 Cash: ₹0</span>
+            <span id="sumUpiCollected" class="text-blue-300">📲 UPI: ₹0</span>
+            <span id="sumTotalRevenue" class="text-amber-300">💰 Total: ₹0</span>
+            <span id="sumFreeCount" class="text-slate-300">🆓 Free: 0</span>
+            <span id="sumAvgRating" class="text-yellow-300">⭐ Rating: --</span>
             <button id="btnShareWhatsAppHisab" type="button"
               class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] px-2.5 py-1.5 rounded-lg transition">
-              ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â² Share Summary on WhatsApp
+              📲 Share Summary on WhatsApp
             </button>
             <button id="btnExportCsvReport" type="button"
               class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11px] px-2.5 py-1.5 rounded-lg transition">
-              ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â¥ Export CSV
+              📥 Export CSV
             </button>
           </div>
         </div>
@@ -910,7 +910,7 @@
                 Doctor Arrival &amp; OPD Status
               </span>
               <span id="opdStatusBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
-                ÃƒÂ¢Ã‚ÂÃ‚Â³ Doctor Not Arrived Yet
+                ⏳ Doctor Not Arrived Yet
               </span>
             </div>
             <p id="opdArrivalTimeText" class="hidden text-xs font-bold text-emerald-800 mt-1.5"></p>
@@ -925,11 +925,11 @@
             </button>
             <button id="btnPauseOpd" type="button"
               class="hidden w-full sm:w-auto bg-orange-500 hover:bg-orange-600 active:scale-[0.99] disabled:opacity-60 text-white font-bold px-4 py-2.5 rounded-xl shadow-xs transition text-xs sm:text-sm">
-              ÃƒÂ¢Ã‚ÂÃ‚Â¸ÃƒÂ¯Ã‚Â¸Ã‚Â Pause OPD (Short Break)
+              ⏸️ Pause OPD (Short Break)
             </button>
             <button id="btnResumeOpd" type="button"
               class="hidden w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] disabled:opacity-60 text-white font-bold px-4 py-2.5 rounded-xl shadow-xs transition text-xs sm:text-sm">
-              ÃƒÂ¢Ã¢â‚¬â€œÃ‚Â¶ÃƒÂ¯Ã‚Â¸Ã‚Â Resume OPD
+              ▶️ Resume OPD
             </button>
             <button id="btnEndOpd" type="button"
               class="hidden w-full sm:w-auto bg-white hover:bg-rose-50 text-rose-700 border-2 border-rose-300 font-bold px-4 py-2.5 rounded-xl shadow-xs transition text-xs sm:text-sm">
@@ -948,17 +948,17 @@
               <div class="inline-flex bg-slate-100 p-1 rounded-xl gap-1" role="group" aria-labelledby="lblShiftSelectorTitle">
                 <button id="btnDocShiftMorning" type="button" data-shift="morning" aria-pressed="true"
                   class="px-3 py-1.5 rounded-lg bg-white text-blue-700 font-bold text-xs shadow-xs transition">
-                  ÃƒÂ¢Ã‹Å“Ã¢â€šÂ¬ÃƒÂ¯Ã‚Â¸Ã‚Â Morning OPD
+                  ☀️ Morning OPD
                 </button>
                 <button id="btnDocShiftEvening" type="button" data-shift="evening" aria-pressed="false"
                   class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-xs transition">
-                  ÃƒÂ°Ã…Â¸Ã…â€™Ã¢â€žÂ¢ Evening OPD
+                  🌙 Evening OPD
                 </button>
               </div>
             </div>
             <button id="btnResetShiftNew" type="button"
               class="text-xs font-bold px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition shrink-0">
-              ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ¢â‚¬Å¾ Reset Shift / Start New Shift (Token #1)
+              🔄 Reset Shift / Start New Shift (Token #1)
             </button>
           </div>
 
@@ -966,15 +966,15 @@
           <div id="docDashTabBar" class="flex flex-wrap gap-1.5 bg-slate-100 p-1.5 rounded-xl mt-3 mb-1" role="tablist">
             <button id="btnDocTabQueue" type="button" data-doc-tab="queue" role="tab" aria-selected="true"
               class="doc-tab-btn flex-1 min-w-[130px] py-2 px-3 rounded-lg bg-white text-blue-700 font-extrabold text-xs shadow-xs transition">
-              ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã¢â‚¬Â¹ Live Queue
+              📋 Live Queue
             </button>
             <button id="btnDocTabSettings" type="button" data-doc-tab="settings" role="tab" aria-selected="false"
               class="doc-tab-btn flex-1 min-w-[150px] py-2 px-3 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-xs transition">
-              ÃƒÂ¢Ã…Â¡Ã¢â€žÂ¢ÃƒÂ¯Ã‚Â¸Ã‚Â Clinic Settings &amp; Timings
+              ⚙️ Clinic Settings &amp; Timings
             </button>
             <button id="btnDocTabQrReports" type="button" data-doc-tab="qr_reports" role="tab" aria-selected="false"
               class="doc-tab-btn flex-1 min-w-[140px] py-2 px-3 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-xs transition">
-              ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â± QR Code &amp; Reports
+              📱 QR Code &amp; Reports
             </button>
           </div>
 
@@ -982,7 +982,7 @@
           <div class="mt-3">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <h3 id="lblActiveShiftSummaryTitle" class="text-xs font-extrabold uppercase tracking-wider text-slate-700">
-                Shift &amp; Daily Summary ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â ÃƒÂ¢Ã‹Å“Ã¢â€šÂ¬ÃƒÂ¯Ã‚Â¸Ã‚Â Morning OPD
+                Shift &amp; Daily Summary — ☀️ Morning OPD
               </h3>
               <span id="lblFullDaySummaryTitle" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
                 Full-Day Total: 0
@@ -1012,7 +1012,7 @@
             </div>
             <div id="fullDayMetricsBar" class="mt-2.5 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-semibold text-slate-600">
               <span id="lblFullDayTotalsPrefix" class="font-bold text-slate-800">Today's Full-Day Totals:</span>
-              <span id="sumDayBreakdownText">Total: 0 ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Navo: 0 ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Juno: 0 ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Report: 0 ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Skipped: 0</span>
+              <span id="sumDayBreakdownText">Total: 0 • Navo: 0 • Juno: 0 • Report: 0 • Skipped: 0</span>
             </div>
             <div id="archivedShiftsSection" class="hidden mt-2.5 pt-2.5 border-t border-slate-100">
               <p id="lblArchivedShiftsTitle" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
@@ -1028,7 +1028,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
             <div class="flex items-center gap-2">
               <span id="lblQuickWalkinTitle" class="text-xs font-extrabold uppercase tracking-wider text-slate-800">
-                ÃƒÂ¢Ã…Â¡Ã‚Â¡ Quick Walk-in Add
+                ⚡ Quick Walk-in Add
               </span>
               <span id="lblQuickWalkinHint" class="hidden sm:inline text-[11px] text-slate-400">
                 Press Enter or Add
@@ -1037,11 +1037,11 @@
             <div class="flex flex-wrap items-center gap-1.5">
               <button id="btnQuickWalkinReportToggle" type="button" aria-pressed="false" data-active="false"
                 class="text-[11px] font-bold px-2.5 py-1 rounded-lg border border-purple-200 bg-purple-50 text-purple-700 hover:bg-purple-100 transition">
-                ÃƒÂ°Ã…Â¸Ã‚Â©Ã‚Âº Report Check
+                🩺 Report Check
               </button>
               <button id="btnQuickWalkinEmergencyToggle" type="button" aria-pressed="false" data-active="false"
                 class="text-[11px] font-bold px-2.5 py-1 rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition">
-                ÃƒÂ°Ã…Â¸Ã…Â¡Ã‚Â¨ Emergency
+                🚨 Emergency
               </button>
             </div>
           </div>
@@ -1066,11 +1066,11 @@
           </div>
           <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
             <p id="lblStatOnlineVsWalkin" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Online vs Walk-in</p>
-            <p id="statOnlineVsWalkin" class="text-base font-extrabold text-blue-700 mt-1.5">Online: 0 ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Walk-in: 0</p>
+            <p id="statOnlineVsWalkin" class="text-base font-extrabold text-blue-700 mt-1.5">Online: 0 • Walk-in: 0</p>
           </div>
           <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
             <p id="lblStatEstValue" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Est. Consultation Value</p>
-            <p id="statEstValue" class="text-2xl font-black text-emerald-700 mt-1">ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¹0</p>
+            <p id="statEstValue" class="text-2xl font-black text-emerald-700 mt-1">₹0</p>
           </div>
         </div>
 
@@ -1083,7 +1083,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <button id="btnToggleClinicBreak" type="button"
               class="text-xs bg-emerald-50 text-emerald-800 hover:bg-emerald-100 font-bold px-3 py-1.5 rounded-lg border border-emerald-300 transition">
-              ÃƒÂ°Ã…Â¸Ã…Â¸Ã‚Â¢ Clinic Open
+              🟢 Clinic Open
             </button>
             <button id="btnCopyPatientLink" type="button" class="text-xs bg-blue-50 text-blue-700 hover:bg-blue-100 font-bold px-3 py-1.5 rounded-lg border border-blue-200 transition">
               Copy Clinic Patient Link
@@ -1103,11 +1103,11 @@
                   Daily Booking Window
                 </span>
                 <span id="bookingWindowStateBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                  ÃƒÂ¢Ã¢â‚¬â€Ã‚Â Open
+                  ● Open
                 </span>
               </div>
               <p id="docBookingWindowDisplay" class="text-sm font-bold text-slate-900 mt-2">
-                Daily Booking Open: 12:00 AM ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ 11:59 PM
+                Daily Booking Open: 12:00 AM – 11:59 PM
               </p>
               <p id="lblBookingWindowRepeatNote" class="text-[11px] text-slate-500 mt-0.5">
                 Repeats automatically every day until modified.
@@ -1174,7 +1174,7 @@
 
               <button id="btnCallNext" type="button"
                 class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-xl shadow transition text-base">
-                Call Next Patient ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢
+                Call Next Patient →
               </button>
 
               <div class="mt-5 pt-4 border-t border-slate-200">
@@ -1196,7 +1196,7 @@
                       <span class="flex items-center gap-2">
                         <input id="walkinEmergencyCheck" type="checkbox"
                           class="h-4 w-4 rounded border-rose-300 text-rose-600 focus:ring-rose-500" />
-                        <span id="lblWalkinEmergencyToggle" class="text-xs font-bold text-rose-700">ÃƒÂ°Ã…Â¸Ã…Â¡Ã‚Â¨ Emergency Case</span>
+                        <span id="lblWalkinEmergencyToggle" class="text-xs font-bold text-rose-700">🚨 Emergency Case</span>
                       </span>
                       <span id="lblWalkinEmergencyPriorityHint" class="text-[11px] font-semibold text-rose-600">Priority: Next in Cabin</span>
                     </label>
@@ -1205,9 +1205,9 @@
                       <span class="flex items-center gap-2">
                         <input id="walkinReportCheck" type="checkbox"
                           class="h-4 w-4 rounded border-purple-300 text-purple-600 focus:ring-purple-500" />
-                        <span id="lblWalkinReportToggle" class="text-xs font-bold text-purple-800">ÃƒÂ°Ã…Â¸Ã‚Â©Ã‚Âº Report Check</span>
+                        <span id="lblWalkinReportToggle" class="text-xs font-bold text-purple-800">🩺 Report Check</span>
                       </span>
-                      <span id="lblWalkinReportFastHint" class="text-[11px] font-semibold text-teal-700">ÃƒÂ¢Ã…Â¡Ã‚Â¡ ~2m</span>
+                      <span id="lblWalkinReportFastHint" class="text-[11px] font-semibold text-teal-700">⚡ ~2m</span>
                     </label>
                   </div>
                   <p id="walkinError" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1.5"></p>
@@ -1237,7 +1237,7 @@
               <div class="flex flex-wrap items-center gap-2">
                 <button id="btnUndoLastAction" type="button" disabled
                   class="hidden text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 disabled:opacity-50 transition">
-                  ÃƒÂ¢Ã¢â‚¬Â Ã‚Â©ÃƒÂ¯Ã‚Â¸Ã‚Â Undo Last Action
+                  ↩️ Undo Last Action
                 </button>
                 <div class="flex gap-1 text-[11px] font-semibold bg-slate-100 p-1 rounded-lg">
                   <button id="btnFilterAll" type="button" data-filter="all" class="filter-btn px-2.5 py-1 rounded-md bg-white text-slate-800 shadow-sm">All</button>
@@ -1258,7 +1258,7 @@
                     Skipped / Late Arrivals
                   </h4>
                   <p id="lblSkippedSectionDesc" class="text-[11px] text-slate-500">
-                    Missed turn or 15-min No-Show ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â click Re-insert to restore directly into active queue.
+                    Missed turn or 15-min No-Show — click Re-insert to restore directly into active queue.
                   </p>
                 </div>
                 <span id="skippedCountBadge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 shrink-0">
@@ -1296,24 +1296,24 @@
         <div class="flex items-center gap-2">
           <button id="btnPrintPosterNow" type="button"
             class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2 rounded-xl shadow-xs transition">
-            ÃƒÂ°Ã…Â¸Ã¢â‚¬â€œÃ‚Â¨ÃƒÂ¯Ã‚Â¸Ã‚Â Print / Save as PDF
+            🖨️ Print / Save as PDF
           </button>
           <button id="btnCloseQrPoster" type="button"
             class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-3 py-2 rounded-xl transition">
-            ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¢ Close
+            ✕ Close
           </button>
         </div>
       </div>
 
       <div class="border-4 border-blue-600 rounded-2xl p-6 bg-gradient-to-b from-blue-50/60 to-white">
-        <p class="text-xs font-extrabold uppercase tracking-widest text-blue-700">AarogyaQ ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Smart Clinic Queue</p>
+        <p class="text-xs font-extrabold uppercase tracking-widest text-blue-700">AarogyaQ • Smart Clinic Queue</p>
         <h2 id="posterClinicName" class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">Clinic Name</h2>
         <p id="posterDoctorName" class="text-base font-bold text-emerald-700 mt-1">Doctor Name</p>
 
         <div class="mt-4 bg-white border border-slate-200 rounded-xl p-3 text-xs text-slate-700 space-y-1">
           <p id="lblPosterOpdTimings" class="font-extrabold text-slate-900 uppercase tracking-wider text-[11px]">OPD Timings</p>
-          <p id="posterMorningTiming" class="font-semibold">ÃƒÂ¢Ã‹Å“Ã¢â€šÂ¬ÃƒÂ¯Ã‚Â¸Ã‚Â Morning: --</p>
-          <p id="posterEveningTiming" class="font-semibold">ÃƒÂ°Ã…Â¸Ã…â€™Ã¢â€žÂ¢ Evening: --</p>
+          <p id="posterMorningTiming" class="font-semibold">☀️ Morning: --</p>
+          <p id="posterEveningTiming" class="font-semibold">🌙 Evening: --</p>
         </div>
 
         <div class="my-5 inline-block p-3 bg-white border-2 border-slate-300 rounded-2xl shadow-sm">
@@ -1321,9 +1321,9 @@
         </div>
 
         <div class="space-y-1.5 text-slate-800 bg-blue-50 border border-blue-200 rounded-xl p-3">
-          <p class="text-sm font-black text-blue-900">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â± Scan QR Code to Book Your Token</p>
-          <p class="text-xs font-bold text-slate-700">ÃƒÂ Ã‚Â¤Ã¢â‚¬Â¦ÃƒÂ Ã‚Â¤Ã‚ÂªÃƒÂ Ã‚Â¤Ã‚Â¨ÃƒÂ Ã‚Â¤Ã‚Â¾ ÃƒÂ Ã‚Â¤Ã…Â¸ÃƒÂ Ã‚Â¥Ã¢â‚¬Â¹ÃƒÂ Ã‚Â¤Ã¢â‚¬Â¢ÃƒÂ Ã‚Â¤Ã‚Â¨ ÃƒÂ Ã‚Â¤Ã‚Â¬ÃƒÂ Ã‚Â¥Ã‚ÂÃƒÂ Ã‚Â¤Ã¢â‚¬Â¢ ÃƒÂ Ã‚Â¤Ã¢â‚¬Â¢ÃƒÂ Ã‚Â¤Ã‚Â°ÃƒÂ Ã‚Â¤Ã‚Â¨ÃƒÂ Ã‚Â¥Ã¢â‚¬Â¡ ÃƒÂ Ã‚Â¤Ã¢â‚¬Â¢ÃƒÂ Ã‚Â¥Ã¢â‚¬Â¡ ÃƒÂ Ã‚Â¤Ã‚Â²ÃƒÂ Ã‚Â¤Ã‚Â¿ÃƒÂ Ã‚Â¤Ã‚Â QR ÃƒÂ Ã‚Â¤Ã¢â‚¬Â¢ÃƒÂ Ã‚Â¥Ã¢â‚¬Â¹ÃƒÂ Ã‚Â¤Ã‚Â¡ ÃƒÂ Ã‚Â¤Ã‚Â¸ÃƒÂ Ã‚Â¥Ã‚ÂÃƒÂ Ã‚Â¤Ã¢â‚¬Â¢ÃƒÂ Ã‚Â¥Ã‹â€ ÃƒÂ Ã‚Â¤Ã‚Â¨ ÃƒÂ Ã‚Â¤Ã¢â‚¬Â¢ÃƒÂ Ã‚Â¤Ã‚Â°ÃƒÂ Ã‚Â¥Ã¢â‚¬Â¡ÃƒÂ Ã‚Â¤Ã¢â‚¬Å¡</p>
-          <p class="text-xs font-bold text-slate-700">ÃƒÂ Ã‚ÂªÃ‚Â¤ÃƒÂ Ã‚ÂªÃ‚Â®ÃƒÂ Ã‚ÂªÃ‚Â¾ÃƒÂ Ã‚ÂªÃ‚Â°ÃƒÂ Ã‚Â«Ã¢â‚¬Â¹ ÃƒÂ Ã‚ÂªÃ…Â¸ÃƒÂ Ã‚Â«Ã¢â‚¬Â¹ÃƒÂ Ã‚ÂªÃ¢â‚¬Â¢ÃƒÂ Ã‚ÂªÃ‚Â¨ ÃƒÂ Ã‚ÂªÃ‚Â¬ÃƒÂ Ã‚Â«Ã‚ÂÃƒÂ Ã‚ÂªÃ¢â‚¬Â¢ ÃƒÂ Ã‚ÂªÃ¢â‚¬Â¢ÃƒÂ Ã‚ÂªÃ‚Â°ÃƒÂ Ã‚ÂªÃ‚ÂµÃƒÂ Ã‚ÂªÃ‚Â¾ ÃƒÂ Ã‚ÂªÃ‚Â®ÃƒÂ Ã‚ÂªÃ‚Â¾ÃƒÂ Ã‚ÂªÃ…Â¸ÃƒÂ Ã‚Â«Ã¢â‚¬Â¡ QR ÃƒÂ Ã‚ÂªÃ¢â‚¬Â¢ÃƒÂ Ã‚Â«Ã¢â‚¬Â¹ÃƒÂ Ã‚ÂªÃ‚Â¡ ÃƒÂ Ã‚ÂªÃ‚Â¸ÃƒÂ Ã‚Â«Ã‚ÂÃƒÂ Ã‚ÂªÃ¢â‚¬Â¢ÃƒÂ Ã‚Â«Ã¢â‚¬Â¡ÃƒÂ Ã‚ÂªÃ‚Â¨ ÃƒÂ Ã‚ÂªÃ¢â‚¬Â¢ÃƒÂ Ã‚ÂªÃ‚Â°ÃƒÂ Ã‚Â«Ã¢â‚¬Â¹</p>
+          <p class="text-sm font-black text-blue-900">📱 Scan QR Code to Book Your Token</p>
+          <p class="text-xs font-bold text-slate-700">अपना टोकन बुक करने के लिए QR कोड स्कैन करें</p>
+          <p class="text-xs font-bold text-slate-700">તમારો ટોકન બુક કરવા માટે QR કોડ સ્કેન કરો</p>
         </div>
       </div>
     </div>
@@ -1334,10 +1334,10 @@
   <aside id="docSettingsDrawer"
     class="fixed inset-y-0 left-0 z-50 w-80 sm:w-96 max-w-[90vw] bg-white shadow-2xl border-r border-slate-200 transform -translate-x-full transition-transform duration-200 ease-out flex flex-col">
     <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 bg-slate-900 text-white">
-      <h2 id="lblDocSettingsDrawerTitle" class="text-base font-extrabold">Ã¢Å¡â„¢Ã¯Â¸Â Clinic Settings</h2>
+      <h2 id="lblDocSettingsDrawerTitle" class="text-base font-extrabold">⚙️ Clinic Settings</h2>
       <button id="btnCloseDocSettingsDrawer" type="button"
         class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-sm font-bold transition">
-        Ã¢Å“â€¢
+        ✕
       </button>
     </div>
     <div class="p-5 space-y-5 overflow-y-auto flex-1 text-xs">
@@ -1345,7 +1345,7 @@
       <!-- Avg. Time Per Patient -->
       <div class="space-y-1.5">
         <label id="lblDocAvgTimeSetting" for="docAvgTimeSelect" class="block font-bold text-slate-700">
-          Ã¢ÂÂ±Ã¯Â¸Â Avg. Time Per Patient:
+          ⏱️ Avg. Time Per Patient:
         </label>
         <select id="docAvgTimeSelect"
           class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-bold text-slate-800 focus:outline-none focus:border-blue-500">
@@ -1361,7 +1361,7 @@
         <label for="docHousefullToggle"
           class="flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border border-rose-200 bg-rose-50/70 cursor-pointer hover:bg-rose-50 transition select-none">
           <span id="lblDocHousefullToggle" class="font-extrabold text-rose-700">
-            Ã°Å¸â€ºâ€˜ Stop Today's Booking (Housefull)
+            🛑 Stop Today's Booking (Housefull)
           </span>
           <input id="docHousefullToggle" type="checkbox"
             class="h-4 w-4 rounded border-rose-300 text-rose-600 focus:ring-rose-500" />
@@ -1370,7 +1370,7 @@
 
       <!-- Weekly Off Days -->
       <div class="space-y-2 pt-2 border-t border-slate-200">
-        <span id="lblWeeklyOffDays" class="block font-bold text-slate-700">Ã°Å¸â€œâ€¦ Weekly Off Days:</span>
+        <span id="lblWeeklyOffDays" class="block font-bold text-slate-700">📅 Weekly Off Days:</span>
         <div id="weeklyOffDaysBox" class="flex flex-wrap items-center gap-1.5">
           <label class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 cursor-pointer"><input type="checkbox" class="weekly-off-cb" value="1" /> <span data-day="1">Mon</span></label>
           <label class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 cursor-pointer"><input type="checkbox" class="weekly-off-cb" value="2" /> <span data-day="2">Tue</span></label>
@@ -1384,7 +1384,7 @@
 
       <!-- 6-Digit Security PIN -->
       <div class="space-y-1.5 pt-2 border-t border-slate-200">
-        <label id="lblChangeDocPin" for="docPinInput" class="block font-bold text-slate-700">Ã°Å¸â€Â 6-Digit Security PIN:</label>
+        <label id="lblChangeDocPin" for="docPinInput" class="block font-bold text-slate-700">🔐 6-Digit Security PIN:</label>
         <div class="flex items-center gap-2">
           <input id="docPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="123456"
             class="flex-1 px-3 py-2 rounded-xl border border-slate-300 font-bold tracking-widest focus:outline-none focus:border-blue-500" />
@@ -1397,19 +1397,19 @@
 
       <!-- Consultation Fees & Google Review URL -->
       <div class="space-y-2.5 pt-2 border-t border-slate-200">
-        <p class="font-extrabold text-slate-800">Ã°Å¸â€™Â° Consultation Fees &amp; Review Link</p>
+        <p class="font-extrabold text-slate-800">💰 Consultation Fees &amp; Review Link</p>
         <div class="grid grid-cols-3 gap-2">
-          <label class="block font-bold text-slate-700"><span id="lblDocFeeNavo">Navo (Ã¢â€šÂ¹)</span>
+          <label class="block font-bold text-slate-700"><span id="lblDocFeeNavo">Navo (₹)</span>
             <input id="docFeeNavo" type="number" min="0" value="500" class="w-full mt-1 px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold" />
           </label>
-          <label class="block font-bold text-slate-700"><span id="lblDocFeeJuno">Juno (Ã¢â€šÂ¹)</span>
+          <label class="block font-bold text-slate-700"><span id="lblDocFeeJuno">Juno (₹)</span>
             <input id="docFeeJuno" type="number" min="0" value="200" class="w-full mt-1 px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold" />
           </label>
-          <label class="block font-bold text-slate-700"><span id="lblDocFeeReport">Report (Ã¢â€šÂ¹)</span>
+          <label class="block font-bold text-slate-700"><span id="lblDocFeeReport">Report (₹)</span>
             <input id="docFeeReport" type="number" min="0" value="0" class="w-full mt-1 px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold" />
           </label>
         </div>
-        <label class="block font-bold text-slate-700"><span id="lblDocGoogleReview">Ã¢Â­Â Google Review URL</span>
+        <label class="block font-bold text-slate-700"><span id="lblDocGoogleReview">⭐ Google Review URL</span>
           <input id="docGoogleReviewUrl" type="url" placeholder="https://g.page/r/..." class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300" />
         </label>
         <button id="btnSaveDocFees" type="button"
@@ -1420,7 +1420,7 @@
 
       <!-- Clinic Reception QR (Inside Drawer) -->
       <div class="space-y-2.5 pt-3 border-t border-slate-200 text-center">
-        <h3 id="lblReceptionQrTitle" class="text-sm font-extrabold text-slate-900">ðŸ“± Clinic Reception QR</h3>
+        <h3 id="lblReceptionQrTitle" class="text-sm font-extrabold text-slate-900">📱 Clinic Reception QR</h3>
         <p id="lblReceptionQrDesc" class="text-[11px] text-slate-500">
           Patients can scan this QR code at reception to open your clinic booking page directly.
         </p>
@@ -1434,7 +1434,7 @@
         </button>
         <button id="btnPrintClinicQrPoster" type="button"
           class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-2 rounded-xl text-xs transition">
-          ðŸ–¨ï¸ Print Clinic QR Poster
+          🖨️ Print Clinic QR Poster
         </button>
       </div>
     </div>
