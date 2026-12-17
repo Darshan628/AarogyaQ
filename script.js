@@ -1632,9 +1632,13 @@ function getDoctorActiveShift(doctorData = activeDoctorData) {
   return normalizeShiftKey(doctorData && doctorData.active_shift);
 }
 
-function getShiftFilteredTokens(tokens = cachedTokens, shift = getDoctorActiveShift()) {
+function getShiftFilteredTokens(tokens = cachedTokens, shift = getDoctorActiveShift(), doctorId = activeDoctorId) {
   const target = normalizeShiftKey(shift);
-  return (Array.isArray(tokens) ? tokens : []).filter((tok) => normalizeShiftKey(tok.shift) === target);
+  return (Array.isArray(tokens) ? tokens : []).filter(
+    (tok) =>
+      normalizeShiftKey(tok.shift) === target &&
+      (!doctorId || String(tok.doctor_id) === String(doctorId))
+  );
 }
 
 function computeTokenSummaryMetrics(tokens) {
@@ -3338,6 +3342,7 @@ function createFirebaseStore() {
           });
           const items = snapshot.docs
             .map((d) => ({ id: d.id, ...d.data() }))
+            .filter((t) => String(t.doctor_id) === String(doctorId))
             .sort((a, b) => (a.token_number || 0) - (b.token_number || 0));
           onTokens(items);
         },
@@ -3350,9 +3355,11 @@ function createFirebaseStore() {
       };
     },
     async issueToken({ doctorId, name, phone, type, caseType = null, shift = null }) {
-      const doctorRef = doc(doctorsCol, doctorId);
+      if (!doctorId) throw new Error("Missing doctorId for token booking.");
+      const safeDoctorId = String(doctorId);
+      const doctorRef = doc(doctorsCol, safeDoctorId);
       const isOnline = type === "qr_online";
-      const preSnap = isOnline ? await getDocs(query(tokensCol, where("doctor_id", "==", doctorId))) : null;
+      const preSnap = await getDocs(query(tokensCol, where("doctor_id", "==", safeDoctorId)));
 
       return runTransaction(db, async (transaction) => {
         const dSnap = await transaction.get(doctorRef);
@@ -3360,20 +3367,18 @@ function createFirebaseStore() {
           throw new Error(t("errStoreDocNoLongerExists"));
         }
 
-        const tSnaps = preSnap
-          ? await Promise.all(preSnap.docs.map((d) => transaction.get(d.ref)))
-          : [];
+        const tSnaps = await Promise.all(preSnap.docs.map((d) => transaction.get(d.ref)));
 
         const data = dSnap.data();
         const tokenShift = normalizeShiftKey(shift || data.active_shift);
         const todayIso = getLocalTodayIso();
+        const existingTokens = tSnaps.filter((s) => s.exists()).map((s) => ({ id: s.id, ...s.data() }));
 
         if (isOnline) {
           const winStatus = getBookingWindowStatus(data);
           if (!winStatus.allowed) {
             throw new Error(formatBookingWindowClosedText(winStatus));
           }
-          const existingTokens = tSnaps.filter((s) => s.exists()).map((s) => ({ id: s.id, ...s.data() }));
           const existingDup = findDuplicateActiveOnlineToken({
             tokens: existingTokens,
             doctorId,
@@ -3387,7 +3392,10 @@ function createFirebaseStore() {
           }
         }
 
-        const nextNum = (data.last_token || 0) + 1;
+        const maxShiftToken = existingTokens
+          .filter((t) => normalizeShiftKey(t.shift) === tokenShift && (!t.booking_date || t.booking_date === todayIso))
+          .reduce((m, t) => Math.max(m, Number(t.token_number) || 0), 0);
+        const nextNum = Math.max(Number(data.last_token) || 0, maxShiftToken) + 1;
         const sessionId = data.session_id || generateSessionId();
 
         const { caseTypeKey, caseTypeLabel, isReportCheck, consultationFee } = resolveIssueCaseMeta(data, caseType);
@@ -3631,32 +3639,39 @@ function createFirebaseStore() {
 
         const data = dSnap.data();
         const curr = data.current_serving || 0;
-        const last = data.last_token || 0;
-        if (curr >= last) return { ok: false };
-
         const activeShift = normalizeShiftKey(data.active_shift);
         const existingList = tSnaps
           .filter((s) => s.exists())
           .map((s) => ({ ref: s.ref, data: s.data() }))
           .sort((a, b) => (a.data.token_number || 0) - (b.data.token_number || 0));
 
-        const prevEntry = curr > 0
-          ? existingList.find((item) => item.data.token_number === curr) || null
-          : null;
-
         const nextEntry = existingList.find(
           (item) =>
             normalizeShiftKey(item.data.shift) === activeShift &&
-            (item.data.token_number || 0) > curr &&
-            item.data.status !== "skipped"
+            item.data.status !== "skipped" &&
+            item.data.status !== "done" &&
+            item.data.status !== "in_cabin" &&
+            (item.data.token_number || 0) > curr
+        ) || existingList.find(
+          (item) =>
+            normalizeShiftKey(item.data.shift) === activeShift &&
+            item.data.status !== "skipped" &&
+            item.data.status !== "done" &&
+            item.data.status !== "in_cabin"
         ) || null;
 
         if (!nextEntry) return { ok: false };
         const nextNum = nextEntry.data.token_number;
 
-        if (prevEntry && prevEntry.data.status !== "skipped") {
-          transaction.update(prevEntry.ref, { status: "done" });
-        }
+        // Ensure only ONE patient can be in_cabin at a time
+        existingList.forEach((item) => {
+          if (
+            normalizeShiftKey(item.data.shift) === activeShift &&
+            item.data.status === "in_cabin"
+          ) {
+            transaction.update(item.ref, { status: "done" });
+          }
+        });
         transaction.update(nextEntry.ref, { status: "in_cabin" });
         transaction.update(doctorRef, {
           current_serving: nextNum,
@@ -5788,20 +5803,24 @@ function renderReceptionHeader() {
     }
   }
 
-  const curr = queueState.current_serving;
-  const last = queueState.last_token;
-  const waitingCount = countWaitingTokens();
-  const nextToken = getNextWaitingToken();
-
-  // Daily Clinic Stats Bar (active shift)
+  // Daily Clinic Stats Bar & Cabin Control derived directly from live Firestore shiftTokens
   const activeShift = getDoctorActiveShift();
   const shiftTokens = getShiftFilteredTokens(cachedTokens, activeShift);
+  const inCabinToken = shiftTokens.find((t) => getTokenStatus(t) === "in_cabin") || null;
+  const waitingTokens = shiftTokens.filter((t) => getTokenStatus(t) === "waiting");
+  const maxShiftTokenNum = shiftTokens.reduce((m, t) => Math.max(m, Number(t.token_number) || 0), 0);
+
+  const curr = inCabinToken ? (Number(inCabinToken.token_number) || 0) : (queueState.current_serving || 0);
+  const last = tokensLoaded ? maxShiftTokenNum : (queueState.last_token || 0);
+  const waitingCount = tokensLoaded ? waitingTokens.length : countWaitingTokens();
+  const nextToken = tokensLoaded ? (waitingTokens[0] || null) : getNextWaitingToken();
+
   const onlineCount = shiftTokens.filter((t) => t.type === "qr_online").length;
   const walkInCount = shiftTokens.filter((t) => t.type !== "qr_online").length;
   const estValue = tokensLoaded
     ? shiftTokens.reduce((sum, t) => sum + (typeof t.consultation_fee === "number" ? t.consultation_fee : fees), 0)
     : last * fees;
-  const totalForShift = tokensLoaded && shiftTokens.length !== cachedTokens.length ? shiftTokens.length : last;
+  const totalForShift = tokensLoaded ? shiftTokens.length : last;
   document.getElementById("statTotalPatients").textContent = String(totalForShift);
   document.getElementById("statOnlineVsWalkin").textContent = `${t("statOnlineShort")}: ${onlineCount} • ${t("statWalkinShort")}: ${walkInCount}`;
   document.getElementById("statEstValue").textContent = `₹${estValue}`;
@@ -5810,9 +5829,9 @@ function renderReceptionHeader() {
   document.getElementById("rLastToken").textContent = `#${last}`;
   document.getElementById("rWaitingCount").textContent = String(waitingCount);
 
-  const currentPatient = cachedTokens.find((t) => t.token_number === curr && curr > 0);
+  const currentPatient = inCabinToken || shiftTokens.find((t) => t.token_number === curr && curr > 0) || null;
   document.getElementById("rCurrentPatientName").textContent = currentPatient
-    ? `${currentPatient.patient_name} (${currentPatient.is_emergency ? t("emergencyBadge") : currentPatient.type === "qr_online" ? t("typeOnline") : t("typeWalkin")})`
+    ? `${currentPatient.patient_name || t("patientFallback")} (${currentPatient.is_emergency ? t("emergencyBadge") : currentPatient.type === "qr_online" ? t("typeOnline") : t("typeWalkin")})`
     : curr > 0
       ? t("patientInsideFallback")
       : t("noActiveConsultation");
@@ -5865,7 +5884,7 @@ function appendTokenBadges(nameRow, tok, isUpcomingThird = false) {
 
 function buildTokenLeftInfo(tok, statusBadgeNode = null, isUpcomingThird = false) {
   const left = document.createElement("div");
-  left.className = "flex items-center gap-3 min-w-0";
+  left.className = "flex items-center gap-3 min-w-[200px] flex-1";
 
   const num = document.createElement("span");
   num.className = tok.is_emergency
@@ -6029,12 +6048,12 @@ function renderTokenList() {
     }
 
     const reportBorderAccent = isReportCheck && status !== "done" ? " border-l-4 border-l-purple-500" : "";
-    row.className = `flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 p-3 rounded-xl border ${rowBg}${reportBorderAccent}`;
+    row.className = `flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border ${rowBg}${reportBorderAccent}`;
 
     const left = buildTokenLeftInfo(tok, null, isUpcomingThird);
 
     const right = document.createElement("div");
-    right.className = "flex flex-wrap items-center justify-end gap-1.5 shrink-0";
+    right.className = "flex flex-wrap items-center justify-end gap-1.5";
 
     // Arrived / Checked-In toggle button for online-booked waiting patients
     if (status === "waiting" && tok.type === "qr_online") {
