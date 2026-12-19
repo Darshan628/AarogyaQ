@@ -6311,15 +6311,23 @@ async function handleBookToken(e) {
   }
 
   try {
-    const issueRes = await store.issueToken({
-      doctorId: selectedDoctorId,
-      name,
-      phone,
-      type: "qr_online",
-      caseType: chosenCaseType,
-      shift: chosenShift,
-      isEmergency: isEmergencyBooking
-    });
+    const issueRes = isEmergencyBooking
+      ? await store.insertEmergency({
+          doctorId: selectedDoctorId,
+          name,
+          phone,
+          caseType: chosenCaseType,
+          shift: chosenShift
+        })
+      : await store.issueToken({
+          doctorId: selectedDoctorId,
+          name,
+          phone,
+          type: "qr_online",
+          caseType: chosenCaseType,
+          shift: chosenShift,
+          isEmergency: false
+        });
 
     if (issueRes && issueRes.duplicate === true && issueRes.existingToken) {
       const existing = issueRes.existingToken;
