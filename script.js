@@ -4891,30 +4891,11 @@ function renderDoctorsDirectory() {
     timingsEl.className = "text-xs text-slate-600 mt-1.5";
     timingsEl.textContent = `${t("timingsLabel")}: ${d.timings || t("standardOpdHours")}`;
 
-    const phoneRow = document.createElement("div");
-    phoneRow.className = "flex flex-wrap items-center gap-2 mt-2 text-xs";
-    const docPhone = (d.phone || d.mobile || "").toString().trim();
-    const callLabel = currentLang === "gu" ? "કૉલ કરો" : currentLang === "hi" ? "कॉल करें" : "Call";
-    const naLabel = currentLang === "gu" ? "ઉપલબ્ધ નથી" : currentLang === "hi" ? "उपलब्ध नहीं" : "Not available";
-    const phoneText = document.createElement("span");
-    phoneText.className = "font-semibold text-slate-700";
-    phoneText.textContent = `📞 ${docPhone || naLabel}`;
-    phoneRow.appendChild(phoneText);
-    if (docPhone) {
-      const callLink = document.createElement("a");
-      callLink.href = `tel:${docPhone.replace(/\s+/g, "")}`;
-      callLink.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold text-[11px] transition";
-      callLink.textContent = `📞 ${callLabel}`;
-      callLink.addEventListener("click", (ev) => ev.stopPropagation());
-      phoneRow.appendChild(callLink);
-    }
-
     top.appendChild(badgesRow);
     top.appendChild(profileRow);
     top.appendChild(clinicEl);
     top.appendChild(addrEl);
     top.appendChild(timingsEl);
-    top.appendChild(phoneRow);
 
     // Metrics grid: Fees, Avg Time, Serving Now
     const metrics = document.createElement("div");
@@ -5248,25 +5229,6 @@ function renderPatientDoctorHeader() {
   document.getElementById("pDocNameDegree").textContent = `${d.name || t("doctorFallback")} (${d.degree || ""}${d.specialty ? ` • ${tSpecialty(d.specialty)}` : ""})`;
   document.getElementById("pDocAddress").textContent = `${t("addressLabel")}: ${d.address || ""}`;
   document.getElementById("pDocTimingsFees").textContent = `${t("timingsLabel")}: ${d.timings || ""} • ${feesSummary}`;
-
-  const pPhoneRow = document.getElementById("pDocPhoneRow");
-  if (pPhoneRow) {
-    pPhoneRow.innerHTML = "";
-    const docPhone = (d.phone || d.mobile || "").toString().trim();
-    const callLabel = currentLang === "gu" ? "કૉલ કરો" : currentLang === "hi" ? "कॉल करें" : "Call";
-    const naLabel = currentLang === "gu" ? "ઉપલબ્ધ નથી" : currentLang === "hi" ? "उपलब्ध नहीं" : "Not available";
-    const phoneSpan = document.createElement("span");
-    phoneSpan.className = "font-semibold text-slate-700";
-    phoneSpan.textContent = `📞 ${docPhone || naLabel}`;
-    pPhoneRow.appendChild(phoneSpan);
-    if (docPhone) {
-      const callLink = document.createElement("a");
-      callLink.href = `tel:${docPhone.replace(/\s+/g, "")}`;
-      callLink.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold text-[11px] transition";
-      callLink.textContent = `📞 ${callLabel}`;
-      pPhoneRow.appendChild(callLink);
-    }
-  }
 
   document.getElementById("pCurrentServing").textContent = `#${queueState.current_serving}`;
   document.getElementById("pLastToken").textContent = `#${queueState.last_token}`;
