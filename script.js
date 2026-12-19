@@ -268,6 +268,8 @@ const APP_I18N = {
     noActiveConsultation: "No active consultation yet",
     completePatientBtn: "✓ Complete Patient",
     markDoneBtn: "✓ Done",
+    deleteProfileBtn: "🗑️ Delete Profile",
+    deleteProfileConfirm: "Are you sure you want to permanently delete your doctor profile? This action cannot be undone.",
     callNextPrefix: "Call Next Patient",
     noPatientsWaitingBtn: "No Patients Waiting",
     walkinCounterTitle: "Walk-In & Emergency Counter",
@@ -4323,6 +4325,10 @@ function applyAllTranslations() {
   setText("lblShiftSelectorTitle", t("opdShiftPrefix"));
   setText("btnDocShiftMorning", t("shiftMorningName"));
   setText("btnDocShiftEvening", t("shiftEveningName"));
+  setText(
+    "btnDeleteDoctorProfile",
+    currentLang === "gu" ? "🗑️ પ્રોફાઇલ ડિલીટ કરો" : currentLang === "hi" ? "🗑️ प्रोफ़ाइल हटाएं" : t("deleteProfileBtn")
+  );
   setText("btnResetShiftNew", t("btnResetShiftNew"));
   setText("btnTabPatientVerify", t("tabPatientVerify"));
   setText("btnTabPatientLookup", t("tabPatientLookup"));
@@ -5625,6 +5631,10 @@ function renderShiftSummaryCard() {
     if (typeof btnEvening.setAttribute === "function") btnEvening.setAttribute("aria-pressed", String(activeShift === "evening"));
   }
 
+  setText(
+    "btnDeleteDoctorProfile",
+    currentLang === "gu" ? "🗑️ પ્રોફાઇલ ડિલીટ કરો" : currentLang === "hi" ? "🗑️ प्रोफ़ाइल हटाएं" : t("deleteProfileBtn")
+  );
   setText("btnResetShiftNew", t("btnResetShiftNew"));
   setText("btnTabPatientVerify", t("tabPatientVerify"));
   setText("btnTabPatientLookup", t("tabPatientLookup"));
@@ -7129,6 +7139,37 @@ async function handleToggleClinicBreak() {
   }
 }
 
+async function deleteDoctorProfile() {
+  if (!activeDoctorId) return;
+  const confirmMsg =
+    currentLang === "gu"
+      ? "શું તમે ખરેખર તમારી ડૉક્ટર પ્રોફાઇલ કાયમ માટે ડિલીટ કરવા માંગો છો? આ ક્રિયા પાછી ખેંચી શકાશે નહીં."
+      : currentLang === "hi"
+        ? "क्या आप वाकई अपनी डॉक्टर प्रोफ़ाइल स्थायी रूप से हटाना चाहते हैं? यह क्रिया पूर्ववत नहीं की जा सकती।"
+        : t("deleteProfileConfirm");
+  if (!window.confirm(confirmMsg)) return;
+
+  const targetId = activeDoctorId;
+  try {
+    if (isFirebaseConfigured) {
+      const { doc: fsDoc, deleteDoc: fsDeleteDoc, getFirestore: fsGetFirestore } = await import(
+        "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js"
+      );
+      const db = fsGetFirestore();
+      await fsDeleteDoc(fsDoc(db, "doctors", targetId));
+    }
+    if (typeof closeDocSettingsDrawer === "function") closeDocSettingsDrawer();
+    logoutDoctor();
+    showToast(
+      currentLang === "gu" ? "પ્રોફાઇલ ડિલીટ થઈ ગઈ." : currentLang === "hi" ? "प्रोफ़ाइल हटा दी गई।" : "Profile deleted.",
+      "success"
+    );
+  } catch (err) {
+    console.error("[AarogyaQ] Delete profile failed:", err);
+    showToast(err.message || "Failed to delete profile", "error");
+  }
+}
+
 async function completeCurrentPatient(tokenId = null) {
   if (!activeDoctorId) return;
   const activeShift = getDoctorActiveShift();
@@ -7460,6 +7501,7 @@ function bindEvents() {
   document.getElementById("btnResetDemo").addEventListener("click", resetDemo);
   document.getElementById("btnCallNext").addEventListener("click", callNextPatient);
   document.getElementById("btnCompleteCurrentPatient")?.addEventListener("click", () => completeCurrentPatient());
+  document.getElementById("btnDeleteDoctorProfile")?.addEventListener("click", deleteDoctorProfile);
   document.getElementById("quickWalkinForm").addEventListener("submit", handleTopQuickWalkinSubmit);
   document.getElementById("btnQuickWalkinEmergencyToggle").addEventListener("click", () => {
     quickWalkinEmergencyOn = !quickWalkinEmergencyOn;
