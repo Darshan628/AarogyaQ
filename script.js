@@ -40,6 +40,7 @@ const DOCTOR_ID_STORAGE_KEY = "aq_doctor_id";
 const PATIENT_STORAGE_KEY = "aq_patient";
 const ACTIVE_TICKET_STORAGE_KEY = "aq_active_ticket";
 const LANG_STORAGE_KEY = "aq_lang";
+let currentLang = localStorage.getItem(LANG_STORAGE_KEY) || "en";
 const DEMO_STATE_KEY = "aarogyaq_multidoc_demo_v1";
 const DEMO_CHANNEL_NAME = "aarogyaq_multidoc_demo_sync_v1";
 
@@ -4447,6 +4448,7 @@ function setAppLanguage(lang) {
   if (lang !== "en" && lang !== "gu" && lang !== "hi") return;
   patientLang = lang;
   try {
+    currentLang = lang;
     localStorage.setItem(LANG_STORAGE_KEY, lang);
   } catch {
     // Ignore storage error
