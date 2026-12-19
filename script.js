@@ -5248,6 +5248,11 @@ function updatePatientTicketUI() {
   renderPatientBookingWindowUI();
   syncWaitTimerInterval();
 
+  const btnEmerg = document.getElementById("btnPatientEmergency");
+  if (btnEmerg) {
+    const eLabel = currentLang === "gu" ? "ઇમરજન્સી" : currentLang === "hi" ? "इमरजेंसी" : "Emergency";
+    btnEmerg.textContent = `🚨 ${eLabel}`;
+  }
   const saved = loadSavedTicket(selectedDoctorId);
   const bookingCard = document.getElementById("bookingCard");
   const ticketCard = document.getElementById("ticketCard");
@@ -6028,6 +6033,11 @@ function renderTokenList() {
     if (currentFilter === "waiting") return status === "waiting" || status === "in_cabin";
     if (currentFilter === "done") return status === "done";
     return true;
+  }).sort((a, b) => {
+    const aEmerg = a.is_emergency === true && getTokenStatus(a) === "waiting" ? 1 : 0;
+    const bEmerg = b.is_emergency === true && getTokenStatus(b) === "waiting" ? 1 : 0;
+    if (aEmerg !== bEmerg) return bEmerg - aEmerg;
+    return (a.token_number || 0) - (b.token_number || 0);
   });
 
   if (filtered.length === 0) {
@@ -6343,6 +6353,55 @@ async function handleBookToken(e) {
   }
 }
 
+async function flagPatientEmergency() {
+  if (!selectedDoctorId) return;
+  const saved = loadSavedTicket(selectedDoctorId);
+  if (!saved || !saved.tokenId) return;
+
+  const confirmMsg =
+    currentLang === "gu"
+      ? "શું આ ખરેખર મેડિકલ ઇમરજન્સી છે? કૃપા કરીને ખાતરી કરો."
+      : currentLang === "hi"
+        ? "क्या यह वास्तव में मेडिकल इमरजेंसी है? कृपया पुष्टि करें।"
+        : "Is this a real medical emergency? Please confirm.";
+  if (!window.confirm(confirmMsg)) return;
+
+  const notePrompt =
+    currentLang === "gu"
+      ? "ટૂંકું કારણ લખો (વૈકલ્પિક):"
+      : currentLang === "hi"
+        ? "संक्षिप्त कारण लिखें (वैकल्पिक):"
+        : "Optional 1-line reason/note:";
+  const note = (window.prompt(notePrompt, "") || "").trim().slice(0, 120);
+
+  try {
+    if (isFirebaseConfigured) {
+      const { doc: fsDoc, updateDoc: fsUpdateDoc, getFirestore: fsGetFirestore } = await import(
+        "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js"
+      );
+      const db = fsGetFirestore();
+      await fsUpdateDoc(fsDoc(db, "tokens", saved.tokenId), {
+        is_emergency: true,
+        emergency_note: note,
+        emergency_flagged_at: Date.now()
+      });
+    }
+    showToast(
+      currentLang === "gu"
+        ? "🚨 ઇમરજન્સી તરીકે ચિહ્નિત થયું."
+        : currentLang === "hi"
+          ? "🚨 इमरजेंसी के रूप में चिह्नित किया गया।"
+          : "🚨 Flagged as Emergency.",
+      "warning"
+    );
+  } catch (err) {
+    console.error("[AarogyaQ] Emergency flag failed:", err);
+    showToast(err.message || "Failed to flag emergency", "error");
+  }
+}
+
+document.getElementById("btnPatientEmergency")?.addEventListener("click", flagPatientEmergency);
+
 function clearMyToken() {
   if (!selectedDoctorId) return;
   removeSavedTicket(selectedDoctorId);
@@ -6355,6 +6414,11 @@ function clearMyToken() {
 
 async function handleCancelMyToken() {
   if (!selectedDoctorId) return;
+  const btnEmerg = document.getElementById("btnPatientEmergency");
+  if (btnEmerg) {
+    const eLabel = currentLang === "gu" ? "ઇમરજન્સી" : currentLang === "hi" ? "इमरजेंसी" : "Emergency";
+    btnEmerg.textContent = `🚨 ${eLabel}`;
+  }
   const saved = loadSavedTicket(selectedDoctorId);
   if (!saved) return;
 
@@ -7261,6 +7325,11 @@ async function togglePatientCheckIn(tokenId, checkedIn) {
 
 async function handlePatientReachedClinicClick() {
   if (!selectedDoctorId) return;
+  const btnEmerg = document.getElementById("btnPatientEmergency");
+  if (btnEmerg) {
+    const eLabel = currentLang === "gu" ? "ઇમરજન્સી" : currentLang === "hi" ? "इमरजेंसी" : "Emergency";
+    btnEmerg.textContent = `🚨 ${eLabel}`;
+  }
   const saved = loadSavedTicket(selectedDoctorId);
   if (!saved) return;
   const myRecord =
@@ -7712,6 +7781,11 @@ function closePatientEditDetails() {
 
 async function handleSavePatientEditDetails() {
   if (!selectedDoctorId) return;
+  const btnEmerg = document.getElementById("btnPatientEmergency");
+  if (btnEmerg) {
+    const eLabel = currentLang === "gu" ? "ઇમરજન્સી" : currentLang === "hi" ? "इमरजेंसी" : "Emergency";
+    btnEmerg.textContent = `🚨 ${eLabel}`;
+  }
   const saved = loadSavedTicket(selectedDoctorId);
   if (!saved) return;
   const newCaseKey = document.getElementById("pEditCaseType")?.value || "navo";
@@ -8189,6 +8263,11 @@ function renderPatientFeedbackCard(isDone, myRecord) {
 
 async function handlePatientEmojiRating(rating) {
   if (!selectedDoctorId || !rating) return;
+  const btnEmerg = document.getElementById("btnPatientEmergency");
+  if (btnEmerg) {
+    const eLabel = currentLang === "gu" ? "ઇમરજન્સી" : currentLang === "hi" ? "इमरजेंसी" : "Emergency";
+    btnEmerg.textContent = `🚨 ${eLabel}`;
+  }
   const saved = loadSavedTicket(selectedDoctorId);
   if (!saved) return;
   const demo = typeof loadDemoState === "function" ? loadDemoState() : null;
