@@ -494,6 +494,14 @@
             </div>
 
             <p id="bookingError" class="hidden text-xs text-rose-600 font-medium bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
+            <label for="bookingEmergencyCheck"
+              class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border border-rose-200 bg-rose-50/70 cursor-pointer hover:bg-rose-50 transition select-none">
+              <span class="flex items-center gap-2">
+                <input id="bookingEmergencyCheck" type="checkbox"
+                  class="h-4 w-4 rounded border-rose-300 text-rose-600 focus:ring-rose-500" />
+                <span id="lblBookingEmergencyText" class="text-xs font-bold text-rose-700">🚨 Emergency</span>
+              </span>
+            </label>
             <button type="submit" id="btnBookToken"
               class="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold py-3 rounded-xl shadow-sm transition text-sm mt-2">
               Book Token →

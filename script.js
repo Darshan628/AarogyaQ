@@ -2805,7 +2805,7 @@ function createDemoStore() {
         activeQueueListeners = activeQueueListeners.filter((x) => x !== entry);
       };
     },
-    async issueToken({ doctorId, name, phone, type, caseType = null, shift = null }) {
+    async issueToken({ doctorId, name, phone, type, caseType = null, shift = null, isEmergency = false }) {
       const state = readDemoState();
       const docObj = state.doctors.find((d) => d.id === doctorId);
       if (!docObj) throw new Error(t("errStoreDocNotFound"));
@@ -3363,7 +3363,7 @@ function createFirebaseStore() {
         unsubTokens();
       };
     },
-    async issueToken({ doctorId, name, phone, type, caseType = null, shift = null }) {
+    async issueToken({ doctorId, name, phone, type, caseType = null, shift = null, isEmergency = false }) {
       if (!doctorId) throw new Error("Missing doctorId for token booking.");
       const safeDoctorId = String(doctorId);
       const doctorRef = doc(doctorsCol, safeDoctorId);
@@ -3427,7 +3427,7 @@ function createFirebaseStore() {
           case_type_key: caseTypeKey,
           is_report_check: isReportCheck,
           consultation_fee: consultationFee,
-          is_emergency: false,
+          is_emergency: Boolean(isEmergency),
           checked_in: !isOnline,
           checked_in_at: isOnline ? null : Date.now(),
           auto_skipped: false,
@@ -5248,6 +5248,10 @@ function updatePatientTicketUI() {
   renderPatientBookingWindowUI();
   syncWaitTimerInterval();
 
+  const lblBookingEmerg = document.getElementById("lblBookingEmergencyText");
+  if (lblBookingEmerg) {
+    lblBookingEmerg.textContent = `🚨 ${currentLang === "gu" ? "ઇમરજન્સી" : currentLang === "hi" ? "इमरजेंसी" : "Emergency"}`;
+  }
   const btnEmerg = document.getElementById("btnPatientEmergency");
   if (btnEmerg) {
     const eLabel = currentLang === "gu" ? "ઇમરજન્સી" : currentLang === "hi" ? "इमरजेंसी" : "Emergency";
@@ -6288,6 +6292,21 @@ async function handleBookToken(e) {
     ? "report"
     : (doctorHasCaseTypeRule(activeDoctorData) ? selectedCaseType : null);
   const chosenShift = normalizeShiftKey(selectedBookingShift);
+  const emergCheck = document.getElementById("bookingEmergencyCheck");
+  let isEmergencyBooking = Boolean(emergCheck && emergCheck.checked);
+  if (isEmergencyBooking) {
+    const confirmMsg =
+      currentLang === "gu"
+        ? "શું આ ખરેખર મેડિકલ ઇમરજન્સી છે? કૃપા કરીને ખાતરી કરો."
+        : currentLang === "hi"
+          ? "क्या यह वास्तव में मेडिकल इमरजेंसी है? कृपया पुष्टि करें।"
+          : "Is this a real medical emergency? Please confirm.";
+    if (!window.confirm(confirmMsg)) {
+      btn.disabled = false;
+      renderPatientBookingWindowUI();
+      return;
+    }
+  }
 
   try {
     const issueRes = await store.issueToken({
@@ -6296,7 +6315,8 @@ async function handleBookToken(e) {
       phone,
       type: "qr_online",
       caseType: chosenCaseType,
-      shift: chosenShift
+      shift: chosenShift,
+      isEmergency: isEmergencyBooking
     });
 
     if (issueRes && issueRes.duplicate === true && issueRes.existingToken) {
@@ -6414,6 +6434,10 @@ function clearMyToken() {
 
 async function handleCancelMyToken() {
   if (!selectedDoctorId) return;
+  const lblBookingEmerg = document.getElementById("lblBookingEmergencyText");
+  if (lblBookingEmerg) {
+    lblBookingEmerg.textContent = `🚨 ${currentLang === "gu" ? "ઇમરજન્સી" : currentLang === "hi" ? "इमरजेंसी" : "Emergency"}`;
+  }
   const btnEmerg = document.getElementById("btnPatientEmergency");
   if (btnEmerg) {
     const eLabel = currentLang === "gu" ? "ઇમરજન્સી" : currentLang === "hi" ? "इमरजेंसी" : "Emergency";
@@ -7325,6 +7349,10 @@ async function togglePatientCheckIn(tokenId, checkedIn) {
 
 async function handlePatientReachedClinicClick() {
   if (!selectedDoctorId) return;
+  const lblBookingEmerg = document.getElementById("lblBookingEmergencyText");
+  if (lblBookingEmerg) {
+    lblBookingEmerg.textContent = `🚨 ${currentLang === "gu" ? "ઇમરજન્સી" : currentLang === "hi" ? "इमरजेंसी" : "Emergency"}`;
+  }
   const btnEmerg = document.getElementById("btnPatientEmergency");
   if (btnEmerg) {
     const eLabel = currentLang === "gu" ? "ઇમરજન્સી" : currentLang === "hi" ? "इमरजेंसी" : "Emergency";
@@ -7781,6 +7809,10 @@ function closePatientEditDetails() {
 
 async function handleSavePatientEditDetails() {
   if (!selectedDoctorId) return;
+  const lblBookingEmerg = document.getElementById("lblBookingEmergencyText");
+  if (lblBookingEmerg) {
+    lblBookingEmerg.textContent = `🚨 ${currentLang === "gu" ? "ઇમરજન્સી" : currentLang === "hi" ? "इमरजेंसी" : "Emergency"}`;
+  }
   const btnEmerg = document.getElementById("btnPatientEmergency");
   if (btnEmerg) {
     const eLabel = currentLang === "gu" ? "ઇમરજન્સી" : currentLang === "hi" ? "इमरजेंसी" : "Emergency";
@@ -8263,6 +8295,10 @@ function renderPatientFeedbackCard(isDone, myRecord) {
 
 async function handlePatientEmojiRating(rating) {
   if (!selectedDoctorId || !rating) return;
+  const lblBookingEmerg = document.getElementById("lblBookingEmergencyText");
+  if (lblBookingEmerg) {
+    lblBookingEmerg.textContent = `🚨 ${currentLang === "gu" ? "ઇમરજન્સી" : currentLang === "hi" ? "इमरजेंसी" : "Emergency"}`;
+  }
   const btnEmerg = document.getElementById("btnPatientEmergency");
   if (btnEmerg) {
     const eLabel = currentLang === "gu" ? "ઇમરજન્સી" : currentLang === "hi" ? "इमरजेंसी" : "Emergency";
